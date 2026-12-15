@@ -1,0 +1,41 @@
+{
+  "config_sha256": "0e4cd8c2a81e70c445c0e9a3c1388faf37a4460a8750c3a8e98933ef14868379",
+  "exclusions": {
+    "round1_count": 3000,
+    "round2_count": 2400,
+    "overlap_r1_r2": 742,
+    "total_excluded_qids": 4658,
+    "canary_subset_verified": true,
+    "t960_same_qids_verified": true
+  },
+  "filter_stats": {
+    "raw_rows": 17944,
+    "dropped_missing_aliases": 0,
+    "dropped_historical_overlap": 8386,
+    "dropped_internal_duplicate": 4256,
+    "clean_items": 5302
+  },
+  "cluster_diagnostics": {
+    "n_items": 5302,
+    "n_clusters": 4382,
+    "n_multi_item_clusters": 569,
+    "max_cluster_size": 12,
+    "entity_links": 920,
+    "near_dup_links": 0
+  },
+  "split_metadata": {
+    "seed": 1729,
+    "split_sizes": {
+      "smoke": 32,
+      "pilot": 200,
+      "train": 800,
+      "dev": 200,
+      "calibration": 600,
+      "test": 1000
+    },
+    "total_assigned": 2832,
+    "total_clusters_used": 2351,
+    "remaining_unused_clean": 2470,
+    "split_manifest_sha256": "e439dd89fdfe99490c1bf5365f89e3a5205f35e80feb052607dada7cca40fc02"
+  }
+}

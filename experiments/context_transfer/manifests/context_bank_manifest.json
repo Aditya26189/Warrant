@@ -1,0 +1,96 @@
+{
+  "n_articles_parsed": 14692,
+  "n_passages_in_bank": 3600,
+  "partitions": {
+    "smoke": {
+      "n_questions": 32,
+      "n_prompt_records": 134,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "c2_token_min": 1021,
+      "c2_token_max": 1075,
+      "c2_token_median": 1039.5,
+      "manifest_sha256": "6eeaacfba1ba02f8fe54a94b797eb6b1a9a70d368094a7ba444362336f331ce9",
+      "semantic_check_active": true
+    },
+    "pilot": {
+      "n_questions": 200,
+      "n_prompt_records": 400,
+      "conditions": [
+        "C0",
+        "C2"
+      ],
+      "c2_token_min": 978,
+      "c2_token_max": 1074,
+      "c2_token_median": 1034.5,
+      "manifest_sha256": "ac5b4d72a551e371daebed3925ec9fcbbf94d94e0c368e6d8c3ae0f81a9789b5",
+      "semantic_check_active": true
+    },
+    "train": {
+      "n_questions": 800,
+      "n_prompt_records": 800,
+      "conditions": [
+        "C0"
+      ],
+      "c2_token_min": null,
+      "c2_token_max": null,
+      "c2_token_median": null,
+      "manifest_sha256": "7e9f68d2d4c0b57271cff6f981ecd250dd3e11f498aa0ecd6639379ae2971382",
+      "semantic_check_active": false
+    },
+    "dev": {
+      "n_questions": 200,
+      "n_prompt_records": 200,
+      "conditions": [
+        "C0"
+      ],
+      "c2_token_min": null,
+      "c2_token_max": null,
+      "c2_token_median": null,
+      "manifest_sha256": "437f61fc4274f08e0758e3d16a74be45faf61171032d9ba0bd2e9cd07fe4ddff",
+      "semantic_check_active": false
+    },
+    "calibration": {
+      "n_questions": 600,
+      "n_prompt_records": 1200,
+      "conditions": [
+        "C0",
+        "C2"
+      ],
+      "c2_token_min": 973,
+      "c2_token_max": 1074,
+      "c2_token_median": 1035.0,
+      "manifest_sha256": "5bf77e3c69f4c90652aa2b48b11ce3cab4a809c113bb757ee2f1725af131d550",
+      "semantic_check_active": true
+    },
+    "test": {
+      "n_questions": 1000,
+      "n_prompt_records": 2000,
+      "conditions": [
+        "C0",
+        "C2"
+      ],
+      "c2_token_min": 977,
+      "c2_token_max": 1075,
+      "c2_token_median": 1036.0,
+      "manifest_sha256": "3676a277eec7eb42d007fd367cc6b6e812e2a1c36cc33e9f7a8bda8ecae7565c",
+      "semantic_check_active": true
+    },
+    "test_instr_ctrl": {
+      "n_questions": 1000,
+      "n_prompt_records": 2000,
+      "conditions": [
+        "C0_ctrl",
+        "C2_ctrl"
+      ],
+      "manifest_sha256": "a62f3a49bd15e112ec1c12fbb085561b67884dcfbd56d67b85eea6166783d888",
+      "semantic_check_active": true
+    }
+  },
+  "excluded_prior_titles": 235
+}

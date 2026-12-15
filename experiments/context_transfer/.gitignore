@@ -1,0 +1,12 @@
+# Regenerable large prompt texts (>10MB) and GPU activation chunks stay local;
+# compact split_*.json, assignments_*.json, manifests, configs, reports and scores are tracked.
+manifests/prompts_*.jsonl
+artifacts/
+artifacts_smoke/
+**/pooled_chunks/
+**/*.npz
+**/*.safetensors
+**/*.tar.xz
+kaggle_dataset_*/
+kaggle_bundle_cal/
+kaggle_bundle_test*/
