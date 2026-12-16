@@ -88,6 +88,7 @@ Every executed generation slot below is verified directly against retained `gene
 | `experiments/context_transfer_mistral/reports/arithmetic_verification.json` | `2,857` | `0d0a57415d0d48bca245d4581d539f4db55bfaf07a0185e6e1798d2819dac1b4` |
 | `experiments/context_transfer_mistral/reports/cross_model_comparison.json` | `46,476` | `85bd3b575ff81ad8c40bb6ab4ee06036d8781dc52010f94e4af967b57cb0be47` |
 | `experiments/context_transfer_mistral/reports/posthoc_sensitivity_analyses.json` | `29,690` | `dd5dc262d2215632d0d620e6ea086cfe150263a7894982703e035334cf3307bc` |
+| `experiments/context_transfer_mistral/reports/paired_delong_crosscheck.json` | `21,998` | `7eabd420b660fbad3fcef5f3f2aa93d4b56914c507eed7bbdac1eb7e250c891d` |
 
 *(Note: Full `config_hash` in runtime manifests of `experiment_mistral.yaml` is `de803c45ec40b4566edb5c2e1dcc6665500349184344d298fa30c90948058e70` computed via `src.config.load_experiment_config` canonical hash, while raw file bytes SHA-256 is `1c41b2eff409a334...`.)*
 
@@ -109,6 +110,7 @@ python experiments/context_transfer_mistral/scripts/evaluate_mistral_baselines.p
 python experiments/context_transfer/scripts/07_generate_reports.py --config experiments/context_transfer_mistral/configs/experiment_mistral.yaml
 python experiments/context_transfer_mistral/scripts/compare_qwen_mistral.py
 python experiments/context_transfer_mistral/scripts/run_posthoc_sensitivity_analyses.py
+python experiments/context_transfer_mistral/scripts/run_delong_crosscheck.py
 python experiments/context_transfer_mistral/scripts/generate_cross_model_figures.py
 python experiments/context_transfer_mistral/scripts/build_operational_adjudication_package.py
 

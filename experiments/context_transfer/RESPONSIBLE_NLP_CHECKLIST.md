@@ -24,9 +24,9 @@
 
 ## Section D: Human Subjects & Annotation (Adjudication)
 - **D1. Status of human annotations / audits:**  
-  - Current retained grading audits (`150`-item stratified audits on Qwen and Mistral) were author-conducted under blinded item sheets, NOT external crowdworkers (`disclosed transparently as human-equivalent author audits in Limitations and CLAIMS_AND_ARITHMETIC_AUDIT.md`).
-  - **Action Required Before Camera-Ready / Submission Preference**: A `120`-item strictly blinded operational human adjudication sheet (`supplement/blind_operational_adjudication_sheet.{md,csv}`) covering all `35` Mistral `C2` FPs + `35` flagged TPs + `50` controls is ready for independent human review prior to submitting or finalizing archival claims.
+  - Prior stratified grading audits (`150`-item stratified audits on Qwen and Mistral) were AI-conducted via a blinded pipeline inspection workflow rather than independent human annotators (`disclosed explicitly as AI-conducted in Limitations, Appendix A, and CLAIMS_AND_ARITHMETIC_AUDIT.md`).
+  - **Pending Researcher / Human Action**: A `120`-item strictly blinded operational human adjudication sheet (`supplement/blind_operational_adjudication_sheet.{md,csv}`) covering all `35` Mistral `C2` FPs + `35` flagged TPs + `50` controls awaits independent human adjudication prior to finalizing archival claims.
 
 ## Section E: Use of AI Assistants
 - **E1. Did you use AI assistants in coding, writing, or ideation, and disclose their scope?**  
-  **Yes** (`AI Assistance Disclosure` in `paper/main.tex` and `AI_ASSISTANCE_DISCLOSURE.md`). Fully disclosed per ACL Publication Ethics policy: LLM engineering assistant aided pipeline scripting, remote orchestration wrapping, verification scripts, figure plotting, and LaTeX drafting/editing, while all locks, hypotheses, arithmetic audits, citations, and final claims remain under human researcher review and responsibility.
+  **Yes** (`AI Assistance Disclosure` in `paper/main.tex` Page 9 and `AI_ASSISTANCE_DISCLOSURE.md`). Fully disclosed per ACL Publication Ethics policy: LLM engineering assistant contributed across research framing and literature synthesis, experimental methodology refinement, pipeline implementation and orchestration, statistical/bootstrap and paired DeLong analyses, AI-conducted blinded grading audits, figure plotting, and LaTeX drafting/editing, while all locks, citations, numerical verification, and final claims remain under human researcher review and responsibility.
