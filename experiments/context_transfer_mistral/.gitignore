@@ -1,0 +1,12 @@
+# Regenerable large prompt/lineage text files and GPU activation chunks stay local;
+# compact splits, manifests, configs, telemetry, grading, fitted probes, eval JSONs and reports stay tracked.
+manifests/prompts_*.jsonl
+manifests/c2_lineage_*.jsonl
+artifacts/**/pooled_chunks/
+**/*.tar.gz
+**/*.tar.xz
+**/*.npz
+**/*.safetensors
+kaggle_dataset_*/
+kaggle_bundle_*/
+kaggle_out_*/

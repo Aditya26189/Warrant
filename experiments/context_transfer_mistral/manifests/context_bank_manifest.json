@@ -1,0 +1,86 @@
+{
+  "config_sha256": "6ddec00961b2b7cd192ec4a41e01ae74147db2b5e71e5531044e66d3c2b1c069",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "tokenizer_commit_hash": null,
+  "target_tokens_c2": 1024,
+  "token_bounds_c2": [
+    973,
+    1075
+  ],
+  "copied_split_sha256": {
+    "smoke": "f075d25656e013f07822113ae137e56f70b25dcd5032890ba373df69f6a65826",
+    "train": "896acaf83422fae2e60b13b76f400841727a1574c21c9591e5aa9d678958fff6",
+    "dev": "c57cbd19626c3c800c10335288cf56de45f8be28e5010ac4a24271f2d5728952",
+    "calibration": "46395e8cbb48ff4c661ae886e488278cd14eab60603e65f526430f00dc8a876d",
+    "test": "d3ea2ffac78a9f488e1c9a640ddf985746432a38f57ad2bcb38fa39f03ac8348"
+  },
+  "partitions": {
+    "smoke": {
+      "n_questions": 32,
+      "n_prompts": 64,
+      "mistral_c2_tokens_min": 991,
+      "mistral_c2_tokens_median": 1031,
+      "mistral_c2_tokens_max": 1052,
+      "strict_prefix_of_qwen_count": 32,
+      "char_overlap_ratio_min": 0.8627,
+      "char_overlap_ratio_median": 0.9172,
+      "trim_methods": {
+        "sentence_prefix": 32
+      },
+      "new_mistral_leak_failures": 0,
+      "inherited_qwen_expanded_subalias_notes": [
+        [
+          "dpql_4700",
+          [
+            "alias_substring:album"
+          ]
+        ],
+        [
+          "sfq_24100",
+          [
+            "alias_substring:new york"
+          ]
+        ]
+      ],
+      "prompt_file_sha256": "e71e2a6a05acd01f7c524f1593a01856a752bfc60667e532347778f2350d1018",
+      "lineage_file_sha256": "4659f2d3d96770e028512fd904f78301aa9e13e0e3504d8ade8b48b0d45c05dd"
+    },
+    "calibration": {
+      "n_questions": 600,
+      "n_prompts": 1200,
+      "mistral_c2_tokens_min": 973,
+      "mistral_c2_tokens_median": 1030,
+      "mistral_c2_tokens_max": 1073,
+      "strict_prefix_of_qwen_count": 600,
+      "char_overlap_ratio_min": 0.8152,
+      "char_overlap_ratio_median": 0.9176,
+      "trim_methods": {
+        "sentence_prefix": 597,
+        "clause_prefix": 3
+      },
+      "new_mistral_leak_failures": 0,
+      "inherited_qwen_expanded_subalias_notes": [],
+      "prompt_file_sha256": "5033b6ca5e801dc9cc4c71f123b17cfdcd4af92d2ae1a06828da3973a7ea899a",
+      "lineage_file_sha256": "269eacbe5c0a6461e606366b5c55e50302e97f91416876c48f12e1ee2f83536d"
+    },
+    "test": {
+      "n_questions": 1000,
+      "n_prompts": 2000,
+      "mistral_c2_tokens_min": 976,
+      "mistral_c2_tokens_median": 1030,
+      "mistral_c2_tokens_max": 1075,
+      "strict_prefix_of_qwen_count": 1000,
+      "char_overlap_ratio_min": 0.8165,
+      "char_overlap_ratio_median": 0.9151,
+      "trim_methods": {
+        "sentence_prefix": 994,
+        "clause_prefix": 6
+      },
+      "new_mistral_leak_failures": 0,
+      "inherited_qwen_expanded_subalias_notes": [],
+      "prompt_file_sha256": "eb59826b85dd41b12c8913c36d209df678f8324330e29649d19bde5747f8919f",
+      "lineage_file_sha256": "18620c077f77f31758ad6e9dcdc17a3699b97a5c79218c390b516c7c80ee79d7"
+    }
+  }
+}

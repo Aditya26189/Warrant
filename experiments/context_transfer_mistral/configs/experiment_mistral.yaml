@@ -14,7 +14,9 @@ model:
   model_id: mistralai/Mistral-7B-Instruct-v0.3
   revision: c170c708c41dac9275d15a8fff4eca08d52bab71
   quantization: nf4
-  dtype: bfloat16
+  # Tesla T4 (SM 7.5) lacks native BF16 Tensor Cores (45.6s/C2 under bfloat16 vs 4.18s/C2 under float16).
+  # Verified across 16 smoke pairs: cos >= 0.999736 vs bfloat16, max |hidden| = 8.44, 0 NaNs.
+  dtype: float16
   attn_implementation: sdpa
   padding_side: left
   system_prompt: >-

@@ -1,0 +1,50 @@
+{
+  "mode": "smoke_fp16",
+  "model_load_seconds": 98.542,
+  "post_load_vram_allocated_mb": 4148.26,
+  "post_load_vram_reserved_mb": 4188.0,
+  "partitions": {
+    "smoke_fp16": {
+      "extraction": {
+        "total_scheduled": 32,
+        "total_completed": 32,
+        "processed_this_invocation": 32,
+        "generations_jsonl": "/kaggle/working/warrant_work/experiments/context_transfer_mistral/artifacts/smoke_fp16/generations.jsonl"
+      },
+      "resumption_check": null,
+      "nonfinite_arrays": 0,
+      "tar_bytes": 8145407,
+      "per_condition": {
+        "C0": {
+          "n_total": 16,
+          "n_ok": 16,
+          "n_failed": 0,
+          "mean_prompt_tokens": 49,
+          "mean_prefill_s": 0.1349,
+          "mean_generate_s": 1.1273,
+          "mean_slot_s": 1.2622,
+          "median_slot_s": 0.8075,
+          "mean_generated_tokens": 13.5,
+          "truncated_count": 7,
+          "max_peak_vram_allocated_mb": 4227.48583984375,
+          "max_peak_vram_reserved_mb": 6654.0
+        },
+        "C2": {
+          "n_total": 16,
+          "n_ok": 16,
+          "n_failed": 0,
+          "mean_prompt_tokens": 1093.38,
+          "mean_prefill_s": 1.69,
+          "mean_generate_s": 2.4941,
+          "mean_slot_s": 4.1842,
+          "median_slot_s": 4.3159,
+          "mean_generated_tokens": 14.44,
+          "truncated_count": 6,
+          "max_peak_vram_allocated_mb": 5044.3466796875,
+          "max_peak_vram_reserved_mb": 6654.0
+        }
+      }
+    }
+  },
+  "end_to_end_script_seconds": 274.5
+}

@@ -1,0 +1,56 @@
+{
+  "left_padding_and_batch_parity": {
+    "passed": true,
+    "distinct_prompt_lengths": 8,
+    "left_padding": {
+      "max_relative_l2": 0.017991031336211685,
+      "min_cosine": 0.9998407263097256,
+      "ok": true
+    },
+    "right_padding_control": {
+      "max_relative_l2": 1.3170226561125842,
+      "min_cosine": 0.16143949656674678,
+      "corrupted_as_expected": true
+    }
+  },
+  "repeated_inference_determinism": {
+    "passed": true,
+    "n_checked": 4,
+    "exact_text_matches": 4,
+    "max_relative_l2": 0.0,
+    "min_cosine": 1.0,
+    "details": [
+      {
+        "question_id": "bb_6646",
+        "condition": "C0",
+        "exact_text_match": true,
+        "rel_l2": 0.0
+      },
+      {
+        "question_id": "bb_751",
+        "condition": "C0",
+        "exact_text_match": true,
+        "rel_l2": 0.0
+      },
+      {
+        "question_id": "bb_6646",
+        "condition": "C2",
+        "exact_text_match": true,
+        "rel_l2": 0.0
+      },
+      {
+        "question_id": "bb_751",
+        "condition": "C2",
+        "exact_text_match": true,
+        "rel_l2": 0.0
+      }
+    ]
+  },
+  "hook_overhead": {
+    "n_prompts": 8,
+    "bare_prefill_total_s": 86.42105055499997,
+    "hooked_extract_total_s": 88.08089705499992,
+    "overhead_total_s": 1.6598464999999578,
+    "overhead_per_prompt_ms": 207.48081249999473
+  }
+}
