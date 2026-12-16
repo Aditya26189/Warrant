@@ -106,21 +106,19 @@ def _fmt_ci(block: dict[str, Any] | None, digits: int = 3) -> str:
     return f"{block['point']:.{digits}f} [{lo:.{digits}f}, {hi:.{digits}f}]"
 
 
-def generate_publication_tables(
-    eval_artifact: dict[str, Any], out_dir: Path
-) -> dict[str, str]:
-    """Render Markdown and LaTeX publication Tables 1-5 strictly from retained JSON."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    m0 = eval_artifact["c0_metrics"]
-    m1 = eval_artifact["c2_metrics"]
-    boot = eval_artifact["paired_bootstrap"]["intervals"]
-    tr = eval_artifact["transitions"]
-    dec = eval_artifact["decomposition"]
-    rec = eval_artifact["recovery"]
-
+def _render_tables_markdown(
+    *,
+    label: str,
+    m0: dict[str, Any],
+    m1: dict[str, Any],
+    boot: dict[str, Any],
+    tr: dict[str, Any],
+    dec: dict[str, Any],
+    rec: dict[str, Any],
+) -> str:
     t1 = "\n".join(
         [
-            "### Table 1: Source (C0) vs Target (C2) Primary Operating Performance",
+            f"### Table 1 ({label}): Source (C0) vs Target (C2) Primary Operating Performance",
             "",
             "| Condition | Err Prev | AUROC [95% CI] | pAUROC(0.10) | AUPRC | FPR [95% CI] | Recall [95% CI] | Precision | Review | Resid Err |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -138,7 +136,7 @@ def generate_publication_tables(
         )
     t2 = "\n".join(
         [
-            "### Table 2: Four-Way Correctness Transitions and Operational Flags",
+            f"### Table 2 ({label}): Four-Way Correctness Transitions and Operational Flags",
             "",
             "| Group | Description | n | Mean d | Med d (IQR) | Flagged C0 | Flagged C2 | Crossings (0->1 / 1->0) |",
             "|---|---|---:|---:|---:|---:|---:|---|",
@@ -150,7 +148,7 @@ def generate_publication_tables(
     tc = tr["concordance_and_within_auroc"]
     t3 = "\n".join(
         [
-            "### Table 3: Within-Question Transition Concordance and Change Discrimination",
+            f"### Table 3 ({label}): Within-Question Transition Concordance and Change Discrimination",
             "",
             "| Metric | Estimate [95% CI] | Notes |",
             "|---|---|---|",
@@ -167,7 +165,7 @@ def generate_publication_tables(
     rd = dec["recall"]
     t4 = "\n".join(
         [
-            "### Table 4: Exact FPR and Recall Accounting Decompositions",
+            f"### Table 4 ({label}): Exact FPR and Recall Accounting Decompositions",
             "",
             "| Metric | Delta (C2 - C0) | Within-Stable Movement | Stable Weight Shift | Entering Group | Leaving Group | Identity Error |",
             "|---|---:|---:|---:|---:|---:|---:|",
@@ -181,7 +179,7 @@ def generate_publication_tables(
     rec_pol = rec.get("recalibrated_policy")
     t5 = "\n".join(
         [
-            "### Table 5: Frozen Source Threshold vs Target NP Recalibration on C2 Test",
+            f"### Table 5 ({label}): Frozen Source Threshold vs Target NP Recalibration on C2 Test",
             "",
             "| Policy | Threshold | FPR | Recall | Precision | Review Rate | Residual Error |",
             "|---|---:|---:|---:|---:|---:|---:|",
@@ -194,8 +192,52 @@ def generate_publication_tables(
             "",
         ]
     )
+    return "\n".join([t1, t2, t3, t4, t5])
 
-    full_md = "\n".join([t1, t2, t3, t4, t5])
+
+def generate_publication_tables(
+    eval_artifact: dict[str, Any], out_dir: Path
+) -> dict[str, str]:
+    """Render Markdown and LaTeX publication Tables 1-5 strictly from retained JSON."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rec_root = eval_artifact["recovery"]
+    has_cr = "cluster_representative_eval" in eval_artifact
+    cr = eval_artifact.get("cluster_representative_eval")
+    rec_cr = rec_root.get("cluster_representative_primary", rec_root)
+    rec_all = rec_root.get("all_items_sensitivity", rec_root)
+
+    if has_cr and cr is not None:
+        primary_md = _render_tables_markdown(
+            label=f"Primary Cluster-Rep n={cr['n_clusters']}",
+            m0=cr["c0_metrics"],
+            m1=cr["c2_metrics"],
+            boot=cr["paired_bootstrap"]["intervals"],
+            tr=cr["transitions"],
+            dec=cr["decomposition"],
+            rec=rec_cr,
+        )
+        all_md = _render_tables_markdown(
+            label=f"All-Items Sensitivity n={eval_artifact['c0_metrics']['n']}",
+            m0=eval_artifact["c0_metrics"],
+            m1=eval_artifact["c2_metrics"],
+            boot=eval_artifact["paired_bootstrap"]["intervals"],
+            tr=eval_artifact["transitions"],
+            dec=eval_artifact["decomposition"],
+            rec=rec_all,
+        )
+        (out_dir / "tables_all_items.md").write_text(all_md, encoding="utf-8")
+        full_md = primary_md
+    else:
+        full_md = _render_tables_markdown(
+            label=f"n={eval_artifact['c0_metrics']['n']}",
+            m0=eval_artifact["c0_metrics"],
+            m1=eval_artifact["c2_metrics"],
+            boot=eval_artifact["paired_bootstrap"]["intervals"],
+            tr=eval_artifact["transitions"],
+            dec=eval_artifact["decomposition"],
+            rec=rec_cr,
+        )
+
     md_path = out_dir / "tables.md"
     md_path.write_text(full_md, encoding="utf-8")
     return {"tables_md": str(md_path), "content": full_md}
@@ -336,5 +378,33 @@ def generate_publication_figures(
         fig.savefig(p7, dpi=200)
         plt.close(fig)
         paths.append(str(p7))
+
+    # Fig 8: Supervision-cost curve (target calibration sample size vs refusal & test recall/FPR)
+    sweep_obj = eval_artifact.get("supervision_cost_sweep") or {}
+    if isinstance(sweep_obj, dict) and "rows" in sweep_obj:
+        rows_sw = sweep_obj.get("rows") or []
+    elif isinstance(sweep_obj, dict):
+        rows_sw = (sweep_obj.get("cluster_representative_primary") or {}).get("rows") or []
+    else:
+        rows_sw = []
+    if rows_sw:
+        fig, ax = plt.subplots(figsize=(6.4, 4.0))
+        ns = [r["n_cal_total_questions"] for r in rows_sw]
+        recs = [r["test_recall_mean"] if r["test_recall_mean"] is not None else 0.0 for r in rows_sw]
+        fprs = [r["test_fpr_mean"] if r["test_fpr_mean"] is not None else 0.0 for r in rows_sw]
+        refs = [r["refusal_rate"] for r in rows_sw]
+        ax.plot(ns, recs, marker="o", label="Mean Target Test Recall")
+        ax.plot(ns, fprs, marker="s", label="Mean Target Test FPR")
+        ax.plot(ns, refs, marker="^", linestyle=":", label="NP Refusal Rate")
+        ax.axhline(0.05, color="red", linestyle="--", linewidth=1.0, label="Budget B=0.05")
+        ax.set_xlabel("Target C2 Calibration Questions")
+        ax.set_ylabel("Rate")
+        ax.set_title("Supervision Cost: Target Calibration Budget vs Test Utility")
+        ax.legend(frameon=False)
+        p8 = out_dir / "fig8_supervision_cost.png"
+        fig.tight_layout()
+        fig.savefig(p8, dpi=200)
+        plt.close(fig)
+        paths.append(str(p8))
 
     return paths

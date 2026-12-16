@@ -1,0 +1,63 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "c0_auroc",
+      "ok": true,
+      "recomputed": 0.8108909346231862,
+      "recorded": 0.8108909346231862
+    },
+    {
+      "check": "c2_auroc",
+      "ok": true,
+      "recomputed": 0.8210117215176237,
+      "recorded": 0.8210117215176237
+    },
+    {
+      "check": "c0_fpr",
+      "ok": true,
+      "recomputed": 0.030425963488843813,
+      "recorded": 0.030425963488843813
+    },
+    {
+      "check": "c2_fpr",
+      "ok": true,
+      "recomputed": 0.012285012285012284,
+      "recorded": 0.012285012285012284
+    },
+    {
+      "check": "c0_recall",
+      "ok": true,
+      "recomputed": 0.2938856015779093,
+      "recorded": 0.2938856015779093
+    },
+    {
+      "check": "c2_recall",
+      "ok": true,
+      "recomputed": 0.15345699831365936,
+      "recorded": 0.15345699831365936
+    },
+    {
+      "check": "fpr_decomposition_identity",
+      "ok": true,
+      "abs_err": 3.469446951953614e-18
+    },
+    {
+      "check": "recall_decomposition_identity",
+      "ok": true,
+      "abs_err": 2.7755575615628914e-17
+    },
+    {
+      "check": "balanced_concordance_C",
+      "ok": true,
+      "recomputed": 0.5110356536502546,
+      "recorded": 0.5110356536502546
+    },
+    {
+      "check": "within_question_auroc_d",
+      "ok": true,
+      "recomputed": 0.5316213921901528,
+      "recorded": 0.5316213921901528
+    }
+  ]
+}
