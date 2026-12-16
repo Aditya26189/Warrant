@@ -44,3 +44,18 @@ An unblinded post-hoc fix cannot selectively edit individual items; therefore, a
 7. **Automated alias grading & truncation**: Primary binary labels combine normalized alias matching and refusal/malformed rules, yielding imperfect boundaries (`0–1/25` FPs, `1–3/25` FNs per `25`-item stratified audit; `345/1,000` `24`-token Mistral `C2` truncations) and making the secondary `32/439` breach single-item sensitive.
 8. **Bundled context manipulation**: `C2` jointly manipulates prefix length (`~1,024` tokens), unrelated article semantics, and prefix placement; topical (`C3`) and suffix (`C4`) isolation controls were omitted per experimental scope freeze.
 9. **Potential residual cluster dependence**: Grouping by normalized answer entity prevents direct entity-answer overlap across splits and clusters, yet residual structural or thematic correlation across distinct `TriviaQA` entities cannot be excluded as proof of exact IID sampling.
+
+---
+
+## 4. Post-Hoc Sensitivity & Exploratory Target-Trained `C2` Probe Ledger (CPU, Cached Representations)
+
+*Epistemic guardrail*: Computed strictly post-test on cached representations (`posthoc_sensitivity_analyses.json`, `0` new GPU runs); none alter the locked confirmatory claims in Section 1.
+
+| Diagnostic (`CR_829` unless noted) | Model / Variant | Exact Measured Values | Epistemic Status |
+|---|---|---|---|
+| **Tighter `C3` margins (`{0.005, 0.010, 0.020, 0.025}`)** | **Qwen `L26`** (`D=-0.0082`) | Unadjusted 1-s $p$: `0.00680`, `0.00080`, `0.00020`, `0.00020` (`L23`: `.0338, .0032, .0002, .0002`) | Post-hoc margin sensitivity |
+| **Tighter `C3` margins (`{0.005, 0.010, 0.020, 0.025}`)** | **Mistral `L19`** (`D=-0.0136`) | Unadjusted 1-s $p$: `0.02440`, `0.00600`, `0.00040`, `0.00020` (`L29`: `.1328, .0516, .0034, .0006`) | Post-hoc margin sensitivity |
+| **Neither condition truncated (`24` tok cutoff excluded)** | **Qwen `L26` (`n=682`)** | `AUROC: 0.8071 -> 0.8035` vs `s0=0.8132`, **`D=-0.0097 [-0.0203, +0.0005]`**, `p=0.00020` | Post-treatment selection sensitivity |
+| **Neither condition truncated (`24` tok cutoff excluded)** | **Mistral `L19` (`n=490`)** | `AUROC: 0.7507 -> 0.6998` vs `s0=0.7415`, **`D=-0.0417 [-0.0670, -0.0173]`**, `p=0.00020`, `FPR 1.14%->5.28%` (`ALL n=616: D=-0.0404`) | Post-treatment selection sensitivity |
+| **Target-trained `C2` probe (`cal C2` `N=600` 5-fold CV $\to$ test)** | **Qwen (`L26, C=0.001`)** | `OOF=0.8422`; test `AUROC=0.8225`, **`D_tgt=+0.0001 [-0.0219, +0.0221]`**, `p=0.01420`, `R@5%=0.3779`, `within_z=0.6381` | Post-hoc exploratory (uncalibrated) |
+| **Target-trained `C2` probe (`cal C2` `N=600` 5-fold CV $\to$ test)** | **Mistral (`L19, C=0.001` / `L29`)** | `L19`: `AUROC=0.7436`, **`D_tgt=-0.0216 [-0.0481, +0.0044]`**, `p=0.00060`, `R@5%=0.2821` (`L29`: `0.7517`, `-0.0136`, `0.3179`, `within_z=0.5964`) | Post-hoc exploratory (uncalibrated) |

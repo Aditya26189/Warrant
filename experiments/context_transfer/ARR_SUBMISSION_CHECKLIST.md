@@ -8,7 +8,7 @@
 
 | Milestone | Official Policy Date / Rule | Current Repo Status |
 |---|---|---|
-| **ARR Paper Submission** | **January 4, 2027 (23:59 AoE / UTC-12)** | Technical manuscript (`paper/main.pdf`, 7-p main body) compiled & ready for researcher review |
+| **ARR Paper Submission** | **January 4, 2027 (23:59 AoE / UTC-12)** | Technical manuscript (`paper/main.pdf`, 11 pages; main body ends Page 8 Col 1) compiled & ready for researcher review |
 | **Service Contributor Registration** | **January 6, 2027** (+48 hours after submission deadline via OpenReview) | **BLOCKER (Researcher Action)**: Requires qualifying contributor nomination & consent |
 | **Responsible NLP Checklist Form** | **Within 48 hours** of submission deadline on OpenReview | Draft prepared in `RESPONSIBLE_NLP_CHECKLIST.md`; requires human sign-off on OpenReview |
 | **Co-Author Full Profile & ORCID** | Submitting author at deadline; co-authors within **1 week** grace period (else desk reject risk) | **BLOCKER (Researcher Action)**: Verify all authors' OpenReview profiles, affiliation history & **ORCID** |
@@ -21,7 +21,7 @@
 
 | Requirement | Verified Official Rule | Package Status | Action Needed |
 |---|---|---|---|
-| **Page Limit & Format** | `\documentclass[11pt]{article}` + `\usepackage[review]{acl}`, two-column, **<= 8 pages main body** + mandatory uncounted Limitations + optional Ethics / AI Disclosure + unlimited References & Appendix | **PASS**: Main text ends Page 7 (`<= 8` pages); Limitations, Ethics, E1 AI Disclosure, References, Appendices on Pages 7–9 | Researcher final read-through of `paper/main.pdf` |
+| **Page Limit & Format** | `\documentclass[11pt]{article}` + `\usepackage[review]{acl}`, two-column, **<= 8 pages main body** + mandatory uncounted Limitations + optional Ethics / AI Disclosure + unlimited References & Appendix | **PASS**: `Section 7 Conclusion` terminates Page 8 Col 1 (`<= 8` pages); Limitations, Ethics, E1 AI Disclosure on Page 8; References & Appendices A–C on Pages 8–11 (`0` Overfull/warnings) | Researcher final read-through of `paper/main.pdf` |
 | **Double-Blind Anonymization** | Two-way anonymized review; no author names, affiliations, personal usernames, or deanonymizing links inside PDF or supplement | **Audited**: `\usepackage[review]{acl}`, anonymous header; scripted scan checks `paper/` & `paper/supplement/` | Re-verify zero local path/account mentions in `Supplement` zip before upload |
 | **Preprint & Anonymity Period** | ARR eliminated the mandatory anonymity period; non-anonymous preprints are permitted if declared at submission (or author may choose "no non-anonymous preprint" / anonymous ARR preprint) | Compliant — no unauthorized public release made | Researcher decides preprint setting during OpenReview submission |
 | **Sustainable Reviewing / Service Contributor** | Guaranteed review requires a **qualified service contributor** (capped at `<= 2` papers per contributor; external-NLP qualifiers limited to matching tracks, e.g., ML track) | **UNRESOLVED (Researcher Action)** | Researcher must confirm/nominate qualified contributor & submit registration by **Jan 6, 2027** |

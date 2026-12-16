@@ -87,6 +87,7 @@ Every executed generation slot below is verified directly against retained `gene
 | `experiments/context_transfer_mistral/artifacts/test/grading_summary.json` | `486` | `63896c2ab7ec0b9aa0da093fb2bfa519e6d79c7b3ecaa5d0684932fa0d6c2be1` |
 | `experiments/context_transfer_mistral/reports/arithmetic_verification.json` | `2,857` | `0d0a57415d0d48bca245d4581d539f4db55bfaf07a0185e6e1798d2819dac1b4` |
 | `experiments/context_transfer_mistral/reports/cross_model_comparison.json` | `46,476` | `85bd3b575ff81ad8c40bb6ab4ee06036d8781dc52010f94e4af967b57cb0be47` |
+| `experiments/context_transfer_mistral/reports/posthoc_sensitivity_analyses.json` | `29,690` | `dd5dc262d2215632d0d620e6ea086cfe150263a7894982703e035334cf3307bc` |
 
 *(Note: Full `config_hash` in runtime manifests of `experiment_mistral.yaml` is `de803c45ec40b4566edb5c2e1dcc6665500349184344d298fa30c90948058e70` computed via `src.config.load_experiment_config` canonical hash, while raw file bytes SHA-256 is `1c41b2eff409a334...`.)*
 
@@ -103,10 +104,11 @@ python -m pytest -ra -q experiments/context_transfer/tests/ experiments/context_
 # 2. Re-verify core toolkit checks (note: --no-activations skips Tier 3 historical cache replay)
 python scripts/verify.py --no-activations
 
-# 3. Recompute Mistral baselines, arithmetic checks, cross-model comparison, and figures
+# 3. Recompute Mistral baselines, arithmetic checks, cross-model comparison, post-hoc sensitivity, and figures
 python experiments/context_transfer_mistral/scripts/evaluate_mistral_baselines.py
 python experiments/context_transfer/scripts/07_generate_reports.py --config experiments/context_transfer_mistral/configs/experiment_mistral.yaml
 python experiments/context_transfer_mistral/scripts/compare_qwen_mistral.py
+python experiments/context_transfer_mistral/scripts/run_posthoc_sensitivity_analyses.py
 python experiments/context_transfer_mistral/scripts/generate_cross_model_figures.py
 python experiments/context_transfer_mistral/scripts/build_operational_adjudication_package.py
 

@@ -6,9 +6,9 @@
 
 ## Section A: Potential Risks & Limitations
 - **A1. Did you discuss limitations of your work?**  
-  **Yes** (mandatory uncounted `Limitations` section in `paper/main.tex`, Page 7). Explicitly discloses all 9 scope constraints: single dataset (`TriviaQA`), two 7B checkpoints, shared entity-cluster test items, tokenizer-matched contiguous context prefixes rather than byte-identical strings, model-specific chat templates and hardware precision (`bfloat16` Qwen vs. Turing-validated `float16` compute in Mistral), greedy decoding & NF4 quantization, imperfect automated alias grading + verbosity truncation + single-item `32/439` FPR fragility, bundled `C2` intervention (length/topic/prefix without `C3`/`C4` controls), and residual non-IID dependence risk between entity clusters.
+  **Yes** (mandatory uncounted `Limitations` section in `paper/main.tex`, Page 8). Explicitly discloses all 9 scope constraints: single dataset (`TriviaQA`), two 7B checkpoints, shared entity-cluster test items, tokenizer-matched contiguous context prefixes rather than byte-identical strings, model-specific chat templates and hardware precision (`bfloat16` Qwen vs. Turing-validated `float16` compute in Mistral), greedy decoding & NF4 quantization, imperfect automated alias grading + verbosity truncation + single-item `32/439` FPR fragility, bundled `C2` intervention (length/topic/prefix without `C3`/`C4` controls), and residual non-IID dependence risk between entity clusters.
 - **A2. Did you discuss potential risks, misuse, or societal consequences?**  
-  **Yes** (`Ethics Statement`, Page 7). Highlights operational deployment risk: relying on global AUROC or transferred short-context thresholds under context shifts can silently halve error recall (`Qwen`) or exceed false-alarm budgets (`Mistral`). Uses strictly public non-PII benchmarks.
+  **Yes** (`Ethics Statement`, Page 8). Highlights operational deployment risk: relying on global AUROC or transferred short-context thresholds under context shifts can silently halve error recall (`Qwen`) or exceed false-alarm budgets (`Mistral`). Uses strictly public non-PII benchmarks.
 
 ## Section B: Scientific Artifacts Used & Created
 - **B1. Did you cite creators of artifacts used and document licenses?**  
