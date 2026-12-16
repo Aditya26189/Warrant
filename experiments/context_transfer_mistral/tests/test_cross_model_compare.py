@@ -18,6 +18,10 @@ from experiments.context_transfer_mistral.scripts.compare_qwen_mistral import (
     compare_eval_artifacts,
     render_comparison_markdown,
 )
+from experiments.context_transfer_mistral.scripts.generate_cross_model_figures import (
+    make_global_and_operational_figure,
+    make_transitions_and_entropy_figure,
+)
 
 
 def test_paired_cross_model_bootstrap_detects_identical_and_shifted_scores() -> None:
@@ -73,4 +77,25 @@ def test_compare_eval_artifacts_schema_against_qwen() -> None:
     assert comp["n_aligned_all"] == 1000
     assert comp["paired_cross_model_diff_cluster_rep"]["diff_incremental_D_m_minus_q"]["point"] == 0.0
     md = render_comparison_markdown(comp)
-    assert "Incremental `D = AUROC(s1,y1)-AUROC(s0,y1)`" in md
+    assert md.find("Incremental `D = AUROC(s1,y1)-AUROC(s0,y1)`") != -1
+
+
+def test_cross_model_figures_render_cleanly_on_qwen_fixture(tmp_path: Path) -> None:
+    q_eval = json.loads(
+        (PROJECT_ROOT / "experiments/context_transfer/artifacts/eval_test_last_token.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    q_src = json.loads(
+        (
+            PROJECT_ROOT
+            / "experiments/context_transfer/artifacts/source_model/frozen_source_last_token.json"
+        ).read_text(encoding="utf-8")
+    )
+    comp = compare_eval_artifacts(q_eval, q_src, q_eval, q_src, n_bootstrap=50, seed=7)
+    p1 = tmp_path / "fig1.png"
+    p2 = tmp_path / "fig2.png"
+    make_global_and_operational_figure(comp, p1)
+    make_transitions_and_entropy_figure(comp, p2)
+    assert p1.is_file() and p1.stat().st_size > 10_000
+    assert p2.is_file() and p2.stat().st_size > 10_000

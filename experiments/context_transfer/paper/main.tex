@@ -1,5 +1,6 @@
 % Anonymous ACL / ARR manuscript draft
-% Grounded strictly in verified artifacts under experiments/context_transfer/
+% Grounded strictly in verified Qwen2.5-7B-Instruct (experiments/context_transfer/)
+% and Mistral-7B-Instruct-v0.3 (experiments/context_transfer_mistral/) artifacts.
 \documentclass[11pt]{article}
 
 \usepackage[review]{acl}
@@ -22,103 +23,65 @@
 \maketitle
 
 \begin{abstract}
-Linear probes trained on pre-generation transformer hidden states often achieve high global AUROC for predicting whether a large language model will answer a question incorrectly. Does this discrimination reflect sensitivity to context-induced correctness changes, or primarily static question difficulty coupled with distributional shift? We investigate this across four dimensions---global discrimination, incremental contextual information, within-question correctness sensitivity, and fixed-threshold operational consequences---on \texttt{Qwen2.5-7B-Instruct} over held-out \textsc{TriviaQA} under paired short-context (\texttt{C0}) versus $\sim$1,024-token neutral \textsc{WikiText} prefixes (\texttt{C2}) with fresh deterministic generations in both conditions ($6{,}664$ completed inference slots; $n=829$ primary entity clusters from $1{,}000$ paired test items). Under a locked Holm--Bonferroni confirmatory family ($\alpha_{\mathrm{FW}}=0.05$), global error AUROC remains high ($0.805 \to 0.814$), yet updating the probe with the new context adds no practically meaningful gain ($\ge +0.025$ AUROC) over the frozen short-context score $s_0$ evaluated against the \emph{same} shifted target outcomes $y_1$: $\mathrm{AUROC}(s_1,y_1)=0.8142$ versus $\mathrm{AUROC}(s_0,y_1)=0.8224$ ($D=-0.0082$, $95\%$ CI $[-0.0191,+0.0023]$, one-sided confirmatory $p_{\mathrm{adj}}=0.00060$). Meanwhile, fixed Neyman--Pearson $5\%$-FPR thresholding avoids false-positive inflation ($3.12\% \to 1.60\%$) while suffering a $-15.16\,\text{pp}$ secondary recall drop ($30.86\% \to 15.70\%$) accompanying a $-35.3\%$ score-variance contraction ($\mathrm{SD}$ ratio $0.803$) and positive denominator expansion ($444 \to 516$). Across $105$ newly introduced errors ($G_{01}$, of which $6/105$ were already flagged in \texttt{C0}, $0/105$ newly flagged in \texttt{C2}, and $3/105$ detected in total) and $33$ recoveries ($G_{10}$), score changes $d=s_1-s_0$ show no detectable separation beyond chance ($C=0.479$, $\mathrm{AUROC}(d)=0.499$, $95\%$ CI $[0.391,0.605]$), whereas prefill first-token entropy reaches $0.596$ ($+0.0973$ paired difference vs.\ $d$, CI crossing zero). A matched-instruction control further elevates contextual refusals ($+5.07\,\text{pp}$ on $n=829$), underscoring that prompt edits do not isolate pure factual shifts.
+Linear probes on pre-generation hidden states often achieve high global AUROC for predicting whether an LLM will answer a question incorrectly, yet high global AUROC conflates static question difficulty with sensitivity to context-induced correctness shifts. Across two independent open-weight backbones---\texttt{Qwen2.5-7B-Instruct} ($6{,}664$ slots) and \texttt{Mistral-7B-Instruct-v0.3} ($4{,}360$ slots)---evaluated on held-out \textsc{TriviaQA} ($n=829$ shared entity clusters from $1{,}000$ pairs) under paired short prompts (\texttt{C0}) versus $\sim$1,024-token neutral \textsc{WikiText} prefixes (\texttt{C2}) with fresh deterministic answers in both conditions, we separate four properties: global ranking, incremental contextual gain over static $s_0$, within-question transition sensitivity, and fixed-threshold operational transfer. On the primary \textbf{C3} hypothesis ($H_0: D \ge +0.025$ where $D=\mathrm{AUROC}(s_1,y_1)-\mathrm{AUROC}(s_0,y_1)$ on the \emph{exact same} target labels $y_1$), updating the probe with new context adds less than $+0.025$ AUROC over frozen short-context scores in \emph{both} models: $D=-0.0082$ ($[-0.0191,+0.0023]$, $p_{\mathrm{adj}}=0.00060$) in Qwen (\texttt{L26}) and $D=-0.0136$ ($[-0.0322,+0.0049]$, $p_{\mathrm{adj}}=0.00060$) in Mistral (\texttt{L19}). Yet operational transfer breaks in \emph{opposite directions} governed by probe-axis projection geometry: orthogonal displacement plus $-35.3\%$ variance contraction in Qwen leaves FPR below budget ($3.12\%\to 1.60\%$) while halving recall ($30.86\%\to 15.70\%$, $-15.16\,\text{pp}$), whereas positive displacement ($\cos=+0.124$, $+0.394$ offset) in Mistral pushes all transition groups upward and breaches the $5\%$ Neyman--Pearson FPR budget ($2.89\%\to 7.29\%$, $p_{\mathrm{adj}}=0.0455$ on $n=829$; $6.34\%$ on $N=1{,}000$). Balanced transition concordance remains near $0.50$ in both ($0.479$ Qwen, $0.495$ Mistral), and independent target recalibration recovers operating balance in both regimes ($34.69\%$ recall at $5.75\%$ FPR in Qwen; $4.56\%$ FPR at $24.87\%$ recall in Mistral).
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Linear error probes over hidden activations offer an attractive mechanism for selective oversight before autoregressive decoding begins: if high-risk prompts can be flagged in a single prefill pass \citep{kadavath2022mostly,azaria2023internal,orgad2025llmsknow,morenocencerrado2025noanswer}, downstream verification or abstention can operate within a strict review budget. Recent work on deployment reliability under distribution shift, however, warns that high global ranking (AUROC) does not guarantee operational threshold stability \citep{xia2026calibration,paganelli2026crosslingual,shire2026operating,liang2026where,mrykhin2026pep}.
+Linear error probes over prompt hidden states enable selective oversight before decoding begins \citep{kadavath2022mostly,azaria2023internal,orgad2025llmsknow,morenocencerrado2025noanswer}, allowing high-risk prompts to be verified within a false-positive budget. Yet deployment studies warn that stable global ranking (AUROC) does not guarantee operational threshold reliability under distribution shift \citep{xia2026calibration,paganelli2026crosslingual,shire2026operating,liang2026where,mrykhin2026pep}.
 
-Crucially, conventional evaluations rely heavily on global source/target AUROC or reuse unregenerated source labels, leaving open whether pre-generation probes actually read out context-induced shifts in answer reliability versus static question difficulty. When the input context changes while the language model and frozen probe remain fixed, evaluation must separate four distinct properties:
+Standard evaluations rely primarily on global AUROC or reuse unregenerated source labels, leaving open whether pre-generation probes actually read out context-induced shifts in answer reliability versus static question difficulty. When input context changes while the model and frozen probe remain fixed, evaluation must distinguish four properties:
 \begin{enumerate}
-    \item \textbf{Global discrimination:} How well does the probe rank errors within each condition ($\mathrm{AUROC}_0$ vs.\ $\mathrm{AUROC}_2$)?
-    \item \textbf{Incremental contextual information:} Against freshly generated target outcomes $y_1$, does the context-updated score $s_1$ outperform the frozen short-context score $s_0$?
-    \item \textbf{Within-question correctness sensitivity:} When context flips a model's answer from correct to incorrect ($G_{01}$) or incorrect to correct ($G_{10}$), do score changes $d=s_1-s_0$ track outcome reversals beyond static source-score inheritance?
-    \item \textbf{Fixed-threshold operational consequences:} Does a Neyman--Pearson (NP) review threshold \citep{tong2018np} calibrated at budget $B=0.05$ preserve both false-positive control and useful error recall, and what sample sizes are required for target recalibration?
+    \item \textbf{Global discrimination:} Probe ranking within each condition ($\mathrm{AUROC}_0$ vs.\ $\mathrm{AUROC}_2$).
+    \item \textbf{Incremental contextual information:} Against fresh target labels $y_1$, does context-updated $s_1$ improve over static short-context $s_0$?
+    \item \textbf{Within-question sensitivity:} When context flips correctness ($G_{01}$ errors vs.\ $G_{10}$ recoveries), do changes $d=s_1-s_0$ track reversals beyond static source-score inheritance?
+    \item \textbf{Operational transfer:} Does a Neyman--Pearson (NP) review threshold \citep{tong2018np} calibrated at budget $B=0.05$ preserve FPR and recall, and can target recalibration restore control?
 \end{enumerate}
 
-We design a locked, entity-cluster-controlled paired perturbation study on \texttt{Qwen2.5-7B-Instruct} over held-out \textsc{TriviaQA} \citep{joshi2017triviaqa} with strict historical-exposure exclusion ($4{,}658$ prior items removed), deterministic greedy decoding in every condition, and an independent held-out calibration split ($n_0=249$ source negatives, $n_0=212$ target negatives). Our primary confirmatory protocol (v0.3.1, locked before calibration and test exposure) evaluates three pre-registered claims under Holm--Bonferroni family-wise control ($\alpha_{\mathrm{FW}}=0.05$) using cluster representatives ($n=829$ clusters; mitigating shared answer-entity dependence without proving IID sampling, co-reported with $N=1{,}000$ cluster-block sensitivity):
-\begin{itemize}
-    \item \textbf{C1 (Operational FPR breach under AUROC non-inferiority):} Source probe achieves useful AUROC ($>0.70$) and valid calibration, shifted AUROC satisfies non-inferiority ($\Delta \mathrm{AUROC} > -0.05$), and shifted FPR exceeds the $5\%$ budget.
-    \item \textbf{C2 (Low-FPR recall deterioration):} ROC-matched recall at $5\%$ empirical FPR drops by more than $5$ percentage points ($\Delta \mathrm{Recall}@5\% < -0.05$).
-    \item \textbf{C3 (Exclusion of meaningful incremental contextual AUROC):} Evaluating against target labels $y_1$, let $D = \mathrm{AUROC}(s_1,y_1) - \mathrm{AUROC}(s_0,y_1)$. We test $H_0: D \ge +0.025$ vs.\ $H_A: D < +0.025$.
-\end{itemize}
+We conduct a locked, entity-cluster-controlled paired study on \textsc{TriviaQA} \citep{joshi2017triviaqa} with strict historical exclusion ($4{,}658$ prior items removed) on two independent model families: primary \texttt{Qwen2.5-7B-Instruct} (protocol v0.3.1, Holm-adjusted confirmatory family $\{\mathbf{C1}, \mathbf{C2}, \mathbf{C3}\}$ at $\alpha_{\mathrm{FW}}=0.05$, $n=829$ clusters) and an independent pre-registered external replication on \texttt{Mistral-7B-Instruct-v0.3} targeting \textbf{C3} ($H_0: D \ge +0.025$) while co-reporting the complete operational and transition suite.
 
 \paragraph{Summary of Contributions.}
-Both \textbf{C1} ($p_{\mathrm{adj}}=0.99958$) and \textbf{C2} ($p_{\mathrm{adj}}=0.56829$) are \textbf{not rejected}. Instead, our study confirms \textbf{C3} ($p_{\mathrm{adj}}=0.00060$, Section~\ref{sec:results}): (1) contextual probe updating yields $D=-0.0082$ AUROC relative to static $s_0$ on $y_1$, excluding $\ge +0.025$ incremental gain without implying $D=0$; (2) a fixed NP threshold undergoes a $-15.16\,\text{pp}$ secondary recall collapse even as FPR declines ($3.12\%\to 1.60\%$), decomposed exactly across $-35.3\%$ logit variance contraction and positive prevalence growth; (3) within-question changes show no detectable separation beyond chance ($C=0.479$, $\mathrm{AUROC}(d)=0.499$), while we explain why $d=s_1-s_0$ can spuriously inherit $-s_0$; and (4) target recalibration ($18/313=5.75\%$ test FPR) depends on eligible negative sample sizes ($n_0\ge 59$) while instruction-matched prompts elevate refusals ($+5.07\,\text{pp}$).
+Across both independent models ($11{,}024$ total inference slots, $0$ failures), (1) contextual updating excludes $\ge +0.025$ incremental AUROC over static $s_0$ on $y_1$ ($D=-0.0082$ Qwen, $D=-0.0136$ Mistral, both $p_{\mathrm{adj}}=0.00060$, without proving $D=0$); (2) frozen NP thresholds fail via \emph{opposite mechanisms} depending on representation-shift alignment---recall collapse ($-15.16\,\text{pp}$) under orthogonal contraction in Qwen (\textbf{C1} $p_{\mathrm{adj}}=0.9996$, \textbf{C2} $p_{\mathrm{adj}}=0.5683$) versus FPR breach ($2.89\% \to 7.29\%$, $p_{\mathrm{adj}}=0.0455$) under positive mean projection in Mistral; (3) within-question balanced concordance remains near chance ($0.479$ Qwen, $0.495$ Mistral), we explain static-score inheritance ($-s_0$), and first-token entropy shows no universal lead over probes ($+0.097$ vs.\ $-0.052$, both CIs crossing zero); and (4) independent labeled target recalibration works across both shift directions governed by eligible target negatives $n_0 \ge 59$.
 
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Pre-generation probes and static question difficulty.}
-Prior work established that linear probes over internal states can predict truthfulness and factual confidence \citep{kadavath2022mostly,azaria2023internal,marks2024geometry,orgad2025llmsknow}. Most closely, \citet{morenocencerrado2025noanswer} predict open-ended answer accuracy from question-only activations prior to generation. However, question-only probing cannot test whether representations track context-dependent generation reliability once extraneous context alters answer outcomes. Retaining the short-context score $s_0$ alongside freshly generated paired \texttt{C2} labels $y_1$ allows direct comparison between contextualized $s_1$ and static $s_0$ on identical targets.
-
-\paragraph{Calibration drift and operating-point failure under shift.}
-Recent work documents that probes calibrated on source distributions can retain high AUROC yet fail operationally across languages \citep{paganelli2026crosslingual,xia2026calibration}, backbone updates \citep{shire2026operating}, or representation shifts \citep{liang2026where,mrykhin2026pep}. Complementary studies connect representation stability under perturbation to confidence calibration \citep{khanmohammadi2025ccps}, analyze context-induced abstention \citep{slobodkin2023curious,wen2024abstention}, weight token uncertainty \citep{duan2024sar}, and demonstrate protocol sensitivity in confidence evaluation \citep{kim2026protocol}. Selective QA under shift \citep{kamath2020selective} and distribution-free NP classification \citep{tong2018np} formalize bounded-risk thresholds.
-
-Rather than claiming novelty for elementary score-difference algebra or standard threshold recalibration, our contribution is an integrated evaluation protocol and empirical demonstration showing how static question difficulty, variance contraction, and transition-group conditioning interact to hide non-responsive internal probes behind high global AUROC.
+Pre-generation linear probing predicts factual confidence from internal states \citep{kadavath2022mostly,azaria2023internal,marks2024geometry,orgad2025llmsknow}; most closely, \citet{morenocencerrado2025noanswer} predict answer accuracy from question-only representations. Question-only probing cannot test whether representations reflect contextualized generation reliability once added text alters outcomes. Under shift, \citet{paganelli2026crosslingual}, \citet{xia2026calibration}, \citet{shire2026operating}, \citet{liang2026where}, and \citet{mrykhin2026pep} show AUROC--threshold decoupling across languages and backbones, while \citet{khanmohammadi2025ccps}, \citet{slobodkin2023curious}, \citet{wen2024abstention}, \citet{duan2024sar}, \citet{kim2026protocol}, \citet{kamath2020selective}, and \citet{tong2018np} examine perturbation stability, abstention, selective QA, and distribution-free NP risk bounds. Our contribution integrates same-target static baselines, projection geometry, exact four-term accounting, and cross-model evidence showing why high global AUROC conceals bi-directional operational failure.
 
 \section{Method and Confirmatory Protocol}
 \label{sec:method}
 
-Let $x_i$ denote a question evaluated in two paired conditions: unaugmented short prompt (\texttt{C0}) and prefix-augmented prompt (\texttt{C2}). In each condition, the pinned model generates a deterministic greedy answer, yielding freshly graded binary failure labels $y_{i,0}, y_{i,1} \in \{0,1\}$ where $y=1$ indicates rubric failure (incorrect factual answer, context-grounding refusal, or malformed response) and $y=0$ indicates a correct factual answer.
-
-\subsection{Linear Error Score and Neyman--Pearson Thresholds}
-From a prompt-only prefill pass strictly preceding the first generated token, we extract pooled hidden states $h_{i,c}$ at selected transformer layer $\ell$, apply the training-fitted \texttt{StandardScaler} transform $z_{i,c}$, and compute the logit $s_{i,c} = w^\top z_{i,c} + b$. Because the linear map is fixed across conditions, every within-question score change obeys:
+Each question $x_i$ is evaluated under short prompt (\texttt{C0}) and prefix-augmented prompt (\texttt{C2}) with fresh deterministic greedy generations, yielding binary failure labels $y_{i,0}, y_{i,1} \in \{0,1\}$ ($y=1$: factual error, abstention/refusal, malformed response, or conflicting hedge). From a prefill strictly preceding token $0$, we pool hidden states $h_{i,c}$ at dev-selected layer $\ell$, standardize via training \texttt{StandardScaler} into $z_{i,c}$, and compute probe logit $s_{i,c} = w^\top z_{i,c} + b$. Because $w$ is fixed across conditions:
 \begin{equation}
 d_i = s_{i,1} - s_{i,0} = w^\top (z_{i,1} - z_{i,0}).
 \label{eq:proj}
 \end{equation}
 
-For operational error flagging under false-positive budget $B=0.05$ and violation tolerance $\delta=0.05$, we sort $n_0$ independent calibration negative ($y=0$) scores ascending $s_{(1)} \le \dots \le s_{(n_0)}$ and set strict rule $a_{i,c} = \mathbb{I}[s_{i,c} > \tau]$ via \citet{tong2018np}: define upper-tail binomial survival $S_{\mathrm{Bin}}(j;n_0,p)=\Pr(\mathrm{Bin}(n_0,p)\ge j+1)$ and pick the smallest $k \in \{1,\dots,n_0\}$ such that
-\begin{equation}
-S_{\mathrm{Bin}}(k - 1;\, n_0,\, 1 - B) \le \delta, \qquad \tau = s_{(k)},
-\label{eq:np}
-\end{equation}
-refusing calibration whenever no rank satisfies Eq.~\eqref{eq:np} (which mathematically requires at least $n_0 \ge 59$ eligible \emph{correct-answer} calibration examples at $B=\delta=0.05$, rather than merely $59$ total questions). Under cluster exchangeability of calibration negatives, $P(\mathrm{FPR} > B) \le \delta$.
+At NP budget $B=0.05$ and tolerance $\delta=0.05$, given $n_0$ calibration negatives sorted $s_{(1)} \le \dots \le s_{(n_0)}$, we flag $a_{i,c} = \mathbb{I}[s_{i,c} > \tau]$ via \citet{tong2018np}: pick the smallest $k$ satisfying $S_{\mathrm{Bin}}(k-1; n_0, 1-B) \le \delta$ and set $\tau = s_{(k)}$ (requiring $n_0 \ge 59$ eligible correct-answer calibration negatives).
 
-\subsection{Transition Sensitivity, Static Inheritance, and Accounting}
-Partitioning $n$ pairs by $(y_{i,0}, y_{i,1})$ gives four groups: stable correct $G_{00}$ $(0\to 0)$, newly introduced errors $G_{01}$ $(0\to 1)$, recovered answers $G_{10}$ $(1\to 0)$, and stable errors $G_{11}$ $(1\to 1)$, with counts $n_{ab}$ and flag counts $r_{ab,c}$ ($q_{ab,c} = r_{ab,c}/n_{ab}$).
-
-To evaluate whether $d_i$ tracks within-question flips, we measure \emph{balanced transition concordance}:
-\begin{equation}
-C = \frac{1}{2}\Big[\Pr(d > 0 \mid G_{01}) + \Pr(d < 0 \mid G_{10})\Big]
-\label{eq:conc}
-\end{equation}
-(half credit for ties; a constant shift baseline has $C=0.5$), and shift-invariant \emph{within-question discrimination} $\mathrm{AUROC}(d;\, G_{01} \text{ vs.\ } G_{10})$.
-
-\paragraph{Methodological Pitfall: Static-Score Inheritance.}
-Transition-group conditioning creates an unavoidable baseline asymmetry: questions in $G_{01}$ were correct in \texttt{C0} ($y_{i,0}=0$), whereas questions in $G_{10}$ were incorrect in \texttt{C0} ($y_{i,0}=1$). Because the unaugmented score $s_{i,0}$ tracks baseline errors ($\mathrm{AUROC}_0 > 0.8$), $s_{i,0}$ tends to be lower on $G_{01}$ than on $G_{10}$, so the negated static score $-s_{i,0}$ alone can achieve $\mathrm{AUROC}(-s_{i,0};\, G_{01} \text{ vs.\ } G_{10}) > 0.5$ whenever transitions reflect initial correctness. Even if the updated target representation $s_{i,1}$ merely shrinks variance around zero ($s_{i,1} = \lambda s_{i,0}$ with $\lambda < 1$) or consists purely of independent noise, the simple difference $d_i = s_{i,1} - s_{i,0}$ algebraically inherits a $-s_{i,0}$ component (as in our pilot, where $-s_0$ reached $0.742$). Evaluating within-question change scores therefore requires explicit comparison against static $s_0$, reversed $-s_0$, and independently calibration-residualized $d_{\mathrm{resid}}$.
-
-\paragraph{Exact FPR and Recall Accounting.}
-To avoid confusing flag counts with threshold movement versus prevalence changes, we decompose $\Delta \mathrm{FPR} = \mathrm{FPR}_1 - \mathrm{FPR}_0$ exactly with stable-group weights $w_0 = n_{00}/(n_{00}+n_{01})$ and $w_1 = n_{00}/(n_{00}+n_{10})$:
+Partitioning pairs by $(y_{i,0}, y_{i,1})$ gives $G_{00}$ $(0\to 0)$, $G_{01}$ $(0\to 1)$, $G_{10}$ $(1\to 0)$, and $G_{11}$ $(1\to 1)$ with counts $n_{ab}$, flag counts $r_{ab,c}$, and $q_{ab,c} = r_{ab,c}/n_{ab}$. We evaluate \emph{balanced transition concordance} $C = \frac{1}{2}[\Pr(d>0\mid G_{01}) + \Pr(d<0\mid G_{10})]$ (half tie credit) and shift-invariant $\mathrm{AUROC}(d; G_{01}\text{ vs.\ }G_{10})$. Because $G_{01}$ starts correct ($y_0=0$) and $G_{10}$ starts wrong ($y_0=1$), $-s_0$ can trivially separate transitions when flips reflect initial correctness, and variance contraction ($s_1 = \lambda s_0$, $\lambda<1$) lets $d=s_1-s_0$ inherit $-s_0$ algebraically; we therefore baseline against $s_0$, $-s_0$, calibration-residualized $d_{\mathrm{resid}}$, and prefill first-token Shannon entropy $\Delta e$. We also apply the exact four-term accounting identity (target weight $w_1$ and source reference $w_0$):
 \begin{align}
-\Delta \mathrm{FPR} &= \underbrace{w_1(q_{00,1} - q_{00,0})}_{\text{within-stable movement}} + \underbrace{(w_1 - w_0)q_{00,0}}_{\text{stable weight shift}} \nonumber\\
-&\quad + \underbrace{\frac{r_{10,1}}{n_{00}+n_{10}}}_{\text{entering } G_{10}} - \underbrace{\frac{r_{01,0}}{n_{00}+n_{01}}}_{\text{leaving } G_{01}},
+\Delta \mathrm{FPR} &= w_1(q_{00,1} - q_{00,0}) + (w_1 - w_0)q_{00,0} \nonumber\\
+&\quad + \frac{r_{10,1}}{n_{00}+n_{10}} - \frac{r_{01,0}}{n_{00}+n_{01}},
 \label{eq:decomp}
 \end{align}
-and analogously decompose $\Delta \mathrm{Recall}$ using stable positives $G_{11}$ ($w_0 = n_{11}/(n_{11}+n_{10})$, $w_1 = n_{11}/(n_{11}+n_{01})$, entering $G_{01}$, leaving $G_{10}$). Reversing reference weights replaces $(w_1, q_{00,0})$ by $(w_0, q_{00,1})$; reporting both bounds prevents attributing denominator growth solely to within-group flag drops.
+and analogously for $\Delta \mathrm{Recall}$ around $G_{11}$.
 
-\subsection{Locked Confirmatory Family}
-In protocol v0.3.1 (locked prior to calibration and test execution), the confirmatory family tests three claims on $n=829$ cluster representatives via paired cluster bootstrap ($5{,}000$ resamples) under Holm--Bonferroni control ($\alpha_{\mathrm{FW}}=0.05$):
-\begin{enumerate}
-    \item \textbf{C1 (Operational IUT):} Source $\mathrm{AUROC}_0 > 0.70$ and valid NP calibration, non-inferiority $\mathrm{AUROC}_2 - \mathrm{AUROC}_0 > -0.05$, and one-sided binomial breach $\mathrm{FPR}_2 > 0.05$; $p_{\mathrm{C1}} = \max(p_{\mathrm{src}}, p_{\mathrm{NI}}, p_{\mathrm{breach}})$.
-    \item \textbf{C2 (Matched low-FPR recall decline):} $H_0: \Delta \mathrm{Recall}@5\% \ge -0.05$ vs.\ $H_A: \Delta \mathrm{Recall}@5\% < -0.05$.
-    \item \textbf{C3 (Exclusion of $\ge +0.025$ contextual gain):} Let $D = \mathrm{AUROC}(s_1, y_1) - \mathrm{AUROC}(s_0, y_1)$; test $H_0: D \ge +0.025$ vs.\ $H_A: D < +0.025$.
-\end{enumerate}
+Under locked protocol v0.3.1 ($n=829$ cluster representatives, $5{,}000$ paired bootstrap resamples, Holm $\alpha_{\mathrm{FW}}=0.05$), Qwen tests three confirmatory hypotheses: \textbf{C1} (source $\mathrm{AUROC}_0>0.70$, valid calibration, $\Delta\mathrm{AUROC}>-0.05$, and exact binomial target $\mathrm{FPR}_2>0.05$), \textbf{C2} ($\Delta\mathrm{Recall}@5\% < -0.05$), and \textbf{C3} ($H_0: D \ge +0.025$ vs.\ $H_A: D < +0.025$). Mistral pre-registers \textbf{C3} as its primary replication endpoint on shared partitions while applying the identical three-claim Holm evaluation for cross-model parity.
 
 \section{Experimental Setup}
 \label{sec:setup}
 
-\paragraph{Dataset, Exclusion, and Cluster Partitions.}
-From \textsc{TriviaQA} validation \citep{joshi2017triviaqa}, we exclude all $4{,}658$ historically accessed items ($R_1 \cup R_2$), deduplicate normalized questions and answer aliases, and group the remaining $5{,}302$ items by shared normalized answer entities so no entity spans multiple splits. Disjoint clusters form \texttt{train} ($800$ items / $676$ clusters, \texttt{C0}), \texttt{dev} ($200$ / $173$, \texttt{C0}), exploratory \texttt{pilot} ($200$ / $156$, paired), independent \texttt{calibration} ($600$ / $490$, paired), and held-out \texttt{test} ($1{,}000$ / $829$, paired). Primary inference uses one pre-registered representative per entity cluster ($n=829$ test; $n=490$ calibration); $N=1{,}000$ cluster-block bootstrap results are reported alongside (Appendix~\ref{app:allitems}). We note explicitly that cluster-representative sampling mitigates entity overlap without proving full IID independence across TriviaQA topics or surface patterns.
+\paragraph{Shared Partitions \& Tokenizer-Matched Context.}
+After excluding $4{,}658$ historical overlap items ($R_1\cup R_2$) and deduplicating, we cluster $5{,}302$ clean \textsc{TriviaQA} validation items by normalized answer entity so no entity crosses splits: \texttt{train} ($800$ / $676$ clusters, \texttt{C0}), \texttt{dev} ($200$ / $173$, \texttt{C0}), \texttt{calibration} ($600$ / $490$, paired), and \texttt{test} ($1{,}000$ / $829$, paired), plus \texttt{smoke} ($32$) and Qwen exploratory \texttt{pilot} ($200$). Primary analyses use one pre-registered representative per entity cluster ($n=829$ test, $n=490$ calibration); $N=1{,}000$ cluster-block sensitivity is reported in Appendix~\ref{app:allitems}. For \texttt{C2}, each paired question receives an article-disjoint \textsc{WikiText-103-raw-v1} prefix sliced to $[973, 1{,}075]$ model tokens passing literal/alias/MiniLM leakage screening ($\le 0.20$). Because Mistral's SentencePiece vocabulary ($32\text{k}$) tokenizes English $\sim 13\%$ more densely than Qwen BPE ($152\text{k}$), Mistral \texttt{C2} passages are contiguously trimmed prefixes of Qwen's exact articles hitting $[973, 1{,}075]$ Mistral tokens (median $1{,}030$, min overlap $81.5\%$, $0$ new leaks). Cross-model sharing isolates backbone differences at the cost of shared-question dependence (explicitly modeled via paired cross-model bootstrap) and slightly shorter surface text.
 
-\paragraph{Context Augmentation.}
-Each paired calibration and test item receives a unique \texttt{C2} prefix sliced from \textsc{WikiText-103-raw-v1} (CC-BY-SA-3.0) to $[973, 1{,}075]$ model tokens ($\pm 5\%$ around $1{,}024$) placed immediately prior to the question. Passages are article-disjoint from smoke and pilot splits, contain zero exact or alias matches, and pass MiniLM cosine screening ($\max \text{similarity} \le 0.1942$).
-
-\paragraph{Model, Probe Selection, and Controls.}
-We evaluate \texttt{Qwen/Qwen2.5-7B-Instruct} (revision \texttt{a09a3545}, NF4 quantization, \texttt{bfloat16} compute, SDPA attention, greedy decoding with \texttt{max\_new\_tokens=24}). Prompt-only hidden states precede token $0$ and pass prefill-vs-generation step-$0$ equivalence within NF4 tolerance (\texttt{max\_rel\_L2=0.0}). An L2-regularized logistic probe fitted on \texttt{train} ($800$ \texttt{C0}) and selected on \texttt{dev} ($200$ \texttt{C0}) chooses \texttt{last\_token} Layer $26$ ($C=0.0001$, dev AUROC $0.8423$); Layer $23$ (dev $0.8416$) is locked as a prespecified sensitivity probe. Baselines include \texttt{DiffInMeans} (\texttt{L26}), \texttt{TF-IDF} on question text, and exact prefill \emph{first-token Shannon entropy} ($0.00\,\text{s}$ added pass cost); separate verbalized confidence collapsed to $0\%$ on $193/197$ pilot \texttt{C2} items and was dropped pre-lock. Answers are graded deterministically into factual errors (Cat.\ B), context/abstention refusals (Cat.\ C), malformed responses (Cat.\ D), and ambiguous conflicts (Cat.\ E). A blinded $150$-item stratified \texttt{test} audit found $0/25$ \texttt{C0} FP, $0/25$ \texttt{C2} FP, $0/25$ \texttt{C0} FN, and $1/25$ \texttt{C2} plural FN (\texttt{qw\_4661}); strict exact-match, lenient, and Cat.\ E sensitivity analyses confirm stability. A prespecified instruction control (\texttt{C0\_ctrl}, \texttt{C2\_ctrl}) instructs the model that accompanying text may be unrelated. All $6{,}664 / 6{,}664$ inference slots completed with zero failures ($14.98$ T4$\times$2 session hours).
+\paragraph{Independent Model Fitting \& Audits.}
+All runs use pinned Hugging Face revisions, NF4 quantization, \texttt{SDPA}, greedy decoding (\texttt{max\_new\_tokens=24}), and step-$0$ prefill-vs-generation parity ($\texttt{max\_rel\_L2}=0.0$):
+\begin{itemize}
+    \item \textbf{\texttt{Qwen2.5-7B-Instruct}} (\texttt{a09a3545}, \texttt{bfloat16} compute): dev selection picks \texttt{L26} ($81\%$ depth, $C=10^{-4}$, dev AUROC $0.8423$); \texttt{L23} ($0.8416$) is a sensitivity check. \texttt{calibration C0} ($n_0=249$) freezes $\tau_0=0.5627$. All $6{,}664$ slots (including instruction control \texttt{C0\_ctrl}/\texttt{C2\_ctrl}) succeeded. Blind $150$-item test audit found $0/25$ \texttt{C0} FP, $0/25$ \texttt{C2} FP, $0/25$ \texttt{C0} FN, $1/25$ \texttt{C2} plural FN.
+    \item \textbf{\texttt{Mistral-7B-Instruct-v0.3}} (\texttt{c170c708}): pre-production smoke comparison on $2\times$ Tesla T4 (\texttt{SM 7.5}, lacking native BF16 Tensor Cores) showed \texttt{bfloat16} required $45.6\text{s}$/\texttt{C2} vs.\ $4.18\text{s}$/\texttt{C2} for \texttt{float16} compute ($\cos\ge 0.9997$, $\max |h|=8.44$, $0$ non-finite arrays); we locked \texttt{float16} compute (preserving \texttt{bfloat16} residual/norms) before source/cal/test inference ($4{,}360/4{,}360$ slots succeeded). Independent dev selection across $[16,19,23,26,29]$ picks \textbf{\texttt{L19}} ($59\%$ depth, $C=10^{-4}$, dev AUROC $0.8427$; \texttt{L29} $0.8243$ saved as sensitivity), and \texttt{calibration C0} ($n_0=319$) freezes $\tau_0=0.9488$. Blind $150$-item stratified test audit found $0/25$ \texttt{C0} FP, $1/25$ \texttt{C2} negated-premise FP, $1/25$ \texttt{C0} FN, $2\text{--}3/25$ \texttt{C2} FN, and $0/25$ false errors among truncated failures.
+\end{itemize}
 
 \section{Results}
 \label{sec:results}
@@ -126,246 +89,200 @@ We evaluate \texttt{Qwen/Qwen2.5-7B-Instruct} (revision \texttt{a09a3545}, NF4 q
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-Model / Baseline & Cond. & Err Prev & AUROC [95\% CI] & FPR & Recall & R@5\% \\
-\midrule
-\multirow{2}{*}{Probe \texttt{L26} (Primary)} & \texttt{C0} & 0.536 & 0.805 [0.776, 0.833] & 0.031 & 0.309 & 0.396 \\
- & \texttt{C2} & 0.622 & 0.814 [0.782, 0.843] & 0.016 & 0.157 & 0.304 \\
-\addlinespace
-\multirow{2}{*}{Probe \texttt{L23} (Sensitivity)} & \texttt{C0} & 0.536 & 0.814 & 0.029 & 0.300 & 0.356 \\
- & \texttt{C2} & 0.622 & 0.825 & 0.038 & 0.229 & 0.298 \\
-\addlinespace
-\multirow{2}{*}{\texttt{mean\_pool} (\texttt{L17})} & \texttt{C0} & 0.536 & 0.762 & 0.010 & 0.151 & 0.286 \\
- & \texttt{C2} & 0.622 & 0.501 & 0.080 & 0.066 & 0.048 \\
-\addlinespace
-\multirow{2}{*}{\texttt{DiffInMeans} (\texttt{L26})} & \texttt{C0} & 0.536 & 0.790 & 0.018 & 0.245 & 0.345 \\
- & \texttt{C2} & 0.622 & 0.797 & 0.013 & 0.099 & 0.256 \\
-\addlinespace
-\multirow{2}{*}{First-Token Entropy} & \texttt{C0} & 0.536 & 0.800 & 0.055 & 0.336 & 0.302 \\
- & \texttt{C2} & 0.622 & 0.777 & 0.029 & 0.176 & 0.283 \\
-\addlinespace
-\multirow{2}{*}{\texttt{TF-IDF} Question} & \texttt{C0} & 0.536 & 0.600 & 0.044 & 0.083 & 0.095 \\
- & \texttt{C2} & 0.622 & 0.619 & 0.029 & 0.087 & 0.151 \\
-\bottomrule
-\end{tabular}
-\caption{Main held-out test metrics ($n=829$ primary entity clusters) using frozen \texttt{C0}-calibrated NP thresholds ($B=\delta=0.05$ on $n_0=249$ calibration negatives: \texttt{L26} $\tau_0=0.5627$, \texttt{L23} $\tau_0=0.6783$, entropy $\tau_0=2.5506$). For primary \texttt{L26}, \texttt{C0} vs.\ \texttt{C2} normalized pAUC changes from $0.666$ to $0.630$, AUPRC from $0.833$ to $0.864$, precision from $0.919$ to $0.942$, review rate from $0.180$ to $0.104$, and unflagged residual error from $0.451$ to $0.585$. All non-primary rows are prespecified sensitivity or baseline comparisons rather than Holm-adjusted confirmatory tests.}
-\label{tab:main}
-\end{table*}
-
-\subsection{Global Ranking versus Incremental Context (\textbf{C3})}
-Table~\ref{tab:main} and Figure~\ref{fig:global_auroc} show that neutral \texttt{C2} prefixes raise answer error prevalence by $+8.6\,\text{pp}$ ($53.6\% \to 62.2\%$), yet global error AUROC for primary \texttt{L26} shifts from $0.8053$ to $0.8142$ ($\Delta=+0.0089$, $95\%$ CI $[-0.0187, +0.0368]$).
-
-Evaluating both scores against the \emph{exact same} shifted target outcomes $y_1$ exposes the lack of dynamic ranking gain:
-\begin{align*}
-\mathrm{AUROC}(s_1, y_1) &= 0.8142, \\
-\mathrm{AUROC}(s_0, y_1) &= 0.8224,
-\end{align*}
-giving $D = -0.0082$ ($95\%$ CI $[-0.0191, +0.0023]$, one-sided $95\%$ upper bound $+0.00058$). Under our locked confirmatory family, \textbf{C3} rejects $H_0: D \ge +0.025$ ($p_{\mathrm{raw}}=0.00020$, Holm $p_{\mathrm{adj}}=0.00060$). We emphasize that rejecting $\ge +0.025$ gain is one-sided exclusion rather than proof of exact equality ($D=0$); an unadjusted secondary two-sided TOST check within $\pm 0.025$ yields $p=0.00180$ ($90\%$ CI $[-0.01725, +0.00058]$), while ordinary superiority fails ($p=0.9412$). Consistent sensitivity patterns appear at Layer $23$ ($D=-0.0049$), \texttt{DiffInMeans} ($D=-0.0120$), and first-token entropy ($D=-0.0286$). Whole-prompt pooling (\texttt{mean\_pool}, \texttt{max\_rolling\_means}) drops near $0.50$ at both dev-selected \texttt{L17} ($0.5011, 0.4932$) and shared \texttt{L26} ($0.5073, 0.5055$; FPR surges to $24.9\%$ for \texttt{mean\_pool L26}), whereas question-span pooling preserves moderate AUROC ($0.7598$ L17, $0.7159$ L26), confirming that last-token aggregation carries forward static question signal rather than contextual reliability updates.
-
-\begin{figure*}[t]
-    \centering
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=0.84\linewidth]{../reports/figures/fig1_score_distributions.png}
-        \caption{Source (\texttt{C0}) vs.\ target (\texttt{C2}) error score distributions for primary probe \texttt{L26} ($n=829$ clusters) relative to frozen NP $\tau_0=0.5627$.}
-        \label{fig:dist}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=0.84\linewidth]{../reports/figures/fig2_paired_auroc_fpr.png}
-        \caption{Paired test change in AUROC ($+0.89\,\text{pp}$), operational FPR ($-1.52\,\text{pp}$), and secondary fixed-threshold recall ($-15.16\,\text{pp}$).}
-        \label{fig:global_auroc}
-    \end{minipage}
-\end{figure*}
-
-\subsection{Operational Threshold Transfer (\textbf{C1}, \textbf{C2}, and Accounting)}
-On calibration negatives ($n_0=249$), Eq.~\eqref{eq:np} selects rank $k=243$ ($\tau_0=0.5627$, tail $0.0323$, empirical cal FPR $6/249=2.41\%$). On held-out test ($n=829$), \texttt{C0} yields $\mathrm{TP}=137, \mathrm{FP}=12, \mathrm{TN}=373, \mathrm{FN}=307$ ($\mathrm{FPR}_0=12/385=3.12\%$, $\mathrm{Recall}_0=137/444=30.86\%$) and \texttt{C2} yields $\mathrm{TP}=81, \mathrm{FP}=5, \mathrm{TN}=308, \mathrm{FN}=435$ ($\mathrm{FPR}_2=5/313=1.60\%$, $\mathrm{Recall}_2=81/516=15.70\%$). Thus confirmatory \textbf{C1} (target breach above $5\%$) is \textbf{not rejected} ($p_{\mathrm{IUT}}=p_{\mathrm{breach}}=0.99958$, $p_{\mathrm{adj}}=0.99958$), nor is confirmatory \textbf{C2} (ROC-matched $\mathrm{Recall}@5\%$ drops $-9.21\,\text{pp}$, $95\%$ CI $[-17.38, +4.03]$, $p_{\mathrm{raw}}=0.28414$, $p_{\mathrm{adj}}=0.56829$).
-
-Crucially, however, the prespecified secondary fixed-threshold recall drops by \textbf{$-15.16\,\text{pp}$} (one-sided $95\%$ upper $-12.30\,\text{pp} < -10\,\text{pp}$ margin), while unflagged residual error climbs from $45.1\%$ to $58.5\%$ and risk-coverage shifts uniformly worse (Figure~\ref{fig:rc}).
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.78\linewidth]{../reports/figures/fig6_risk_coverage.png}
-    \caption{Risk-coverage trade-off across coverage ($1-\text{review rate}$) under frozen \texttt{L26} scoring on \texttt{C0} versus \texttt{C2}.}
-    \label{fig:rc}
-\end{figure}
-
-\begin{table}[t]
-\centering
-\small
 \setlength{\tabcolsep}{4pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lrr@{}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
-Exact Accounting Component & $\Delta \mathrm{FPR}$ & $\Delta \mathrm{Recall}$ \\
+Model & Detector / Probe & Cond. & Err Prev & AUROC [95\% CI] & FPR & Recall & R@5\% \\
 \midrule
-Source rate (\texttt{C0}) & 0.0312 & 0.3086 \\
-Target rate (\texttt{C2}) & 0.0160 & 0.1570 \\
-Total difference ($\Delta$) & \textbf{-0.0152} & \textbf{-0.1516} \\
+\multirow{6}{*}{\texttt{Qwen2.5-7B}} & \multirow{2}{*}{Primary \texttt{L26} ($C=10^{-4}$, $\tau_0=0.563$)} & \texttt{C0} & 0.536 & 0.805 [0.776, 0.833] & 0.031 & 0.309 & 0.396 \\
+ &  & \texttt{C2} & 0.622 & 0.814 [0.782, 0.843] & 0.016 & 0.157 & 0.304 \\
+ & \texttt{mean\_pool} (\texttt{L17}) & \texttt{C0 / C2} & --- & 0.762 / 0.501 & .010 / .080 & .151 / .066 & .286 / .048 \\
+ & \texttt{DiffInMeans} (\texttt{L26}) & \texttt{C0 / C2} & --- & 0.790 / 0.797 & .018 / .013 & .245 / .099 & .345 / .256 \\
+ & First-Token Entropy & \texttt{C0 / C2} & --- & 0.800 / 0.777 & .055 / .029 & .336 / .176 & .302 / .283 \\
+ & \texttt{TF-IDF} Question & \texttt{C0 / C2} & --- & 0.600 / 0.619 & .044 / .029 & .083 / .087 & .095 / .151 \\
 \midrule
-1. Within-stable ($w_1$ ref.) & -0.0096 & -0.1085 \\
-2. Weight shift ($w_1$ ref.) & +0.0036 & -0.0421 \\
-\quad \emph{(Alt.\ $w_0$ within / weight)} & \emph{(-0.0078/+0.0018)} & \emph{(-0.1261/-0.0245)} \\
-3. Entering transition group & +0.0064 & +0.0058 \\
-4. Leaving transition group & -0.0156 & -0.0068 \\
-\midrule
-Reconstruction abs.\ error & $<10^{-16}$ & $<10^{-16}$ \\
+\multirow{6}{*}{\texttt{Mistral-7B}} & \multirow{2}{*}{Primary \texttt{L19} ($C=10^{-4}$, $\tau_0=0.949$)} & \texttt{C0} & 0.374 & 0.742 [0.707, 0.774] & 0.029 & 0.152 & 0.252 \\
+ &  & \texttt{C2} & 0.470 & 0.752 [0.718, 0.785] & \textbf{0.073} & 0.341 & 0.264 \\
+ & Sensitivity \texttt{L29} ($\tau_0=0.749$) & \texttt{C0 / C2} & --- & 0.752 / 0.753 & .039 / .055 & .181 / .308 & .242 / .277 \\
+ & \texttt{mean\_pool} (\texttt{L16}) & \texttt{C0 / C2} & --- & 0.720 / 0.520 & .066 / .123 & .200 / .144 & .171 / .054 \\
+ & \texttt{DiffInMeans} (\texttt{L19}) & \texttt{C0 / C2} & --- & 0.717 / 0.729 & .039 / .105 & .142 / .413 & .171 / .228 \\
+ & First-Token Entropy & \texttt{C0 / C2} & --- & 0.700 / 0.635 & .025 / .023 & .174 / .100 & .268 / .162 \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Exact four-term accounting identity (Eq.~\eqref{eq:decomp}, $n=829$ primary clusters) shown with both target-weighted ($w_1$) and source-weighted ($w_0$) reference decompositions. Within-stable flag loss alone accounts for $71.6\%$ ($w_1$) or $83.2\%$ ($w_0$) of $\Delta\mathrm{Recall}$; positive denominator expansion ($444 \to 516$) accounts for the balance.}
-\label{tab:decomp}
-\end{table}
+\caption{Main held-out test metrics across both models on shared TriviaQA entity clusters ($n=829$) using frozen \texttt{C0}-calibrated NP thresholds ($B=\delta=0.05$). Paired \texttt{Mistral} minus \texttt{Qwen} differences: \texttt{C0} accuracy $+16.16\,\text{pp}$ ($[+12.67,+19.66]$), \texttt{C2} accuracy $+15.20\,\text{pp}$ ($[+11.46,+18.94]$), \texttt{C0} AUROC $-0.0637$ ($[-0.1035,-0.0248]$), \texttt{C2} AUROC $-0.0626$ ($[-0.1033,-0.0219]$). Additional Mistral baselines/poolings (\texttt{question\_end} $0.756/0.760$, \texttt{question\_span\_mean} $0.720/0.719$, \texttt{max\_rolling} $0.718/0.519$, \texttt{TF-IDF} $0.572/0.563$) are in Appendix~\ref{app:sens}.}
+\label{tab:main}
+\end{table*}
 
-Table~\ref{tab:decomp} presents the exact accounting decomposition (\texttt{abs\_err = 0.0}). On persistent errors $G_{11}$ ($n=411$), flags fall from $134$ to $78$ ($74$ retained, $60$ dropped $1\to 0$, $4$ gained $0\to 1$; rate $32.6\% \to 19.0\%$). Under Eq.~\eqref{eq:decomp}, within-stable flag suppression contributes $-10.85\,\text{pp}$ ($71.6\%$ of the $-15.16\,\text{pp}$ drop under target weight $w_1=0.797$, or $-12.61\,\text{pp} = 83.2\%$ under source weight $w_0=0.926$), while denominator growth from newly broken questions lowers the stable weight and contributes $-4.21\,\text{pp}$ ($27.8\%$, or $-2.45\,\text{pp}=16.2\%$ under $w_0$). On negatives, within-stable drops on $G_{00}$ ($-0.96\,\text{pp}$) and the exit of higher-scoring $G_{01}$ items ($-1.56\,\text{pp}$) lower empirical FPR.
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{../../context_transfer_mistral/reports/figures/fig_cm1_global_and_operating.png}
+    \caption{Cross-model synthesis ($n=829$ clusters): (a) global error ranking in \texttt{C0} and \texttt{C2} closely tracks or slightly trails the frozen static source score $s_0$ on target labels $y_1$, confirming \textbf{C3} ($D<+0.025$, $p_{\mathrm{adj}}=0.00060$ in both models); (b) frozen NP threshold transfer diverges into recall collapse in Qwen ($30.9\%\to 15.7\%$) versus FPR breach in Mistral ($2.9\%\to 7.3\%$), and independent target recalibration corrects both.}
+    \label{fig:cm1}
+\end{figure*}
 
-\subsection{Within-Question Sensitivity and Baselines}
+\subsection{Incremental Contextual Gain (\textbf{C3}) Replicates Across Model Families}
+Table~\ref{tab:main} and Figure~\ref{fig:cm1}(a) show that \texttt{C2} context prefixes raise error rates substantially on both backbones ($+8.6\,\text{pp}$ to $62.2\%$ in Qwen; $+9.7\,\text{pp}$ to $47.0\%$ in Mistral), while global error AUROC shifts minimally ($0.8053\to 0.8142$ Qwen; $0.7416\to 0.7517$ Mistral). Crucially, evaluating $s_1$ and frozen $s_0$ against the \emph{exact same} target labels $y_1$ confirms \textbf{C3} in both independent families:
+\begin{itemize}
+    \item \textbf{Qwen (\texttt{L26}):} $\mathrm{AUROC}(s_1,y_1)=0.8142$ vs.\ $\mathrm{AUROC}(s_0,y_1)=0.8224 \implies D=-0.0082$ ($95\%$ CI $[-0.0191, +0.0023]$, one-sided upper $+0.00058$, $p_{\mathrm{raw}}=0.00020$, Holm $p_{\mathrm{adj}}=0.00060$).
+    \item \textbf{Mistral (\texttt{L19}):} $\mathrm{AUROC}(s_1,y_1)=0.7517$ vs.\ $\mathrm{AUROC}(s_0,y_1)=0.7652 \implies D=-0.0136$ ($95\%$ CI $[-0.0322, +0.0049]$, one-sided upper $+0.00191$, $p_{\mathrm{raw}}=0.00020$, Holm $p_{\mathrm{adj}}=0.00060$).
+\end{itemize}
+The paired cross-model difference $D_{\mathrm{Mistral}} - D_{\mathrm{Qwen}} = -0.0053$ ($95\%$ CI $[-0.0277, +0.0168]$) shows no significant difference across architectures, and sensitivity checks agree across Qwen \texttt{L23} ($D=-0.0049$), Mistral \texttt{L29} ($D=-0.0049$, $p=0.00060$), and \texttt{DiffInMeans} ($-0.0120$ / $-0.0150$). We emphasize that one-sided exclusion of $\ge +0.025$ does not prove $D=0$: ordinary superiority fails in both ($p=0.941$ Qwen, $p=0.924$ Mistral), and unadjusted two-sided TOST holds in Qwen ($p=0.00180$) while remaining non-significant in Mistral ($p_{\mathrm{lower}}=0.1218$). Adding $d$ to $s_0$ in calibration-fitted conditional logistic regression on $N=1{,}000$ adds $-0.00020$ AUROC in Qwen and $+0.00275$ ($[-0.00003, +0.00559]$) in Mistral. Consistent with static difficulty carry-forward, whole-prompt \texttt{mean\_pool} collapses near chance ($0.501$ Qwen, $0.520$ Mistral), whereas last-token and question-span pooling retain global AUROC.
+
+\subsection{Bi-Directional Operational Threshold Failure (\textbf{C1}, \textbf{C2}) and Accounting}
+Operational transfer diverges sharply across backbones (Figure~\ref{fig:cm1}(b), Table~\ref{tab:ops}):
+\begin{itemize}
+    \item \textbf{Qwen (\textbf{C1} rejected, $p_{\mathrm{adj}}=0.9996$; recall collapse):} \texttt{C0} gives $\mathrm{TP}=137,\mathrm{FP}=12,\mathrm{TN}=373,\mathrm{FN}=307$ ($\mathrm{FPR}=3.12\%$, $\mathrm{Recall}=30.86\%$) and \texttt{C2} yields $\mathrm{TP}=81,\mathrm{FP}=5,\mathrm{TN}=308,\mathrm{FN}=435$ ($\mathrm{FPR}=1.60\%$, $\mathrm{Recall}=15.70\%$). Neither \textbf{C1} ($p_{\mathrm{breach}}=0.9996$) nor ROC-matched \textbf{C2} ($\Delta\mathrm{Recall}@5\%=-9.21\,\text{pp}$, $p_{\mathrm{adj}}=0.5683$) rejects under Holm control, yet fixed-threshold recall halves ($-15.16\,\text{pp}$, $71.6\%$ [$w_1$] or $83.2\%$ [$w_0$] from $G_{11}$ losing $60$ vs.\ gaining $4$ flags; Table~\ref{tab:ops}).
+    \item \textbf{Mistral (\textbf{C1} confirmed on $n=829$, $p_{\mathrm{adj}}=0.0455$; FPR breach):} \texttt{C0} yields $\mathrm{TP}=47,\mathrm{FP}=15,\mathrm{TN}=504,\mathrm{FN}=263$ ($\mathrm{FPR}=2.89\% \le 5\%$, $\mathrm{Recall}=15.16\%$), whereas \texttt{C2} jumps to $\mathrm{TP}=133,\mathrm{FP}=32,\mathrm{TN}=407,\mathrm{FN}=257$ ($\mathrm{FPR}=7.29\%$, exact binomial $p_{\mathrm{breach}}=0.02276$; source AUROC $>0.70$ $p=0.00860$; non-inferiority $p=0.00040$; Holm $p_{\mathrm{C1,adj}}=0.04552$). Recall rises ($+18.94\,\text{pp}$) only by exceeding the $5\%$ budget (on $N=1{,}000$, FPR is $35/552=6.34\%$, $p_{\mathrm{raw}}=0.0922$). Eq.~\eqref{eq:decomp} proves this $+4.40\,\text{pp}$ FPR breach arises almost entirely from within-stable false alarms on $G_{00}$ ($+4.56\,\text{pp}$, $7\to 27$ flags, $+20$ new FPs).
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Policy on \texttt{C2} ($n=829$) & $\tau$ & FPR [95\% Exact / Boot] & Recall & Prec. & Dominant Decomp. Term ($\Delta\text{Op}$) & Id.\ Err \\
+\midrule
+\multirow{2}{*}{\texttt{Qwen2.5-7B}} & Frozen \texttt{C0} ($\tau_0$) & 0.5627 & 0.0160 (5/313) & 0.1570 & 0.9419 & $G_{11}$ loss: $-10.85\,\text{pp}$ ($71.6\%$ of $-15.16$) & $<10^{-16}$ \\
+ & Recal.\ \texttt{C2} ($n_0=212$) & 0.3358 & 0.0575 [3.44, 8.94]\% & \textbf{0.3469} & 0.9086 & $+18.99\,\text{pp}$ recall ($+13.4\,\text{pp}$ rev.) & --- \\
+\midrule
+\multirow{2}{*}{\texttt{Mistral-7B}} & Frozen \texttt{C0} ($\tau_0$) & 0.9488 & \textbf{0.0729} (32/439) & 0.3410 & 0.8061 & $G_{00}$ gain: $+4.56\,\text{pp}$ ($\Delta\mathrm{FPR}=+4.40$) & $6.9\times 10^{-18}$ \\
+ & Recal.\ \texttt{C2} ($n_0=285$) & 1.0863 & \textbf{0.0456} [2.80, 6.95]\% & 0.2487 & 0.8291 & $-2.73\,\text{pp}$ FPR ($-5.8\,\text{pp}$ rev.) & --- \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Operational accounting decomposition and independent \texttt{C2} target NP recalibration ($B=\delta=0.05$) on $n=829$ clusters. Exact two-sided Clopper--Pearson $95\%$ CIs are shown for recalibrated empirical test FPRs ($18/313$ and $20/439$). Note Qwen recalibrated downward to recover recall; Mistral recalibrated upward to restore FPR control.}
+\label{tab:ops}
+\end{table*}
+
+\subsection{Why Thresholds Fail Oppositely: Projection Geometry}
+\label{sec:proj}
+Table~\ref{tab:geom} links geometric displacement (Eq.~\eqref{eq:proj}, identity max error $\le 1.42\times 10^{-15}$) directly to operational threshold behavior across all $N=1{,}000$ pairs:
+\begin{itemize}
+    \item In \textbf{Qwen} (\texttt{L26}), prefixes strongly move activations ($\mathbb{E}\|z_1-z_0\|_2=30.59$, $\|\mathbb{E}[\Delta z]\|_2=13.32$), yet the mean shift is nearly orthogonal to $w$ ($\cos=-0.0120$), leaving a negligible common logit shift ($-0.0156$, $7.6\%$ of $\mathrm{SD}(d)=0.2049$) while shrinking logit variance by $-35.3\%$ ($\mathrm{SD}(s_1)/\mathrm{SD}(s_0)=0.803$ on $n=829$). Tail crossings above $\tau_0$ evaporate, collapsing recall without raising FPR.
+    \item In \textbf{Mistral} (\texttt{L19}), the mean displacement aligns positively with $w$ ($\cos=+0.1238$, $\|\mathbb{E}[\Delta z]\|_2=34.92$), producing a large positive common shift of $+0.3941$ ($\mathrm{SD}(d)=0.3340$, ratio $0.848$) alongside minimal variance contraction ($\mathrm{SD}$ ratio $0.986$). Every transition group moves up by $+0.33$ to $+0.48$, flooding $\tau_0=0.9488$ with false positives ($+4.56\,\text{pp}$ on $G_{00}$).
+\end{itemize}
+Crucially, exploratory unlabeled mean-centering illustrates why heuristic unsupervised shift correction is insufficient: it removes Mistral's $+0.3792$ calibration shift ($\mathrm{FPR}\to 1.99\%$, $\mathrm{Recall}\to 10.04\%$ on $N=1{,}000$) at severe recall cost without an NP bound, while barely nudging Qwen ($\tau_0$ shift $-0.0161$, recall $15.35\%\to 16.53\%$) because variance contraction leaves the mean unchanged.
+
 \begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{3.5pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Group & $n$ & Flag \texttt{C0}$\to$\texttt{C2} & Gain / Loss & $\bar{d}$ ($\Pr(d>0)$) \\
+Model & $\|\mathbb{E}[\Delta z]\|$ & $\cos(\mathbb{E}[\Delta z],w)$ & $w^\top \mathbb{E}[\Delta z]$ & $\mathrm{Var}$ Ratio & $C$ & $\mathrm{AUROC}(d)$ [CI] \\
 \midrule
-$G_{00}$ (0$\to$0) & 280 & $6 \to 3$ & $+0 / -3$ & $+0.050$ (0.629) \\
-$G_{01}$ (0$\to$1) & 105 & $6 \to 3$ & $+0 / -3$ & $+0.020$ (0.533) \\
-$G_{10}$ (1$\to$0) & 33  & $3 \to 2$ & $+0 / -1$ & $+0.012$ (0.576) \\
-$G_{11}$ (1$\to$1) & 411 & $134 \to 78$ & $+4 / -60$ & $-0.099$ (0.319) \\
+Qwen (\texttt{L26}) & 13.32 & $-0.012$ & $-0.0156$ & 0.647 & 0.479 & 0.499 [0.391, 0.605] \\
+Mistral (\texttt{L19}) & 34.92 & $+0.124$ & $+0.3941$ & 0.971 & 0.495 & 0.580 [0.470, 0.688] \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Four-way paired correctness transitions and exact flag flows ($n=829$). Among $G_{01}$, $6$ were already flagged in \texttt{C0}, $0$ were newly flagged in \texttt{C2}, and $3$ were detected in \texttt{C2} via retained source flags.}
-\label{tab:transitions}
-\end{table}
-
-Table~\ref{tab:transitions} and Figure~\ref{fig:transitions} detail all four transition groups ($n=829$). Among the $105$ newly introduced errors ($G_{01}$), $6/105$ were already flagged under \texttt{C0}, \textbf{$0/105$ were newly flagged ($0\to 1$) under \texttt{C2}}, and $3/105$ lost their source flag ($1\to 0$), yielding \textbf{$3/105$ ($2.86\%$) total newly introduced errors detected in \texttt{C2}}. Meanwhile, $2/33$ recovered answers ($G_{10}$) remained unnecessarily flagged in \texttt{C2}. Across all $N=1{,}000$ items, $G_{01}=124$ splits into $73$ factual errors (Cat.\ B), $42$ explicit refusals/context-grounding statements (Cat.\ C), and $9$ malformed outputs (Cat.\ D).
-
-\begin{figure*}[t]
-    \centering
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=0.84\linewidth]{../reports/figures/fig3_transition_counts.png}
-        \caption{Counts across the four paired correctness-transition groups ($n=829$ primary clusters).}
-        \label{fig:transitions}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=0.84\linewidth]{../reports/figures/fig4_score_change_by_group.png}
-        \caption{Distributions of paired logit changes $d=s_1-s_0$ across transition groups. Mean shift is negative ($-0.099$) on $G_{11}$ rather than positive on $G_{01}$.}
-        \label{fig:d_dist}
-    \end{minipage}
-\end{figure*}
-
-Table~\ref{tab:within} compares dynamic transition sensitivity across predictors (Figure~\ref{fig:d_dist}, Figure~\ref{fig:within}). Raw probe change $d$ reaches balanced concordance $C=0.479$ ($95\%$ CI $[0.383, 0.577]$) and within-question $\mathrm{AUROC}(d)=0.499$ ($95\%$ CI $[0.391, 0.605]$), showing no statistically detectable separation beyond $0.50$. Calibration-residualized $d_{\mathrm{resid}}$ ($\beta=-0.242$ fitted on \texttt{calibration}) obtains $0.505$, while reversed static score $-s_0$ scores $0.470$ (failing to replicate its noisy pilot score of $0.742$).
-
-First-token entropy yields a higher point estimate ($\mathrm{AUROC}=0.596$, $C=0.590$), yet its paired difference against $d$ has a wide confidence interval crossing zero ($+0.0973$, $95\%$ CI $[-0.0539, +0.2506]$); thus \textbf{we do not claim general superiority of entropy over probes}. In an exploratory conditional model fitted on \texttt{calibration} and evaluated on $N=1{,}000$ \texttt{test} items, adding $d$ to static $s_0$ gives $\Delta\mathrm{AUROC}=-0.00020$ ($95\%$ CI $[-0.00048, +0.00007]$), whereas adding $\Delta e$ to $e_0$ gains $+0.01882$ ($[+0.00790, +0.03013]$), though \texttt{rev\_e0} alone already separates transitions at $0.591$.
-
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Transition Predictor ($n=829$) & $C$ & Within AUROC \\
-\midrule
-Constant baseline ($d=0$) & 0.500 & 0.500 \\
-Static source score $s_0$ & --- & 0.530 \\
-Reversed source score $-s_0$ & --- & 0.470 \\
-Probe change $d=s_1-s_0$ (\texttt{L26}) & 0.479 & 0.499 \\
-Cal.-residualized $d_{\mathrm{resid}}$ (\texttt{L26}) & 0.526 & 0.505 \\
-Probe change $d$ (\texttt{L23}) & 0.497 & 0.540 \\
-\texttt{DiffInMeans} change (\texttt{L26}) & 0.526 & 0.456 \\
-First-token entropy $\Delta e$ & 0.590 & 0.596 \\
-Cal.-residualized $\Delta e_{\mathrm{resid}}$ & 0.571 & 0.567 \\
-\bottomrule
-\end{tabular}%
-}
-\caption{Within-question transition tracking between newly introduced errors ($G_{01}$, $n=105$) and recoveries ($G_{10}$, $n=33$). Difference between entropy and probe within-AUROC ($+0.0973$, CI $[-0.0539, +0.2506]$) crosses zero.}
-\label{tab:within}
+\caption{Representation projection geometry ($N=1{,}000$) alongside transition concordance $C$ and $\mathrm{AUROC}(d)$ ($n=829$, $G_{01}$ vs.\ $G_{10}$). Qwen shifts orthogonally and contracts variance; Mistral shifts positively along $w$.}
+\label{tab:geom}
 \end{table}
 
 \begin{figure*}[t]
     \centering
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=0.84\linewidth]{../reports/figures/fig5_global_vs_within.png}
-        \caption{Global error AUROC (\texttt{C0}, \texttt{C2}) vs.\ within-question sensitivity ($\mathrm{AUROC}(d)$ and concordance $C$) on $n=829$ primary clusters.}
-        \label{fig:within}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.48\textwidth}
-        \centering
-        \includegraphics[width=0.84\linewidth]{../reports/figures/fig7_representation_projection.png}
-        \caption{Mean projected activation shifts $w^\top(z_1-z_0)$ across transition groups ($n=829$) relative to the negligible common offset ($-0.0156$).}
-        \label{fig:proj}
-    \end{minipage}
+    \includegraphics[width=0.98\linewidth]{../../context_transfer_mistral/reports/figures/fig_cm2_transitions_and_entropy.png}
+    \caption{Within-question transition analysis ($n=829$ clusters): (a) paired correctness transition counts across both models ($G_{01}=105$ Qwen vs.\ $110$ Mistral, with $23$ shared clusters); (b) within-question discrimination ($G_{01}$ vs.\ $G_{10}$) across raw $d$, calibration-residualized $d_{\mathrm{resid}}$, reversed static $-s_0$, and first-token entropy $\Delta e / \Delta e_{\mathrm{resid}}$. Neither probes nor entropy achieve statistically robust universal within-question superiority.}
+    \label{fig:cm2}
 \end{figure*}
 
-\subsection{Representation Projection Geometry}
-Eq.~\eqref{eq:proj} holds to $1.42\times 10^{-15}$ across $N=1{,}000$ paired states. Although long prefixes displace hidden states substantially ($\mathbb{E}\|z_1-z_0\|_2=30.59$, $\|\mathbb{E}[\Delta z]\|_2=13.32$), the mean displacement vector is nearly orthogonal to $w$ ($\cos=-0.0120$). This yields a negligible common logit offset ($-0.0156$), only $7.6\%$ of the item-level change dispersion ($\mathrm{SD}(d)=0.2049$). Instead, \texttt{C2} logits exhibit $-35.3\%$ variance contraction ($\mathrm{Var}(s)$ $0.2976 \to 0.1925$; on $n=829$, $\mathrm{SD}(s_1)/\mathrm{SD}(s_0)=0.803$, $\mathrm{corr}(s_0,s_1)=0.929$) and negative regression-to-mean covariance ($\mathrm{Cov}(s_0, d) = -0.0735$; Figure~\ref{fig:proj}). Geometrically, pulling extreme tail logits inward accounts for why fixed threshold crossings vanish on persistent errors ($G_{11}$ mean shift $-0.099$) without asserting an identified causal neural circuit. At Layer $23$, a modest $+0.1002$ positive offset co-occurs with $3.83\%$ FPR and $22.87\%$ recall.
+\subsection{Within-Question Sensitivity and First-Token Entropy}
+On $n=829$, paired correctness reversals occur at nearly identical rates ($G_{01}=105, G_{10}=33$ Qwen; $G_{01}=110, G_{10}=30$ Mistral), yet individual items differ substantially ($23/829$ shared $G_{01}$, Figure~\ref{fig:cm2}(a)). In Qwen, $d$ sits strictly at chance ($C=0.479$, $\mathrm{AUROC}(d)=0.499$ $[0.391, 0.605]$, $d_{\mathrm{resid}}=0.505$; $0/105$ newly flagged $G_{01}$ errors, $3/105$ total flagged via retained source flags). In Mistral, positive drift pushes $89.1\%$ ($98/110$) of $G_{01}$ upward ($8\to 33$ flagged, $25$ newly flagged, $30.0\%$ detected), yet pushes $90.0\%$ ($27/30$) of $G_{10}$ recoveries upward too ($1\to 5$ flagged), leaving balanced concordance $C=0.495$ ($[0.439, 0.562]$). Shift-invariant $\mathrm{AUROC}(d)$ reaches $0.580$ ($[0.470, 0.688]$; $d_{\mathrm{resid}}=0.594$, $+0.094$ above $0.50$, CI $[-0.017, +0.200]$), surpassing the reversed static baseline $-s_0 = 0.436$ ($+0.145$, CI $[+0.003, +0.279]$) while remaining too noisy to establish reliable above-chance tracking.
 
-\subsection{Target Recalibration and Supervision Cost}
-Table~\ref{tab:recovery} and Figure~\ref{fig:supcost} evaluate independent NP recalibration on \texttt{calibration} \texttt{C2} ($n_0=212$ negatives $\to \tau_1=0.3358$, rank $k=207$, finite-sample tail $0.0436$). On held-out \texttt{C2} test ($n=829$), error recall rebounds from $15.70\%$ to $34.69\%$ ($+18.99\,\text{pp}$, $95\%$ CI $[+15.61, +22.42]$) at $90.86\%$ precision and $23.76\%$ review rate, while empirical test FPR reaches $18/313 = 5.75\%$ (exact two-sided Clopper--Pearson $95\%$ CI $[3.44\%, 8.94\%]$). Thus calibration satisfies finite-sample validity assumptions ($n_0=212$ cluster negatives, exchangeability), yet does not establish empirical out-of-sample control strictly below $5\%$ on test realization. Across resampled target budgets, feasibility depends critically on \textbf{eligible correct-answer ($y_1=0$) calibration counts ($n_0 \ge 59$)} rather than raw sampled questions: at $N_{\mathrm{cal}}=100$ questions ($\bar{n}_0=43.7$), refusal is $100\%$; at $N_{\mathrm{cal}}=150$ ($\bar{n}_0=64.3$), refusal is $14\%$; at $N_{\mathrm{cal}}=200$ ($\bar{n}_0=87.0$), refusal reaches $0\%$ ($20.1\%$ mean recall); and $N_{\mathrm{cal}}=450$ ($\bar{n}_0=195.3$) reaches $31.1\%$ mean recall at $5.08\%$ mean FPR. Exploratory unlabeled mean-centering shifts $\tau_0$ by $-0.0161$ and changes recall negligibly ($15.35\% \to 16.53\%$ on $N=1{,}000$), consistent with variance contraction rather than a global mean shift.
+Equally important, Figure~\ref{fig:cm2}(b) refutes any general superiority claim for prefill first-token entropy: while Qwen entropy achieves $\mathrm{AUROC}=0.596$ vs.\ probe $0.499$ ($+0.097$, CI $[-0.054, +0.251]$), Mistral entropy drops to $\mathrm{AUROC}=0.528$ vs.\ probe $0.580$ ($-0.052$, CI $[-0.228, +0.125]$), and global Mistral entropy degrades from $0.700$ to $0.635$ ($D_{\mathrm{ent}}=-0.0771$). Outcome categories explain this divergence: across $N=1{,}000$, Qwen \texttt{C2} produces $167$ Category C refusals ($42/124=33.9\%$ of $G_{01}$, largely formulaic prefixes lowering token-0 uncertainty, further amplified under instruction control \texttt{C2\_ctrl} from $146/829$ to $188/829$; Appendix~\ref{app:ctrl}), whereas Mistral generates only $51$ refusals ($19/123=15.4\%$ of $G_{01}$, $\text{both}=23$) and fails chiefly via sentence-level verbosity hitting the $24$-token limit ($80/123$ truncated $G_{01}$, $99/123$ factual errors).
 
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-\texttt{C2} Policy ($n=829$) & $\tau$ & FPR & Recall & Prec. & Rev. \\
-\midrule
-Frozen \texttt{C0} thr. & 0.5627 & 0.0160 & 0.1570 & 0.9419 & 0.1037 \\
-Target \texttt{C2} recal. & 0.3358 & 0.0575 & \textbf{0.3469} & 0.9086 & 0.2376 \\
-$\Delta$ (Recal. $-$ Frozen) & --- & +0.0415 & +0.1899 & -0.0332 & +0.1339 \\
-\bottomrule
-\end{tabular}%
-}
-\caption{Frozen vs.\ independently \texttt{C2}-recalibrated operational policies ($n_0=212$ calibration negatives). Empirical recalibrated FPR is $18/313=5.75\%$ (exact 95\% Clopper--Pearson CI $[3.44\%, 8.94\%]$); recall recovers without claiming proven target FPR control.}
-\label{tab:recovery}
-\end{table}
-
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.78\linewidth]{../reports/figures/fig8_supervision_cost.png}
-    \caption{Supervision-cost sweep over target \texttt{C2} calibration size. Feasibility depends on having $\ge 59$ eligible correct-answer ($y_1=0$) negatives ($N_{\mathrm{cal}}\le 100$ yields $\bar{n}_0\le 43.7$ and $100\%$ NP refusal).}
-    \label{fig:supcost}
-\end{figure}
-
-\subsection{Instruction-Matched Control and Sensitivity Checks}
-Under explicit instructions that accompanying passages may be unrelated (\texttt{C0\_ctrl} $\to$ \texttt{C2\_ctrl}, exploratory control), global AUROC ($n=829$) moves from $0.7934$ to $0.8386$ ($D=-0.0179$ below $s_0=0.8565$), fixed-threshold recall drops further from $28.38\%$ to $9.53\%$ ($-18.85\,\text{pp}$), and $\mathrm{AUROC}(d)=0.5114$. Rather than eliminating context-grounding refusals, explicit control instructions \emph{increased} Category C refusals on $n=829$ from $146/829$ ($17.61\%$) to $188/829$ ($22.68\%$, $+5.07\,\text{pp}$, $95\%$ CI $[+2.41, +7.84]\,\text{pp}$) alongside a $+1.21\,\text{pp}$ baseline shift ($1/829$ [$0.12\%$] $\to 11/829$ [$1.33\%$]), yielding an interaction of $+3.86\,\text{pp}$ ($[+1.09, +6.88]$) while truncations rose ($143/829 \to 348/829$). Corresponding full-sample ($N=1{,}000$) counts rose from $167/1{,}000$ ($16.70\%$) to $215/1{,}000$ ($21.50\%$) on \texttt{C2} ($1/1{,}000 \to 12/1{,}000$ on \texttt{C0}; truncations $157/1{,}000 \to 388/1{,}000$). Boilerplate control-prompt refusals lowered first-token entropy ($1.217 \to 0.866$ on $n=829$) and reduced entropy within-question AUROC ($0.596 \to 0.461$).
-
-Finally, headline estimates remain consistent across strict exact-match ($D=-0.0031$, recall $28.1\% \to 14.3\%$, within-AUROC $0.569$), lenient grading ($D=-0.0106$, recall $31.3\% \to 16.0\%$, within-AUROC $0.488$), and Cat.\ E boundaries ($D=-0.0100$ / $-0.0082$).
+\subsection{Target Recalibration, Supervision Cost, \& Grading Sensitivity}
+Table~\ref{tab:ops} shows that independent NP calibration on held-out \texttt{calibration C2} handles \emph{both} opposite threshold failures without altering ranking: in Qwen ($n_0=212$, $\tau_1=0.3358$), recall rebounds $+18.99\,\text{pp}$ ($15.70\%\to 34.69\%$) while test FPR settles at $18/313=5.75\%$ (exact $95\%$ CI $[3.44\%, 8.94\%]$); in Mistral ($n_0=285$, $\tau_1=1.0863$), test FPR is pulled back inside the $5\%$ budget ($7.29\%\to 4.56\%$, $20/439$, exact CI $[2.80\%, 6.95\%]$, $\Delta\mathrm{FPR}=-2.73\,\text{pp}$) at $24.87\%$ recall and $82.91\%$ precision. Subsampling \texttt{calibration C2} confirms that feasibility depends on \textbf{eligible correct-answer negatives ($n_0 \ge 59$)} rather than raw question budgets (Appendix~\ref{app:ctrl}): at $N_{\mathrm{cal}}=100$, Qwen refuses $100\%$ ($\bar{n}_0=43.7$) while Mistral refuses $50\%$ ($\bar{n}_0=58.1$); $0\%$ refusal requires $N_{\mathrm{cal}} \ge 150\text{--}200$. Finally, all headline patterns hold across strict, lenient, and Category-E relabelings in both models (Appendix~\ref{app:sens}).
 
 \section{Discussion}
 \label{sec:disc}
 
-Our four-part analysis isolates why conventional probe evaluations mislead operational oversight under context shift. Because the \texttt{L26} last-token probe relies primarily on static difficulty signals preserved at prompt end ($s_0$ matching or exceeding $s_1$ on $y_1$), global target AUROC stays above $0.81$ even while the probe fails to add contextual information (\textbf{C3}) and shows no detectable tracking of within-question outcome flips ($\mathrm{AUROC}(d)=0.499$). Simultaneously, variance contraction and error growth coincide with a silent operational failure: fixed thresholds satisfy low FPR ($1.60\%$) while losing half of all detections ($15.70\%$ recall), which unlabeled mean-centering misses because common mean displacement along $w$ is nearly zero ($-0.0156$). Reliable deployment therefore requires monitoring dispersion alongside FPR, budgeting sufficient \emph{negative} ($y=0$) target calibration examples ($n_0 \ge 59$ minimum, practically hundreds of questions), and validating contextual sensitivity directly on fresh outcome transitions.
+Combining two distinct transformer families reveals a cleaner diagnostic picture than either model alone. High global target AUROC ($0.814$ Qwen, $0.752$ Mistral) is driven largely by static difficulty signals carried into final-token states ($s_0$ matching or exceeding $s_1$ on $y_1$), explaining why \textbf{C3} excludes $\ge +0.025$ contextual improvement identically on both architectures ($p_{\mathrm{adj}}=0.00060$). Yet practical monitoring cannot ignore threshold transfer simply because one backbone fails conservatively: whether context shifts shrink score dispersion (causing silent $-15.16\,\text{pp}$ recall collapse in Qwen) or push activations along the probe axis (breaching FPR at $7.29\%$ in Mistral) depends on non-universal geometric alignment ($\cos(\mathbb{E}[\Delta z],w)$). Practitioner protocols must therefore evaluate static $s_0$ baselines on target outcomes, decouple within-question change scores from static-score inheritance, budget sufficient labeled target negatives ($n_0 \ge 59$ minimum, practically hundreds) for NP recalibration, and pair global ranking with dispersion and transition audits.
 
 \section{Conclusion}
 \label{sec:conc}
 
-Evaluating \texttt{Qwen2.5-7B-Instruct} on \textsc{TriviaQA} ($n=829$ clusters, $6{,}664$ zero-failure slots), we show that high global target AUROC conceals negligible incremental contextual gain over frozen static scores (\textbf{C3}, $p_{\mathrm{adj}}=0.00060$), chance ($\mathrm{AUROC}(d)=0.499$, CI spanning $0.50$), and a $-15.16\,\text{pp}$ secondary fixed-threshold recall drop accompanying $-35.3\%$ variance contraction. Same-target static baselines and transition accounting are essential before trusting pre-generation monitors across context shifts.
+Across $11{,}024$ deterministic inference slots spanning \texttt{Qwen2.5-7B-Instruct} and \texttt{Mistral-7B-Instruct-v0.3} on shared \textsc{TriviaQA} clusters ($n=829$), pre-generation error probes retain substantial global target AUROC while failing to deliver $\ge +0.025$ incremental contextual AUROC over frozen short-context scores (\textbf{C3}, $p_{\mathrm{adj}}=0.00060$ in both families). Meanwhile, frozen NP thresholds fail in model-specific ways---recall halving under variance contraction in Qwen versus FPR breach under positive projection drift in Mistral---underscoring that same-target static baselines, projection/dispersion monitoring, and independent target-negative calibration are essential before deploying pre-generation monitors under context shift.
 
 \section*{Limitations}
-All primary confirmatory findings currently come from a single model family and checkpoint (\texttt{Qwen2.5-7B-Instruct}, NF4 quantization) on a single short-answer factual QA benchmark (\textsc{TriviaQA}); cross-family external replication and non-QA benchmarks remain essential open work. Second, our \texttt{C2} intervention bundles token length ($1{,}024$), unrelated \textsc{WikiText} text, and prefix placement; optional topical and suffix controls were deprioritized and not executed here. Third, $42/124$ full-set $G_{01}$ errors reflect refusals or prompt confusion rather than factual hallucinations, and prompt rewording alters refusal rates directly. Fourth, entity clustering prevents cross-split entity overlap without proving full IID independence across TriviaQA questions. Fifth, blind auditing covered a $150$-item stratified sample rather than all generations, and our geometric projection analysis describes linear weight alignment rather than causal neural circuits.
+First, both models are 7B open-weight instruct transformers (\texttt{NF4} quantization; \texttt{bfloat16} compute on Qwen versus \texttt{float16} 4-bit compute validated pre-test on Turing T4 for Mistral) evaluated on a single English factual QA benchmark (\textsc{TriviaQA}); behavior on larger backbones, unquantized weights, reasoning chains, or non-QA tasks remains unverified. Second, cross-model comparisons evaluate the same held-out clusters rather than independent question pools (creating cross-model correlation accounted for by paired bootstrap) and slice Mistral \texttt{C2} prefixes from Qwen's \textsc{WikiText} articles under SentencePiece token limits, yielding contiguous prefixes rather than byte-identical passages. Third, our \texttt{C2} manipulation bundles length ($\sim 1{,}024$), unrelated topics, and prefix position; topical (\texttt{C3}) and suffix (\texttt{C4}) controls were deprioritized. Fourth, behavioral errors blend factual mistakes, context-grounding refusals ($17.6\%$ Qwen vs.\ $5.2\%$ Mistral in \texttt{C2}), and $24$-token verbosity truncations ($345/1{,}000$ in Mistral \texttt{C2}). Fifth, entity clustering mitigates shared-entity dependence without proving strict IID sampling, and blinded human-equivalent audits sampled $150$ stratified items per model rather than every test response.
 
 \section*{Ethics Statement}
-This study relies strictly on public benchmarks (\textsc{TriviaQA}, \textsc{WikiText-103-raw-v1} CC-BY-SA-3.0) and an open-weights model, involving no human subjects, private PII, or crowdworkers. Operationally, deploying fixed-threshold pre-generation probes calibrated on short prompts under shifting context lengths can silently halve error recall while displaying deceptively low false-positive rates; practitioners should combine threshold calibration with dispersion monitoring and target-domain negative validation.
+This research uses strictly public benchmarks (\textsc{TriviaQA}, \textsc{WikiText-103-raw-v1} CC-BY-SA-3.0) and Apache-2.0 open-weight models without PII, human subjects, or crowdworkers. Operational takeaway: trusting high global AUROC or uncalibrated short-prompt review thresholds under context shifts can silently halve error capture (Qwen) or break false-alarm budgets (Mistral); practitioners should pair NP validation on target negatives with dispersion and transition monitoring.
 
 \section*{AI Assistance Disclosure}
-Following ACL Publication Ethics and Responsible NLP Checklist Question E1, an LLM-based research engineering assistant supported experiment pipeline scripting, statistical verification checks, and LaTeX drafting/editing. All protocols, confirmatory claims, arithmetic audits, cited bibliography, and final scientific interpretations remain the sole responsibility of the human researcher upon manual review prior to submission.
+Following ACL Publication Ethics and Responsible NLP Checklist Question E1, an LLM-based research engineering assistant assisted with pipeline scripting, Kaggle execution orchestration, arithmetic/bootstrap verification scripts, plotting, and LaTeX drafting/editing. All experimental locks, confirmatory hypotheses, cross-model protocols, arithmetic reconciliations, cited bibliography, and scientific claims were audited and remain the responsibility of the human researcher upon manual review prior to submission.
 
 \bibliography{references}
 
 \appendix
 
-\section{All-Items Sensitivity and Confusion Summary}
+\section{Confirmatory Ledger and All-Items ($N=1{,}000$) Sensitivity}
 \label{app:allitems}
-Across all $N=1{,}000$ paired test items ($829$ cluster blocks, \texttt{L26} $\tau_0=0.5627$), \texttt{C0} yields $\mathrm{TP}=149, \mathrm{FP}=15, \mathrm{TN}=478, \mathrm{FN}=358$ ($\mathrm{FPR}=3.04\%$, $\mathrm{Recall}=29.39\%$, $\mathrm{AUROC}=0.8109$), while \texttt{C2} yields $\mathrm{TP}=91, \mathrm{FP}=5, \mathrm{TN}=402, \mathrm{FN}=502$ ($\mathrm{FPR}=1.23\%$, $\mathrm{Recall}=15.35\%$, $\mathrm{AUROC}=0.8210$, $D=-0.0089$, $C=0.5110$, within-$\mathrm{AUROC}(d)=0.5316$). Groups are $G_{00}=369, G_{01}=124, G_{10}=38, G_{11}=469$. Independent Python verification passes $20/20$ checks across both estimands (\texttt{abs\_err} $\le 2.78\times 10^{-17}$ on $N=1{,}000$ and $0.0$ on $n=829$).
+Table~\ref{tab:app_all} summarizes all locked confirmatory decisions and All-Items ($N=1{,}000$ cluster-block bootstrap) sensitivities alongside shared-question outcome overlap across Qwen and Mistral.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Model & Regime & C1 (IUT) $p_{\mathrm{raw/adj}}$ & C2 ($\Delta R@5$) $p_{\mathrm{raw/adj}}$ & C3 ($D<+.025$) $p_{\mathrm{raw/adj}}$ & $D$ [95\% CI] & $G_{00}/G_{01}/G_{10}/G_{11}$ \\
+\midrule
+Qwen & \texttt{CR\_829} & .9996 / .9996 (F) & .2841 / .5683 (F) & .0002 / .0006 (T) & $-.0082$ $[-.019,.002]$ & 280 / 105 / 33 / 411 \\
+Qwen & \texttt{ALL\_1000} & .9999 / .9999 (F) & .2641 / .5283 (F) & .0002 / .0006 (T) & $-.0089$ $[-.019,.001]$ & 369 / 124 / 38 / 469 \\
+Mistral & \texttt{CR\_829} & \textbf{.0228 / .0455 (T)} & .9322 / .9322 (F) & .0002 / .0006 (T) & $-.0136$ $[-.032,.005]$ & 409 / 110 / 30 / 280 \\
+Mistral & \texttt{ALL\_1000} & .0922 / .1844 (F) & .9506 / .9506 (F) & .0002 / .0006 (T) & $-.0136$ $[-.030,.003]$ & 514 / 123 / 38 / 325 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Holm-adjusted confirmatory decisions across both models and both estimands (\texttt{CR\_829} primary, \texttt{ALL\_1000} cluster-bootstrap sensitivity; T = rejected, F = not rejected). On $N=1{,}000$, Mistral \texttt{C0} yields $\mathrm{TP}=53,\mathrm{FP}=15,\mathrm{TN}=622,\mathrm{FN}=310$ ($\mathrm{FPR}=2.35\%$, $\mathrm{Recall}=14.60\%$, $\mathrm{AUROC}=0.7531$) and \texttt{C2} yields $\mathrm{TP}=146,\mathrm{FP}=35,\mathrm{TN}=517,\mathrm{FN}=302$ ($\mathrm{FPR}=6.34\%$, $\mathrm{Recall}=32.59\%$, $\mathrm{AUROC}=0.7662$); recalibration ($n_0=349$, $\tau_1=1.0191$) achieves $4.71\%$ FPR and $27.46\%$ recall. Shared-question overlap on $N=1{,}000$: \texttt{C0} errors both $=299$, Qwen-only $=208$, Mistral-only $=64$; \texttt{C2} errors both $=374$, Qwen-only $=219$, Mistral-only $=74$; \texttt{C2} refusals both $=23$, Qwen-only $=144$, Mistral-only $=28$. Both models pass $20/20$ independent arithmetic checks ($\text{abs err}\le 2.78\times 10^{-17}$ Qwen; $\le 6.94\times 10^{-18}$ Mistral).}
+\label{tab:app_all}
+\end{table*}
+
+\section{Layer, Pooling, and Grading Sensitivity}
+\label{app:sens}
+Table~\ref{tab:app_sens} summarizes alternative dev-layer (\texttt{L23}, \texttt{L29}), representation pooling, TF-IDF baseline, and grading-rubric sensitivity analyses across both backbones alongside Mistral's $24$-token verbosity truncation diagnostics.
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Model & Variant ($n=829$) & \texttt{C0}/\texttt{C2} AUROC & $D$ & FPR (\texttt{C0}$\to$\texttt{C2}) & Rec (\texttt{C0}$\to$\texttt{C2}) & $\mathrm{AUROC}(d)$ \\
+\midrule
+Qwen & \texttt{L23} (sens.) & .814 / .825 & $-.0049$ & .029 / .038 & .300 / .229 & 0.540 \\
+Qwen & Strict / Lenient & --- / --- & $-.0031$ / $-.0106$ & --- & .281/.143 | .313/.160 & .569 / .488 \\
+Mistral & \texttt{question\_end} (\texttt{L19}) & .756 / .760 & $+.0034$ & .035 / .030 & .177 / .159 & 0.593 \\
+Mistral & \texttt{question\_span\_mean} & .720 / .719 & $+.0053$ & .056 / .066 & .203 / .264 & 0.534 \\
+Mistral & \texttt{max\_rolling} (\texttt{L16}) & .718 / .519 & $-.1961$ & .062 / .000 & .200 / .000 & 0.486 \\
+Mistral & \texttt{TF-IDF} Question & .572 / .563 & $+.0000$ & .019 / .021 & .039 / .033 & 0.500 \\
+Mistral & Strict EM & .749 / .784 & $+.0079$ & .007 / .016 & .111 / .254 & 0.679 \\
+Mistral & Lenient / Cat-E=0 & .748/.762 | .743/.756 & $-.0086$ / $-.0095$ & .028/.071 | .028/.071 & .159/.353 | .159/.349 & .579 / .583 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Prespecified layer, pooling, baseline, and rubric sensitivities ($n=829$). Truncation diagnostics on Mistral $N=1{,}000$: \texttt{C0} truncations $181/1{,}000$ ($58.0\%$ err vs.\ $31.5\%$ non-trunc), \texttt{C2} truncations $345/1{,}000$ ($70.1\%$ err vs.\ $31.5\%$ non-trunc); $80/123$ $G_{01}$ failures hit the $24$-token cap.}
+\label{tab:app_sens}
+\end{table*}
+
+\section{Qwen Instruction Control \& Target Calibration Budget}
+\label{app:ctrl}
+Under explicit instructions permitting parametric knowledge use regardless of passage relevance (\texttt{C0\_ctrl} $\to$ \texttt{C2\_ctrl}, exploratory Qwen control), global AUROC ($n=829$) moves from $0.7934$ to $0.8386$ ($D=-0.0179$ below $s_0=0.8565$), fixed-threshold recall drops $28.38\%\to 9.53\%$, and $\mathrm{AUROC}(d)=0.5114$, while Category C refusals \emph{rise} from $146/829$ ($17.61\%$) to $188/829$ ($22.68\%$, $+5.07\,\text{pp}$, $95\%$ CI $[+2.41,+7.84]$; interaction $+3.86\,\text{pp}$; $N=1{,}000$ refusals $167\to 215$).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.85\linewidth]{../reports/figures/fig8_supervision_cost.png}
+    \caption{Qwen \texttt{C2} calibration sample-size sweep: feasibility requires $n_0 \ge 59$ eligible correct-answer negatives ($N_{\mathrm{cal}}\le 100$ yields $\bar{n}_0\le 43.7$ and $100\%$ NP refusal; in Mistral with higher \texttt{C2} accuracy, $N_{\mathrm{cal}}=100$ gives $\bar{n}_0=58.1$ and $50\%$ refusal, dropping to $0\%$ at $N_{\mathrm{cal}}\ge 150$).}
+    \label{fig:app_sup}
+\end{figure}
 
 \end{document}
