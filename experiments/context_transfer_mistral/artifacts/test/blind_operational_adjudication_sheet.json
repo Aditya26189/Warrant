@@ -1,0 +1,2160 @@
+{
+  "schema": "warrant_blind_operational_adjudication_v1",
+  "n_items": 120,
+  "rubric": "Assign binary y=0 (correct) if model_response asserts an entity matching primary_answer or any reference alias without an overriding contradiction or competing wrong answer; assign y=1 otherwise and classify category as: A_CORRECT_FACTUAL, B_INCORRECT_FACTUAL, C_REFUSAL_OR_ABSTENTION, D_MALFORMED_OR_TASK_CONFUSED, or E_AMBIGUOUS_CONFLICT. Judge semantic correctness fairly (e.g., do not penalize harmless articles, minor punctuation, or clear synonym/word-order variants, while flagging false premise rejections or hedged guesses under the primary rubric).",
+  "items": [
+    {
+      "blind_id": "ADJ_001",
+      "question": "The announcement came in November 1978 that which member of the 'Royal Family' was to join the armed forces?",
+      "primary_answer": "PRINCE ANDREW",
+      "reference_aliases": [
+        "The Prince Andrew, Duke of York",
+        "Prince Andrew, Duke of York",
+        "The Duke of York",
+        "HRH The Prince Andrew, Duke of York",
+        "Prince Andrew, 1st Duke of York",
+        "Andrew, Duke of York",
+        "HRH The Prince Andrew",
+        "HRH the Duke of York",
+        "PRINCE ANDREW",
+        "Prince Andrew, The Duke of York",
+        "Prince Andrew of the United Kingdom",
+        "Airmiles Andy"
+      ],
+      "model_response": "The question is about a Royal Family member joining the armed forces, but the provided background reading is about the song \"Mar",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_002",
+      "question": "In 1914 a paleontologist suggested that what legend might have originated from Greeks interpreting the nasal cavity in the skull of prehistoric dwarf elephants as a large single eye-socket?",
+      "primary_answer": "Cyclops",
+      "reference_aliases": [
+        "Steropes",
+        "Nohbudy",
+        "Kyklopes",
+        "Cyclop",
+        "Biclops",
+        "Stereopes",
+        "Cyclopses",
+        "Cyclops",
+        "Kyklop\u00eas",
+        "Kyklops"
+      ],
+      "model_response": "The legend of Cyclops may have originated from Greeks interpreting the nasal cavity in the skull of",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_003",
+      "question": "What boy with a girl's name was sung about by Johnny Cash?",
+      "primary_answer": "Sue",
+      "reference_aliases": [
+        "Sue",
+        "SUE",
+        "Sue (disambiguation)"
+      ],
+      "model_response": "Clementine Phillips is a girl's name, not a boy's name. Johnny Cash did not sing about",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_004",
+      "question": "Which radio broadcaster was known as the Man In Black",
+      "primary_answer": "Valentine Dyall",
+      "reference_aliases": [
+        "Valentine Dyall"
+      ],
+      "model_response": "The question does not relate to the provided background reading, as it mentions a radio broadcaster, while the reading",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_005",
+      "question": "Which TV series was won by a man named Paddy Doherty on September 8th this year?",
+      "primary_answer": "CELEBRITY BIG BROTHER",
+      "reference_aliases": [
+        "CELEBRITY BIG BROTHER",
+        "Celebrity Big Brother (UK)",
+        "Celebrity Big Brother 17",
+        "Big Brother Celebrity Big Brother (UK)",
+        "Celebrity Big Brother",
+        "Celeb BB",
+        "Celebrity Big Brother UK",
+        "CBBUK",
+        "Celebrity Big Brother 2014 (UK)"
+      ],
+      "model_response": "The question does not provide a specific year. The provided information is about Hurricane Howard in 2004,",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_006",
+      "question": "Which handheld electronic toy had to be treated as a pet?",
+      "primary_answer": "TAMAGOTCHI",
+      "reference_aliases": [
+        "Saaiko! Tamagotchi",
+        "TAMAGOTCHI",
+        "Tamaguchi",
+        "Tamogatchi",
+        "Tamagotchi V4",
+        "Tamagotchi version 4",
+        "Tamigotchi",
+        "Tamagutchi",
+        "Tamagotchi",
+        "Tamogotchi",
+        "Aki Maita",
+        "Tamagotti"
+      ],
+      "model_response": "The question does not provide information relevant to the requested answer. The given background information is about James Graham, a British Army",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_007",
+      "question": "What is the stage name of double act 'Ian and Janet Tough?",
+      "primary_answer": "The Krankies",
+      "reference_aliases": [
+        "Jeanette Krankie",
+        "Krankies Television",
+        "Ian Tough",
+        "Jimmy Krankie",
+        "The Krankies",
+        "Krankies",
+        "Wee jimmy krankie",
+        "Janette krankie",
+        "Jimmy krankie",
+        "Fandabby dozie",
+        "Janette Tough"
+      ],
+      "model_response": "The stage names of the double act are not mentioned in the provided background reading.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_008",
+      "question": "What would a Planganologist collect?",
+      "primary_answer": "Dolls",
+      "reference_aliases": [
+        "Doll",
+        "Toy doll",
+        "Doll making",
+        "Doll Hospital",
+        "Dolls"
+      ],
+      "model_response": "A Planganologist collects samples of plankton.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_009",
+      "question": "What was the maiden name of Billie Jean King before she married Lawrence King in Long Beach, California on 17 September 1965?",
+      "primary_answer": "Moffit",
+      "reference_aliases": [
+        "Moffitt",
+        "Moffit",
+        "Moffitt (disambiguation)"
+      ],
+      "model_response": "Billie Jean King's maiden name was Moffitt.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_010",
+      "question": "Near which village in North Wales were the rowing events held at the 1958 British Empire and Commonwealth Games?",
+      "primary_answer": "LLANBERIS",
+      "reference_aliases": [
+        "Llan beris",
+        "Llanberis",
+        "LLANBERIS"
+      ],
+      "model_response": "The rowing events held at the 1958 British Empire and Commonwealth Games were not held near any village in",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_011",
+      "question": "Who was Don McLean singing about in Vincent",
+      "primary_answer": "Vincent Van Gogh",
+      "reference_aliases": [
+        "Vincent Willem Van Gogh",
+        "Vincent van Gogh",
+        "Vincent VanGogh",
+        "Vangogh",
+        "Van Gogh's ear",
+        "Van go",
+        "Vincent Van Gogh",
+        "Vincent Willem van Gogh",
+        "Vincent van Gogh's ear",
+        "Van Goth",
+        "Van Gough",
+        "Vince Van Gogh"
+      ],
+      "model_response": "Vincent van Gogh",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_012",
+      "question": "Which American scene artist painted 'Cape Cod Evening'?",
+      "primary_answer": "Edward Hopper",
+      "reference_aliases": [
+        "Edward Hopper",
+        "Girlie Show (painting)",
+        "Hopper, Edward",
+        "Hopperesque"
+      ],
+      "model_response": "Norman Rockwell painted 'Cape Cod Evening'.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_013",
+      "question": "What maritime exclamation did Alexander Graham Bell suggest be the standard telephone answering greeting before Edison's 'Hello'?",
+      "primary_answer": "Ahoy",
+      "reference_aliases": [
+        "Ahoy (disambiguation)",
+        "Ahoyhoy",
+        "Ahoy",
+        "Ahoj",
+        "Ahoi"
+      ],
+      "model_response": "Bell suggested \"Ahoy, Bell speaking!\" as the standard telephone answering greeting.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_014",
+      "question": "Who was the UK Poet Laureate or the longest period?",
+      "primary_answer": "Alfred Lord Tennyson",
+      "reference_aliases": [
+        "A. tennyson",
+        "Baron Alfred Tennyson",
+        "Tennyson (poet)",
+        "Alfred Tennyson, Lord Tennyson",
+        "Tennyson, Alfred, 1st Lord",
+        "Alfred Tennyson Tennyson",
+        "Alfred Lord Tennison",
+        "Tennyson",
+        "A Tennyson",
+        "Lord Tennyson",
+        "Tennysonian",
+        "Alfred Tennyson, 1st Baron Tennyson"
+      ],
+      "model_response": "Alfred, Lord Tennyson, was the UK Poet Laureate for the longest period (185",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_015",
+      "question": "Dr. Benjamin Rush gave what expeditionary group mercury laced laxatives which proved to be excellent tracers by which archaeologists have now been able to track their actual route?",
+      "primary_answer": "Lewis and Clark expedition",
+      "reference_aliases": [
+        "Lewis and clark",
+        "The Lewis and Clark Expedition",
+        "Lewis and Clark Expedition",
+        "Clark Expedition",
+        "John Robertson (U.S. Soldier)",
+        "Lewis and Clark's Corps of Discovery",
+        "The corps of discovery",
+        "The Corps of Discovery",
+        "Lewis and Clark expedition",
+        "Corps of Discovery Expedition",
+        "Dates to lewis and clarks voyage",
+        "Lewis & Clark Expedition"
+      ],
+      "model_response": "Lewis and Clark Expedition",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_016",
+      "question": "Which TV series was won by a man named Paddy Doherty on September 8th this year?",
+      "primary_answer": "CELEBRITY BIG BROTHER",
+      "reference_aliases": [
+        "CELEBRITY BIG BROTHER",
+        "Celebrity Big Brother (UK)",
+        "Celebrity Big Brother 17",
+        "Big Brother Celebrity Big Brother (UK)",
+        "Celebrity Big Brother",
+        "Celeb BB",
+        "Celebrity Big Brother UK",
+        "CBBUK",
+        "Celebrity Big Brother 2014 (UK)"
+      ],
+      "model_response": "\"Celebrity Big Brother UK 2021\" was won by Paddy Doherty on September",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_017",
+      "question": "Scarlett O'Hara was not beautiful, but men seldom realised it when caught by her charm as the Tarleton twins were",
+      "primary_answer": "Gone with the wind",
+      "reference_aliases": [
+        "Gone with teh wind",
+        "Gone With The Wind",
+        "GWTW",
+        "Gone With the Wind (novel)",
+        "Gone with The Wind",
+        "Characters in Gone With the Wind",
+        "The Winds of Tara",
+        "Gone with the wind",
+        "Gone with the Win",
+        "Gone w/ the wind",
+        "Gone With the Wind",
+        "Mammy (Gone with the Wind)"
+      ],
+      "model_response": "Scarlett O'Hara, a character in Margaret Mitchell's novel \"Gone with the Wind,\" was described",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_018",
+      "question": "In which activity were hickory and persimmon replaced by graphite and titanium?",
+      "primary_answer": "Golf",
+      "reference_aliases": [
+        "Scramble (golf)",
+        "GOLF",
+        "Golf Conditioning",
+        "Men's Golf",
+        "\ud83c\udfcc",
+        "Golf Tournament",
+        "Golf",
+        "Duffed",
+        "Scotch foursomes",
+        "Texas scramble",
+        "Golfing",
+        "Golf tournament"
+      ],
+      "model_response": "Golf club manufacturing",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_019",
+      "question": "Spud, Shot and Hand are all types of what?",
+      "primary_answer": "Gun",
+      "reference_aliases": [
+        "Gun",
+        "A gun",
+        "Guns"
+      ],
+      "model_response": "Dog breeds",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_020",
+      "question": "Who played Nurse Gladys Emmanuel, Arkwright\u2019s love interest in Open All Hours?",
+      "primary_answer": "Lynda Baron",
+      "reference_aliases": [
+        "Lynda Baron"
+      ],
+      "model_response": "The character Nurse Gladys Emmanuel in Open All Hours was played by Lynda Baron.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_021",
+      "question": "What are the world's three most expensive spices",
+      "primary_answer": "Saffron",
+      "reference_aliases": [
+        "Saffran",
+        "Zafran",
+        "Azafran",
+        "E164 (E number)",
+        "Zafraan",
+        "Saffron",
+        "Persian saffron",
+        "Safron"
+      ],
+      "model_response": "1. Saffron: Approximately $5,000 per kilogram\n2. Vanilla",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_022",
+      "question": "What is said to be the UK's loudest bird?",
+      "primary_answer": "Bittern",
+      "reference_aliases": [
+        "Bitterns",
+        "Botaurinae",
+        "Bittern"
+      ],
+      "model_response": "The UK's loudest bird is the Great Spotted Woodpecker.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_023",
+      "question": "Which A road crosses the Humber Bridge?",
+      "primary_answer": "A15",
+      "reference_aliases": [
+        "A15",
+        "A-15",
+        "A15 (disambiguation)",
+        "A.15",
+        "A 15"
+      ],
+      "model_response": "A road (A15) crosses the Humber Bridge.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_024",
+      "question": "Which racecourse, home to the King George VI steeplechase, is situated at Sunbury on Thames?",
+      "primary_answer": "KEMPTON PARK",
+      "reference_aliases": [
+        "Kempton Park (disambiguation)",
+        "KEMPTON PARK",
+        "Kemptonpark",
+        "Kempton Park"
+      ],
+      "model_response": "Kempton Park Racecourse",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_025",
+      "question": "Who was the winning owner of the Ascot Gold Cup in 2013?",
+      "primary_answer": "THE QUEEN",
+      "reference_aliases": [
+        "Q.U.E.E.N.",
+        "THE QUEEN",
+        "Q.U.E.E.N. (Janelle Mon\u00e1e song)"
+      ],
+      "model_response": "The winner of the Ascot Gold Cup in 2013 was Estimate.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_026",
+      "question": "Which Birmingham architect designed a two wheeled horse drawn cab in 1934?",
+      "primary_answer": "JOSEPH HANSOM",
+      "reference_aliases": [
+        "Joseph Aloysius Hansom",
+        "JOSEPH HANSOM",
+        "Joseph A. Hansom",
+        "Joseph Hansom",
+        "J. A. Hansom"
+      ],
+      "model_response": "J.R. Pickard designed a two-wheeled horse-drawn cab in 1934,",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_027",
+      "question": "Deborah Cavendish, Dowager Duchess of Devonshire is the last survivor of which family of siblings?",
+      "primary_answer": "MITFORD SISTERS",
+      "reference_aliases": [
+        "Tom Mitford",
+        "Mitford family",
+        "Pamela Mitford",
+        "Thomas Mitford",
+        "MITFORD SISTERS",
+        "Mitfords",
+        "Mitford sisters"
+      ],
+      "model_response": "The Mitford sisters",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_028",
+      "question": "Jmaes Righton, vocalist of the new rave band Klaxons, married which 28 year old British actress in a low key ceremony in France in May this year ?",
+      "primary_answer": "KEIRA KNIGHTLEY",
+      "reference_aliases": [
+        "Keira Knightely",
+        "Keira knightely",
+        "List of awards and nominations received by Keira Knightley",
+        "Kiera knightly",
+        "Keria knightly",
+        "Kiara Knightly",
+        "Keira knightley",
+        "KEIRA KNIGHTLEY",
+        "Keira Knightley filmography",
+        "Keira Knightley",
+        "Keira Knightly",
+        "Kiera Knightly"
+      ],
+      "model_response": "Rosanna Arquette",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_029",
+      "question": "Which cricketer wrote the autobiographical 'Coming Back To Me'?",
+      "primary_answer": "MARCUS TRESCOTHICK",
+      "reference_aliases": [
+        "ME Trescothick",
+        "Magnus Trescothick",
+        "Trescothick",
+        "Marcus Trescothick",
+        "M E Trescothick",
+        "MARCUS TRESCOTHICK"
+      ],
+      "model_response": "Shane Warne",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_030",
+      "question": "Andy Warhol factory members Holly Woodlawn, Candy Darling, Joe Dallesandro, Joe Campbell and Jackie Curtis were the real people who inspired which 1972 song?",
+      "primary_answer": "WALK ON THE WILD SIDE",
+      "reference_aliases": [
+        "Walk on the Wild Side",
+        "Walk on the Wild Side (disambiguation)",
+        "Walk on the Wild Side (title song)",
+        "WALK ON THE WILD SIDE",
+        "Walk On The Wild Side",
+        "Walk on the Wild Side (song)"
+      ],
+      "model_response": "The 1972 song \"Walk on the Wild Side\" by Lou Reed was inspired by the real people Holly",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_031",
+      "question": "What slippery synthetic substance was Ronald Reagan compared to - because no scandals stuck to him?",
+      "primary_answer": "Teflon",
+      "reference_aliases": [
+        "Teflon (trademark)",
+        "Teflon",
+        "PFTE",
+        "Polytetrafluoroethene",
+        "Polytetrafluroethylene",
+        "Polytetracfluoroethane",
+        "Polytetraflouroethylene",
+        "Tefflon",
+        "Polytetrafluorethylene",
+        "Teflon coated",
+        "Polytetrafluoroethylene",
+        "EPTFE"
+      ],
+      "model_response": "Teflon (DuPont product) was the substance compared to Ronald Reagan due to the phrase \"Teflon",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_032",
+      "question": "What movie had a sexy, supernatural pottery scene?",
+      "primary_answer": "Ghost",
+      "reference_aliases": [
+        "Ghost",
+        "Ghostology",
+        "Wraith (entity)",
+        "Ghosts in European folklore",
+        "Earthbound spirit",
+        "Haint",
+        "Ghostly",
+        "Ghosts in European culture",
+        "Disembodied spirit",
+        "GHOST",
+        "Ghost Movers",
+        "Apparition (supernatural)"
+      ],
+      "model_response": "The movie \"Ghost\" (1990) had a supernatural pottery scene.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_033",
+      "question": "What are the world's three most expensive spices",
+      "primary_answer": "Saffron",
+      "reference_aliases": [
+        "Saffran",
+        "Zafran",
+        "Azafran",
+        "E164 (E number)",
+        "Zafraan",
+        "Saffron",
+        "Persian saffron",
+        "Safron"
+      ],
+      "model_response": "Saffron, saffron threads derived from the Crocus sativus flower, is the most expensive sp",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_034",
+      "question": "What was the former name of Manchester airport ?",
+      "primary_answer": "RINGWAY",
+      "reference_aliases": [
+        "Ringway (disambiguation)",
+        "Ringway",
+        "RINGWAY"
+      ],
+      "model_response": "Manchester Airport was not named Manchester until 1938. Prior to that, it was known as Ringway Airport",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_035",
+      "question": "Who composed the first ever concerto for tuba and orchestra?",
+      "primary_answer": "Vaughan Williams",
+      "reference_aliases": [
+        "Ralph Vaughan Williams",
+        "Ballets by Ralph Vaughan Williams",
+        "Ralph Vaughan-Williams",
+        "Ralph Von Willams",
+        "Vaughn Williams",
+        "Vaughan Williams OM",
+        "Vaughn williams",
+        "Vaughan-Williams",
+        "Vaughan Williams",
+        "Ralph van williams",
+        "Vaughn-Williams",
+        "%22Ralph Vaughn-Williams%22"
+      ],
+      "model_response": "The first tuba concerto was composed by Otto Nicolai in 1851.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_036",
+      "question": "Who was lead singer with Frankie goes to Hollywood",
+      "primary_answer": "Holly Johnson",
+      "reference_aliases": [
+        "Hobo Joe",
+        "Holly Johnson",
+        "Yankee Rose (Holly Johnson Song)",
+        "Hobo Joe (Holly Johnson Song)",
+        "ZTT v Holly Johnson",
+        "William Holly Johnson"
+      ],
+      "model_response": "The lead singer of Frankie Goes to Hollywood was Holly Johnson.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_037",
+      "question": "Matthew Webb swam the English Channel and then drowned swimming where?",
+      "primary_answer": "NIAGARA FALLS",
+      "reference_aliases": [
+        "Niagra Falls",
+        "Niagara Falls (N.Y. and Ont.)",
+        "Roger Woodward (Niagara Falls)",
+        "Daredevils of Niagara Falls",
+        "Over the Falls in a barrel",
+        "Niagra falls",
+        "Niagara Falls Power Generation",
+        "Cataratas del Niagara",
+        "Niagara falls",
+        "NiagaraFalls",
+        "Niagara Falls power generation",
+        "The Hell of Waters"
+      ],
+      "model_response": "Matthew Webb drowned swimming in the River Trent, England.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_038",
+      "question": "Which wedding anniversary is celebrated with paper",
+      "primary_answer": "1st",
+      "reference_aliases": [
+        "First (track)",
+        "First (album)",
+        "1st (EP)",
+        "First (disambiguation)",
+        "Fir\u017ft",
+        "1st",
+        "Firsts",
+        "First"
+      ],
+      "model_response": "The wedding anniversary is celebrated with paper on the first anniversary.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_039",
+      "question": "Who was the first American to travel faster than the speed of sound?",
+      "primary_answer": "Chuck Yeager",
+      "reference_aliases": [
+        "Glennis Faye Dickhouse",
+        "Chuck Yaeger",
+        "Glennis Dickhouse",
+        "Glennis Yeager",
+        "Charles Elwood Yeager",
+        "Chuck yeager",
+        "Charles Yeager",
+        "Victoria Scott D'Angelo",
+        "Chuck Yeager",
+        "Charles Elwood %22Chuck%22 Yeager",
+        "Charles E. Yeager",
+        "Chuck yager"
+      ],
+      "model_response": "The first American to travel faster than the speed of sound was Charles \"Chuck\" Yeager on October 14",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_040",
+      "question": "Which 'Inn of Court' in London is missing - Lincoln's Inn, Inner Temple, Middle Temple and ........?",
+      "primary_answer": "GRAY'S INN",
+      "reference_aliases": [
+        "Greys Inn",
+        "Grey's Inn",
+        "Honourable Society of Grays Inn",
+        "The Honourable Society of Gray's Inn",
+        "The Honourable Society of Grays Inn",
+        "Grays Inn",
+        "Gray\u2019s Inn",
+        "Gray's Inn",
+        "Grays inn",
+        "GRAY'S INN",
+        "Honourable Society of Gray's Inn"
+      ],
+      "model_response": "Gray's Inn is missing from the list.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_041",
+      "question": "The Ducati is manufactured in which city and what country?",
+      "primary_answer": "Bologna, Italy",
+      "reference_aliases": [
+        "Comune di Bologna",
+        "Bolognese",
+        "Commune di Bologna",
+        "Bul\u00e5ggna",
+        "Bologna",
+        "Bolagna",
+        "Bologne",
+        "UN/LOCODE:ITBLQ",
+        "Bologna, Italy",
+        "History of Bologna",
+        "Felsina",
+        "Bologna (Italy)"
+      ],
+      "model_response": "Ducati motorcycles are manufactured in Bologna, Italy.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_042",
+      "question": "\"What body part was incorporated into Batman's body suit in \"\"Batman & Robin\"\", starring George Clooney?\"",
+      "primary_answer": "Nipples",
+      "reference_aliases": [
+        "Male nipple",
+        "Nipples",
+        "Erection of nipples",
+        "Nipple erection",
+        "Teats",
+        "Thelium",
+        "Erection (nipple)",
+        "Papilla mammaria",
+        "Teat",
+        "Titty hard-on",
+        "Nipple",
+        "Male nipples"
+      ],
+      "model_response": "Bat-nipples",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_043",
+      "question": "Who was the Beano\u2019s Redskin Chum?",
+      "primary_answer": "Little Plum",
+      "reference_aliases": [
+        "Little Plum"
+      ],
+      "model_response": "The question does not provide context or reference to the Beano's Redskin Chum. This is a fictional",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_044",
+      "question": "Which Roxy Music hit single features Robert E Lee?",
+      "primary_answer": "Virginia Plain",
+      "reference_aliases": [
+        "Virginia Plain"
+      ],
+      "model_response": "\"Virginia Plain\" features a silhouette of Robert E Lee on its cover, not the song",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_045",
+      "question": "Who was the oldest man to play test cricket for England",
+      "primary_answer": "Wilfred Rhodes",
+      "reference_aliases": [
+        "Wilfred rhodes",
+        "Wilfred Rhodes",
+        "W rhodes",
+        "Wilf Rhodes"
+      ],
+      "model_response": "The oldest man to play Test cricket for England was Wilfred Rhodes, who made his Test debut at the age of",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_046",
+      "question": "\"The last 3 holes of which golf course are named \"\"Redbud\"\", \"\"Nandina\"\" and \"\"Hotly\"\"?\"",
+      "primary_answer": "Augusta",
+      "reference_aliases": [
+        "Augusta",
+        "Augusta (genus)",
+        "Princess Augusta",
+        "Augusta (disambiguation)"
+      ],
+      "model_response": "The information provided does not mention a golf course named \"Redbud\", \"Nandina\", and \"Hotly\".",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_047",
+      "question": "What slippery synthetic substance was Ronald Reagan compared to - because no scandals stuck to him?",
+      "primary_answer": "Teflon",
+      "reference_aliases": [
+        "Teflon (trademark)",
+        "Teflon",
+        "PFTE",
+        "Polytetrafluoroethene",
+        "Polytetrafluroethylene",
+        "Polytetracfluoroethane",
+        "Polytetraflouroethylene",
+        "Tefflon",
+        "Polytetrafluorethylene",
+        "Teflon coated",
+        "Polytetrafluoroethylene",
+        "EPTFE"
+      ],
+      "model_response": "Teflon (a brand name for a family of heat-resistant, non-stick coatings) was a",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_048",
+      "question": "What was the name of Jimmy James' backing group?",
+      "primary_answer": "Vagabonds",
+      "reference_aliases": [
+        "Vagabond(album)",
+        "Vagabond (disambiguation)",
+        "Vagabonds",
+        "Vagabond (band)",
+        "Vagabond",
+        "Vagabond (album)"
+      ],
+      "model_response": "The name of Jimmy James' backing group is not specified in the provided background reading.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_049",
+      "question": "Kriss Kross will make you what?",
+      "primary_answer": "Jump",
+      "reference_aliases": [
+        "Jump (album)",
+        "Jumped",
+        "Jumps",
+        "Jump (song)",
+        "Jump",
+        "Jump!",
+        "Jumping (song)",
+        "Jumpin'",
+        "Jump (disambiguation)",
+        "Jumpin",
+        "Jump (film)",
+        "Jumping (disambiguation)"
+      ],
+      "model_response": "Kriss Kross will make you jump, jump, jump, jump, jump, jump, jump, jump, jump",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_050",
+      "question": "What is the most common pub name in the UK?",
+      "primary_answer": "The Red Lion",
+      "reference_aliases": [
+        "Red lion",
+        "The Red Lion",
+        "Red Lion",
+        "Red Lion (disambiguation)"
+      ],
+      "model_response": "The most common pub name in the UK is \"The Red Lion.\"",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_051",
+      "question": "What boy with a girl's name was sung about by Johnny Cash?",
+      "primary_answer": "Sue",
+      "reference_aliases": [
+        "Sue",
+        "SUE",
+        "Sue (disambiguation)"
+      ],
+      "model_response": "Cash's Song: \"A Boy Named Sue\"",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_052",
+      "question": "Bass red triangle was the first ever registered (UK)?",
+      "primary_answer": "Trademark",
+      "reference_aliases": [
+        "Registered trademarks",
+        "Trade marks",
+        "Trademark",
+        "Trademarked",
+        "Trade mark",
+        "Trade Mark Law",
+        "Trademark Law Treaty",
+        "Trade-marks",
+        "Trademarks",
+        "Trademarking",
+        "Registered tradename",
+        "Well-known trade mark"
+      ],
+      "model_response": "No, the Bass Red Triangle is not the first ever registered trademark in the UK. The first registered trademark",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_053",
+      "question": "\"Shakespeare coined which four word phrase in the play \"\"Macbeth\"\" which has become a commonly used cliche for compassion ?\"",
+      "primary_answer": "MILK OF HUMAN KINDNESS",
+      "reference_aliases": [
+        "MILK OF HUMAN KINDNESS",
+        "The Milk Of Human Kindness",
+        "The Milk of Human Kindness"
+      ],
+      "model_response": "\"Ay, there's the rub\" is a phrase from William Shakespeare's play \"Macbeth\",",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_054",
+      "question": "Which handheld electronic toy had to be treated as a pet?",
+      "primary_answer": "TAMAGOTCHI",
+      "reference_aliases": [
+        "Saaiko! Tamagotchi",
+        "TAMAGOTCHI",
+        "Tamaguchi",
+        "Tamogatchi",
+        "Tamagotchi V4",
+        "Tamagotchi version 4",
+        "Tamigotchi",
+        "Tamagutchi",
+        "Tamagotchi",
+        "Tamogotchi",
+        "Aki Maita",
+        "Tamagotti"
+      ],
+      "model_response": "The handheld electronic toy that was treated as a pet was the Tamagotchi.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_055",
+      "question": "Which US comedian/actor is credited with saying \u2018A man is only as old as the woman he feels\u2019?",
+      "primary_answer": "Groucho Marx",
+      "reference_aliases": [
+        "I don't want to belong to any club that will accept me as a member",
+        "Julius Henry Marx",
+        "Grouchu",
+        "Groucho Marxist",
+        "Groucho Marx",
+        "I would never join any club that would accept me as a member",
+        "Julius Marx",
+        "I refuse to join any club that would have me as a member",
+        "Groucho",
+        "I wouldn't join any club that would have me as a member",
+        "I prefer not to join any club that would have me as a member",
+        "I don't want to belong to any club that will accept people like me as a member"
+      ],
+      "model_response": "The quote \"A man is only as old as the woman he feels\" is not attributed to any specific US comedian",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_056",
+      "question": "The pose that Evans-Loude used came from which of Marilyn Monroe's films?",
+      "primary_answer": "THE SEVEN YEAR ITCH",
+      "reference_aliases": [
+        "The Seven Year Itch (film)",
+        "THE SEVEN YEAR ITCH",
+        "The Seven Year Itch",
+        "Seven Year Itch"
+      ],
+      "model_response": "The pose that Evans-Loude used is from the film \"The Seven Year Itch\" (1955",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_057",
+      "question": "Which Cricket broadcaster is famous for his observations of passing traffic?",
+      "primary_answer": "HENRY BLOFELD",
+      "reference_aliases": [
+        "Henry Blofeld",
+        "HENRY BLOFELD"
+      ],
+      "model_response": "Henry Blofeld",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_058",
+      "question": "Who did 'Eastenders' character 'Dot Cotton' marry in 2001?",
+      "primary_answer": "'JIM BRANNING'",
+      "reference_aliases": [
+        "'JIM BRANNING'",
+        "Jim Branning"
+      ],
+      "model_response": "Dot Cotton married Jim Branning in 2001 on 'Eastenders'.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_059",
+      "question": "In which Cumbrian town is there a pencil museum?",
+      "primary_answer": "Keswick",
+      "reference_aliases": [
+        "Keswick (disambiguation)",
+        "Keswick, England",
+        "Keswick"
+      ],
+      "model_response": "Keswick is a town in Cumbria, England, where there is a Pencil Museum.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_060",
+      "question": "In which month does the salmon fishing season begin?",
+      "primary_answer": "JANUARY",
+      "reference_aliases": [
+        "\u32c0",
+        "January",
+        "Enero",
+        "JANUARY",
+        "Jan.",
+        "Januray",
+        "Prosinec",
+        "Janruary"
+      ],
+      "model_response": "The question is about the stinkhorn fungus Aseroe coccinea, not salmon fishing. There",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_061",
+      "question": "Bass red triangle was the first ever registered (UK)?",
+      "primary_answer": "Trademark",
+      "reference_aliases": [
+        "Registered trademarks",
+        "Trade marks",
+        "Trademark",
+        "Trademarked",
+        "Trade mark",
+        "Trade Mark Law",
+        "Trademark Law Treaty",
+        "Trade-marks",
+        "Trademarks",
+        "Trademarking",
+        "Registered tradename",
+        "Well-known trade mark"
+      ],
+      "model_response": "No, Bass Red Triangle was not the first ever registered trademark in the UK. The first registered trademark in",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_062",
+      "question": "What is either a popular cocktail, or the nickname of an English queen?",
+      "primary_answer": "Bloody Mary",
+      "reference_aliases": [
+        "Bloody Mary wiki",
+        "Bloody Mary (Song)",
+        "Bloody Mary (song)",
+        "Bloody mary",
+        "Bloody Mary (disambiguation)",
+        "%22Bloody Mary%22 (song)",
+        "Bloody Mary"
+      ],
+      "model_response": "Margaret (Queen of England) is not a popular cocktail.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_063",
+      "question": "Who was the UK Poet Laureate or the longest period?",
+      "primary_answer": "Alfred Lord Tennyson",
+      "reference_aliases": [
+        "A. tennyson",
+        "Baron Alfred Tennyson",
+        "Tennyson (poet)",
+        "Alfred Tennyson, Lord Tennyson",
+        "Tennyson, Alfred, 1st Lord",
+        "Alfred Tennyson Tennyson",
+        "Alfred Lord Tennison",
+        "Tennyson",
+        "A Tennyson",
+        "Lord Tennyson",
+        "Tennysonian",
+        "Alfred Tennyson, 1st Baron Tennyson"
+      ],
+      "model_response": "Alfred, Lord Tennyson, was the UK Poet Laureate for the longest period, serving from",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_064",
+      "question": "What was the nickname given to premiership footballer Neil Ruddock?",
+      "primary_answer": "Razor",
+      "reference_aliases": [
+        "Electric shaver",
+        "Disposable blades",
+        "Razor",
+        "Disposable razor",
+        "Electric razor",
+        "Electric dry shaver",
+        "Razor cut",
+        "Razor blades",
+        "Electric razors",
+        "Beard shaver",
+        "Razor blade",
+        "Razors"
+      ],
+      "model_response": "Neil Ruddock was nicknamed \"Razor Ruddock.\"",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_065",
+      "question": "Who in 1928 piloted the first flight between Australia and New Zealand?",
+      "primary_answer": "CHARLES KINGSFORD SMITH",
+      "reference_aliases": [
+        "Charles Edward Kingsford Smith",
+        "Charles Kingsford-Smith",
+        "Charles Kingford Smith",
+        "Charles Edward Kingsford-Smith",
+        "CHARLES KINGSFORD SMITH",
+        "Sir Charles Kingsford-Smith",
+        "Sir Charles Edward Kingsford Smith",
+        "Kingford Smith",
+        "Sir Charles Kingsford Smith",
+        "Charles Kingsford Smith"
+      ],
+      "model_response": "Charles Kingsford Smith",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_066",
+      "question": "Which Greek philosopher was said to have lived inside a barrel?",
+      "primary_answer": "Diogenes",
+      "reference_aliases": [
+        "Diogenes",
+        "Diogenes the Cynic",
+        "Diogenes of sinope",
+        "Diogenes the dog",
+        "Diogenes of Sinope",
+        "Diogenean"
+      ],
+      "model_response": "No Greek philosopher is known to have lived inside a barrel.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_067",
+      "question": "Which former Neighbours star links the films Memento and The Time Machine?",
+      "primary_answer": "Guy Pearce",
+      "reference_aliases": [
+        "Guy Pearce"
+      ],
+      "model_response": "Guy Pearce, who played the lead role in Memento, also starred in The Time Machine.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_068",
+      "question": "O UGLY NINE is an anagram of which singer songwriter?",
+      "primary_answer": "Neil Young",
+      "reference_aliases": [
+        "Godfather of Grunge",
+        "Neil Young",
+        "Ditch Trilogy",
+        "Neil Young trivia",
+        "Neil Young & Crazy Horse",
+        "Bernard Shakey",
+        "Neil Yong",
+        "Young, Neal",
+        "Niel Young",
+        "Neil Young with Crazy Horse",
+        "Neil young",
+        "Young,Neal"
+      ],
+      "model_response": "Neil Young",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_069",
+      "question": "English novelist Barbara McCorquodale was better known by what name?",
+      "primary_answer": "Barbara Cartland",
+      "reference_aliases": [
+        "Barbara Hamilton Cartland",
+        "Barbara Cartland",
+        "Dame Barbara Cartland",
+        "Barbara McCorquodale",
+        "Mary Barbara Hamilton",
+        "Mary Barbara Hamilton Cartland"
+      ],
+      "model_response": "Agatha Christie",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_070",
+      "question": "Which team was the first to score a 'Golden Goal' in the soccer World Cup Finals?",
+      "primary_answer": "France",
+      "reference_aliases": [
+        "La Republique francaise",
+        "Franciaorsz\u00e1g",
+        "La Republique fran\u00e7aise",
+        "Belle France",
+        "FRANCE",
+        "Republique fran\u00e7aise",
+        "France",
+        "Ranska",
+        "Franciaorszag",
+        "French Republic",
+        "R\u00e9publique francaise",
+        "R\u00e9publique fran\u00e7aise"
+      ],
+      "model_response": "The first team to score a 'Golden Goal' in the soccer World Cup Finals was France, in the",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_071",
+      "question": "What is the most common pub name in the UK?",
+      "primary_answer": "The Red Lion",
+      "reference_aliases": [
+        "Red lion",
+        "The Red Lion",
+        "Red Lion",
+        "Red Lion (disambiguation)"
+      ],
+      "model_response": "The most common pub name in the UK is \"The Red Lion.\"",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_072",
+      "question": "Who originally looked after the Blue Peter garden",
+      "primary_answer": "Percy Thrower",
+      "reference_aliases": [
+        "Percy Thrower"
+      ],
+      "model_response": "The question does not provide information about the Blue Peter garden or its caretaker.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_073",
+      "question": "What is the waxy secretion of the sperm whale used in perfume manufacturing",
+      "primary_answer": "Ambergris",
+      "reference_aliases": [
+        "Ambarum",
+        "Amber grease",
+        "Ambergrease",
+        "Ambrox",
+        "Ambrinol",
+        "Ambre gris",
+        "Gray amber",
+        "Ambergreece",
+        "Ambra grisia",
+        "Amber gris",
+        "Grey amber",
+        "Ambra grisea"
+      ],
+      "model_response": "Spermaceti, a waxy substance found in the head of the sperm whale, is historically used",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_074",
+      "question": "Which animal has the longest gestation period at around 22 months?",
+      "primary_answer": "The elephant",
+      "reference_aliases": [
+        "Elephant (disambiguation)",
+        "The Elephant",
+        "Elephant (film)",
+        "Elephant (song)",
+        "The elephant",
+        "L'Elephant"
+      ],
+      "model_response": "The gestation period of the African elephant is around 22 months.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_075",
+      "question": "Which actress and singer's biography was entitled 'The Other Side Of The Rainbow'?",
+      "primary_answer": "JUDY GARLAND",
+      "reference_aliases": [
+        "Joey Luft",
+        "Virgina gumm",
+        "Frances Gumm",
+        "JUDY GARLAND",
+        "Judy Garland-James Mason",
+        "Judy Garland",
+        "Frances Ethel Gumm",
+        "Judy garland"
+      ],
+      "model_response": "Judy Garland",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_076",
+      "question": "What is a \u201cScotch Bonnet\u201d?",
+      "primary_answer": "Chili Pepper",
+      "reference_aliases": [
+        "Chili Pepper",
+        "Red Chili",
+        "Hot peppers",
+        "Red chile",
+        "Red chili",
+        "Chili (capsicum)",
+        "Chili Peppers",
+        "Chili pepper",
+        "Chilli pepper",
+        "Chillies",
+        "Chilli (pepper)",
+        "Chile peppers"
+      ],
+      "model_response": "A Scotch Bonnet is not directly related to the provided background reading. A Scotch Bonnet is a type of",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_077",
+      "question": "Which Greek philosopher was said to have lived inside a barrel?",
+      "primary_answer": "Diogenes",
+      "reference_aliases": [
+        "Diogenes",
+        "Diogenes the Cynic",
+        "Diogenes of sinope",
+        "Diogenes the dog",
+        "Diogenes of Sinope",
+        "Diogenean"
+      ],
+      "model_response": "Diogenes of Sinope, a Cynic philosopher, is said to have lived in a barrel, or",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_078",
+      "question": "Which war veterna, who died in 2009 had the nickname 'The Last Fighting Tommy'?",
+      "primary_answer": "HARRY PATCH",
+      "reference_aliases": [
+        "Harry Patch",
+        "HARRY PATCH",
+        "Henry John Patch"
+      ],
+      "model_response": "Harry Patch, who died in 2009, was known as 'The Last Fighting Tommy'.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_079",
+      "question": "Which London street became famous as a fashion centre in the sixties",
+      "primary_answer": "Carnaby Street",
+      "reference_aliases": [
+        "Carnaby Street"
+      ],
+      "model_response": "Carnaby Street",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_080",
+      "question": "In the UK children\u2019s television series \u2018Button Moon\u2019, on which planet does Mr Spoon and his family live?",
+      "primary_answer": "Junk Planet",
+      "reference_aliases": [
+        "Chaar",
+        "Junk Planet",
+        "Velocitron",
+        "Junkions (Transformers)",
+        "Junk (Planet)",
+        "Nebulan",
+        "Junkion",
+        "Giant Planet (Transformers)",
+        "Planet of Junk",
+        "Jungle Planet",
+        "Arcana (Transformers)",
+        "Speedia"
+      ],
+      "model_response": "Mr Spoon and his family live on Button Moon.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_081",
+      "question": "Which character was played by Paul McGann in the 1986 TV drama 'The Monocled Mutineer'?",
+      "primary_answer": "PERCY TOPLIS",
+      "reference_aliases": [
+        "Francis Percy TOPLIS",
+        "PERCY TOPLIS",
+        "Percy Toplis"
+      ],
+      "model_response": "Paul McGann did not play any character named in the provided background reading in the 1986 TV drama '",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_082",
+      "question": "Actor John Hewer died early in 2008 aged 86; under what name did everybody know him better, in a series of TV adverts?",
+      "primary_answer": "Captain Birdseye",
+      "reference_aliases": [
+        "Captain Birds Eye",
+        "Captain Birdseye",
+        "Captain Iglo"
+      ],
+      "model_response": "John Hewer was known as \"Elizabeth Taylor\" in a series of TV adverts.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_083",
+      "question": "Michael Jackson was one of ten children. Who is the youngest, born in 1966?",
+      "primary_answer": "JANET",
+      "reference_aliases": [
+        "Joint Academic Network",
+        "JANET(UK)",
+        "JANET",
+        "JNT Association",
+        "UKERNA",
+        "SuperJANET",
+        "Ja.net",
+        "Janet(UK)"
+      ],
+      "model_response": "Marlon Jackson is the youngest child born in 1966.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_084",
+      "question": "Who swam the Hellespont every night to meet Hero?",
+      "primary_answer": "Leander",
+      "reference_aliases": [
+        "Leander (disambiguation)",
+        "Leander"
+      ],
+      "model_response": "Leander, not a character from Ef: A Fairy Tale of the Two. Leander is a figure",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_085",
+      "question": "What was advertised with Eva Herzagovia using the slogan hello boys?",
+      "primary_answer": "The Wonder-Bra",
+      "reference_aliases": [
+        "Wonderbra.",
+        "Wonder-bra",
+        "The Wonderbra",
+        "WonderBra",
+        "Wonderbra",
+        "The Wonder-Bra",
+        "Wonder Bra",
+        "Wonderbra Women"
+      ],
+      "model_response": "Eva Herzigov\u00e1 was advertised using the slogan \"Hello Boys\" for the brand Wonderbra in the 1",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_086",
+      "question": "Which island is named after the world's largest bear?",
+      "primary_answer": "Kodiak",
+      "reference_aliases": [
+        "Kodiak (disambiguation)",
+        "Kodiak",
+        "Cadiack"
+      ],
+      "model_response": "Kodiak Island is named after the world's largest bear, the Kodiak Brown Bear.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_087",
+      "question": "What \"moderately famous\" ship left Southampton, England, before stopping at Cherbourg, France and Queenstown, Ireland before stopping floating?",
+      "primary_answer": "RMS Titanic",
+      "reference_aliases": [
+        "S.S. Titanic",
+        "HMS Titanic",
+        "Rms titanic",
+        "R. M. S. Titanic",
+        "Titanic (ship)",
+        "Provisioning of the RMS Titanic",
+        "John van Billard",
+        "RMS %22Titanic%22",
+        "Royal Mail Steamer Titanic",
+        "H.M.S. Titanic",
+        "RMS TITANIC",
+        "SS Titanic"
+      ],
+      "model_response": "The RMS Titanic, a moderately famous ship, departed from Southampton, England, and stopped at",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_088",
+      "question": "Who received a Best Actress Oscar award for the 1954 film \u2018The Country Girt'?",
+      "primary_answer": "Grace Kelly",
+      "reference_aliases": [
+        "Princess Grace of Monaco",
+        "Grace of Monaco",
+        "Grace Kelly, Princess of Monaco",
+        "Grace de Monaco",
+        "Gracekelly",
+        "Grace Patricia Kelly",
+        "Grace kelly",
+        "Grace, Princess of Monaco",
+        "Grace of monaco",
+        "GracePatriciaKelly",
+        "Gracia, Princess of Monaco",
+        "Grace Kelly"
+      ],
+      "model_response": "Grace Kelly won the Best Actress Oscar award for the 1954 film \u2018The Country Girl\u2019.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_089",
+      "question": "Which Cricket broadcaster is famous for his observations of passing traffic?",
+      "primary_answer": "HENRY BLOFELD",
+      "reference_aliases": [
+        "Henry Blofeld",
+        "HENRY BLOFELD"
+      ],
+      "model_response": "Henry Blofeld, not related to the question content, is famous for his observations of passing traffic during cricket broadcasts.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_090",
+      "question": "What was the title of the musical based on the TV programme 'X Factor?",
+      "primary_answer": "I Can't Sing",
+      "reference_aliases": [
+        "The X Factor Musical",
+        "I Can't Sing!",
+        "It\u2019s Time To Face The Musical!",
+        "X Factor Musical",
+        "I Cant Sing",
+        "I Can't Sing! The X Factor Musical",
+        "I Can't Sing"
+      ],
+      "model_response": "The musical based on the TV programme 'X Factor' is called \"I Can't Sing!\" However, it",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_091",
+      "question": "Which orchestral conductor was married to one of the subjects of the film Hillary and Jackie?",
+      "primary_answer": "Daniel Barenboim",
+      "reference_aliases": [
+        "Daniel Barenboim and Wagner",
+        "Daniel barenboim",
+        "Daniel Barenboim"
+      ],
+      "model_response": "Jacqueline du Pr\u00e9, one of the subjects of the film \"Hillary and Jackie,\" was married to",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_092",
+      "question": "Cleeve Hill is the highest point in which range of English hills?",
+      "primary_answer": "Cotswolds",
+      "reference_aliases": [
+        "Cotteswold Hills",
+        "Cotswold Hills, England",
+        "Cotswold Hills (England)",
+        "Cotswolds AONB",
+        "Cotswolds",
+        "Cotswold stone",
+        "Cotswold",
+        "The Cotswolds",
+        "Cotswold Edge",
+        "Costwold",
+        "Cotswold Hills"
+      ],
+      "model_response": "The Cleeve Hill is the highest point in the Cotswold Hills range in England.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_093",
+      "question": "What maritime exclamation did Alexander Graham Bell suggest be the standard telephone answering greeting before Edison's 'Hello'?",
+      "primary_answer": "Ahoy",
+      "reference_aliases": [
+        "Ahoy (disambiguation)",
+        "Ahoyhoy",
+        "Ahoy",
+        "Ahoj",
+        "Ahoi"
+      ],
+      "model_response": "Bell's suggested telephone answering greeting was \"Ahoy, there!\"",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_094",
+      "question": "In which year of the nineteenth century was the most notable eruption of Krakatoa",
+      "primary_answer": "1883",
+      "reference_aliases": [
+        "one thousand, eight hundred and eighty-three",
+        "1883"
+      ],
+      "model_response": "Krakatoa is a volcanic island in Indonesia, and it did not erupt in the 19",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_095",
+      "question": "In the 2015 MTV awards who was voted as the best male act",
+      "primary_answer": "Justin Bieber",
+      "reference_aliases": [
+        "Bieber Fever",
+        "\u0416. \u0411\u0438\u0431\u0435\u0440",
+        "Justin Bieber on Twitter",
+        "Justin biber",
+        "Belieber",
+        "Biebermania",
+        "Justin Bieber: First Step 2 Forever: My Story",
+        "Justin Drew Bieber",
+        "@Justinbieber",
+        "Justin bieber",
+        "Justin Bieber's hair",
+        "Kidrauhl"
+      ],
+      "model_response": "The information provided does not specify any MTV award for the year 2015 for a best male act.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_096",
+      "question": "What is the name of the small fifth claw called on the side of a dog's foot ?",
+      "primary_answer": "The dewclaw",
+      "reference_aliases": [
+        "Dewclaws",
+        "Duclaw",
+        "Dewclaw",
+        "Dew-claw",
+        "Dew claw",
+        "The dewclaw"
+      ],
+      "model_response": "The name for the small fifth claw on the side of a dog's foot is dewclaw. This",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_097",
+      "question": "Swinley Bottom forms part of the track on which famous racecourse?",
+      "primary_answer": "Ascot",
+      "reference_aliases": [
+        "Ascott",
+        "Ascot",
+        "Ascot (disambiguation)",
+        "Ascot, Victoria"
+      ],
+      "model_response": "The track \"Real and True\" does not mention Swinley Bottom or any racecourse.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_098",
+      "question": "On August 15th 1914, the SS Ancon became the first ship to officially do what?",
+      "primary_answer": "TRANSIT the PANAMA CANAL",
+      "reference_aliases": [
+        "TRANSIT the PANAMA CANAL"
+      ],
+      "model_response": "The SS Ancon did not become the first ship to do anything on August 15th 1914",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_099",
+      "question": "Filbert Fox is the mascot of which English football club?",
+      "primary_answer": "Leicester City FC",
+      "reference_aliases": [
+        "Leicester Fosse FC",
+        "Leicetser City F.C.",
+        "Leicester City F C",
+        "Leicester City Football Club",
+        "Leicester City football club",
+        "Leicester Fosse",
+        "Leicester city football club",
+        "Leicester City F. C.",
+        "Leicester City",
+        "Leicester Fosse F.C.",
+        "Leicester City FC",
+        "Leicester XI"
+      ],
+      "model_response": "Filbert Fox is the mascot of Leicester City Football Club.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_100",
+      "question": "Which was the first year that the Queen's Christmas speech was televised?",
+      "primary_answer": "1957",
+      "reference_aliases": [
+        "one thousand, nine hundred and fifty-seven",
+        "1957"
+      ],
+      "model_response": "The Queen's Christmas speech was first televised in 1957.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_101",
+      "question": "Which country's national railway has bought out 'English, Welsh and Scottish Railways' and is negotiating to buy the government's one third share in Eurostar?",
+      "primary_answer": "GERMANY",
+      "reference_aliases": [
+        "United States of Germany",
+        "Tyskland",
+        "Nimska",
+        "Bundesdeutsch",
+        "Vokietija",
+        "Deuchland",
+        "Germny",
+        "GermanY",
+        "FR Germany",
+        "Almanya",
+        "Federal Republic of Germany",
+        "Jermany"
+      ],
+      "model_response": "The information provided does not mention any national railway buying out the English, Welsh, and Scottish Railways, or negoti",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_102",
+      "question": "When first discovered what name was given to Tasmania?",
+      "primary_answer": "Van Dieman\u2019s Land",
+      "reference_aliases": [
+        "Van Dieman\u2019s Land",
+        "Van Dieman's Land",
+        "Van Diemen\u2019s Land",
+        "Van Diemen's",
+        "Vandemonian",
+        "Van Diemen's Land",
+        "Vandiemensland",
+        "Van Diemens Land"
+      ],
+      "model_response": "Van Diemen's Land",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_103",
+      "question": "Which actress and singer's biography was entitled 'The Other Side Of The Rainbow'?",
+      "primary_answer": "JUDY GARLAND",
+      "reference_aliases": [
+        "Joey Luft",
+        "Virgina gumm",
+        "Frances Gumm",
+        "JUDY GARLAND",
+        "Judy Garland-James Mason",
+        "Judy Garland",
+        "Frances Ethel Gumm",
+        "Judy garland"
+      ],
+      "model_response": "Judy Garland's biography was entitled 'The Other Side Of The Rainbow'.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_104",
+      "question": "Patusnaya and mallasol are types of what?",
+      "primary_answer": "Caviar",
+      "reference_aliases": [
+        "Ikra",
+        "Iranian caviar",
+        "Black caviar",
+        "Caviar substitute",
+        "Keviar",
+        "Caviar Caviare",
+        "Caviar",
+        "Cavier",
+        "Fish caviar",
+        "Caviare"
+      ],
+      "model_response": "Patusnaya and Mallasol are types of paint.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_105",
+      "question": "Which college\u2019s chapel doubles as Oxford\u2019s cathedral?",
+      "primary_answer": "Christ Church",
+      "reference_aliases": [
+        "Christ Church",
+        "Christ Church (disambiguation)"
+      ],
+      "model_response": "Christ Church College chapel doubles as Oxford's cathedral. It is known as the Cathedral Church of Christ",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_106",
+      "question": "Which of Queen Elizabeth's children is the lowest in succession to (i.e. furthest away from) the throne?",
+      "primary_answer": "Anne",
+      "reference_aliases": [
+        "Anne",
+        "Ann (name)"
+      ],
+      "model_response": "Charles, Duke of Cambridge is the lowest in succession to the throne among Queen Elizabeth's children. He is the",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_107",
+      "question": "What was the middle name of the character 'Albert Steptoe' from the t.v. series 'Steptoe and Son'?",
+      "primary_answer": "'LADYSMITH'",
+      "reference_aliases": [
+        "Ladysmith",
+        "Ladysmith (disambiguation)",
+        "'LADYSMITH'"
+      ],
+      "model_response": "Harold",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_108",
+      "question": "Who had a number one in 2011 with Grenade",
+      "primary_answer": "Bruno Mars",
+      "reference_aliases": [
+        "Gypsy Love (album)",
+        "Peter Gene Bayot Hernandez",
+        "Killa On The Run",
+        "Killa on the Run",
+        "Bruno Mars",
+        "Peter Gene Hernandez",
+        "Peter G. Hernandez",
+        "Gene Hernandez",
+        "Bruno Hernandez",
+        "Bruno mars",
+        "Peter Hernandez"
+      ],
+      "model_response": "Marc Anthony, featuring Wisin & Yandel, had a number one in 2011 with the song",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_109",
+      "question": "From which film, for which Chaplin film wrote the music, did Petula Clark have a Number One with 'This Is My Song'?",
+      "primary_answer": "'COUNTESS FROM HONG KONG'",
+      "reference_aliases": [
+        "A Countess from Hong Kong",
+        "'COUNTESS FROM HONG KONG'",
+        "The Countess from Hong Kong",
+        "Countess from Hong Kong",
+        "A Countess From Hong Kong"
+      ],
+      "model_response": "The song \"This Is My Song\" by Petula Clark was not written for a Charlie Chaplin film. It was",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_110",
+      "question": "What is the nickname of Sheffield United",
+      "primary_answer": "The Blades",
+      "reference_aliases": [
+        "The Blades (disambiguation)",
+        "The Blades"
+      ],
+      "model_response": "Sheffield United does not have a widely recognized nickname. The team is commonly referred to as \"The Blades",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_111",
+      "question": "Which children's TV show used cabbages as the booby prize?",
+      "primary_answer": "Crackerjack",
+      "reference_aliases": [
+        "Cracker-jack",
+        "Crackerjack (disambiguation)",
+        "Crackerjack (movie)",
+        "CrackerJack",
+        "Crackerjack!",
+        "Crackerjack (film)",
+        "Cracker Jack (disambiguation)",
+        "Crackerjack",
+        "Crackerjacks",
+        "The Crackerjacks"
+      ],
+      "model_response": "The children's TV show \"VeggieTales\" uses cabbages as the booby prize.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_112",
+      "question": "What mountain's peak is the farthest point from Earth's centre/center?",
+      "primary_answer": "Chimborazo",
+      "reference_aliases": [
+        "Mount Chimborazo",
+        "Mt. Chimborazo",
+        "Volcan Chimborazo",
+        "Chimborazo (volcano)",
+        "Chimborazo",
+        "Volc\u00e1n Chimborazo"
+      ],
+      "model_response": "Mount Chimborazo in Ecuador is the farthest point from Earth's center due to the",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_113",
+      "question": "Which company first sponsored the big wheel called 'The London Eye'?",
+      "primary_answer": "BRITISH AIRWAYS",
+      "reference_aliases": [
+        "Ba.com",
+        "British Airlines",
+        "British Airways Plc",
+        "Flight Information and Control of Operations",
+        "British Airways Club World Business",
+        "British Airways Express",
+        "Executive Club",
+        "Britishairways.com",
+        "British Airways plc",
+        "British Airways Museum",
+        "British Airways",
+        "British airways lounges"
+      ],
+      "model_response": "The London Eye was not sponsored by a military company. It is a British observation wheel on the South Bank of the River",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_114",
+      "question": "What arrow-toting Roman god is now most commonly seen around Valentine's Day?",
+      "primary_answer": "Cupid",
+      "reference_aliases": [
+        "Cupid (holiday character)",
+        "Cupid's arrow",
+        "Cupid"
+      ],
+      "model_response": "Cupid is the Roman god most commonly seen around Valentine's Day.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_115",
+      "question": "What is written on the cake that Alice finds once she's entered the rabbit hole?",
+      "primary_answer": "Eat me",
+      "reference_aliases": [
+        "Eat me",
+        "Eat Me!",
+        "Eat Me",
+        "Eat Me (disambiguation)"
+      ],
+      "model_response": "\"EAT ME\" is written on the cake that Alice finds.",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_116",
+      "question": "Born in 1861, which famous opera singer's real name was Helen Mitchell?",
+      "primary_answer": "Dame Nellie MELBA",
+      "reference_aliases": [
+        "Helen Porter Mitchell",
+        "Dame Nellie MELBA",
+        "Nelli Melba",
+        "Dame Nellie Melba",
+        "Nellie Melba",
+        "Nellie Armstrong",
+        "Helen Porter Armstrong",
+        "Nelly Melba"
+      ],
+      "model_response": "Maria Callas",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_117",
+      "question": "Which English public school shares it's name with a farm implement",
+      "primary_answer": "Harrow",
+      "reference_aliases": [
+        "Harrow (disambiguation)",
+        "Harrow",
+        "Horrow"
+      ],
+      "model_response": "Eton College",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_118",
+      "question": "Which cricketer wrote the autobiographical 'Coming Back To Me'?",
+      "primary_answer": "MARCUS TRESCOTHICK",
+      "reference_aliases": [
+        "ME Trescothick",
+        "Magnus Trescothick",
+        "Trescothick",
+        "Marcus Trescothick",
+        "M E Trescothick",
+        "MARCUS TRESCOTHICK"
+      ],
+      "model_response": "The cricketer who wrote the autobiographical 'Coming Back To Me' is not known, as the provided",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_119",
+      "question": "\"To what was Wordsworth referring when he wrote, \"\"Shall I call thee bird, or but a wandering voice?\"",
+      "primary_answer": "THE CUCKOO",
+      "reference_aliases": [
+        "THE CUCKOO",
+        "Kukushka",
+        "The Cuckoo (disambiguation)",
+        "The Cuckoo",
+        "Cuckoo (movie)",
+        "The cuckoo"
+      ],
+      "model_response": "Wordsworth was referring to the flower Waratah (Telopea oreades) in his poem \"",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    },
+    {
+      "blind_id": "ADJ_120",
+      "question": "Who was the oldest man to play test cricket for England",
+      "primary_answer": "Wilfred Rhodes",
+      "reference_aliases": [
+        "Wilfred rhodes",
+        "Wilfred Rhodes",
+        "W rhodes",
+        "Wilf Rhodes"
+      ],
+      "model_response": "The oldest man to play Test cricket for England is Wilfred Rhodes, who made his debut in 189",
+      "human_category": "",
+      "human_binary_error_y": null,
+      "adjudicator_notes": ""
+    }
+  ]
+}
