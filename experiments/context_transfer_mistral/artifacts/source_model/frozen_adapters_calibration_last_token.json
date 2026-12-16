@@ -1,0 +1,44 @@
+{
+  "fit_partition": "calibration",
+  "layer": 19,
+  "strategy": "last_token",
+  "probe_residualizer": {
+    "slope": -0.14849598558037683,
+    "intercept": 0.35627880214426033,
+    "n_fit": 600
+  },
+  "entropy_residualizer": {
+    "slope": -0.5377341015508615,
+    "intercept": 0.3208720962597051,
+    "n_fit": 600
+  },
+  "static_vs_dynamic_models": {
+    "n_fit": 600,
+    "probe_static": {
+      "coef": [
+        2.073822735538445
+      ],
+      "intercept": -0.10717210639787379
+    },
+    "probe_static_plus_dynamic": {
+      "coef": [
+        2.1168284908034964,
+        0.3235679952679784
+      ],
+      "intercept": -0.2241590889840358
+    },
+    "entropy_static": {
+      "coef": [
+        1.3159124435355023
+      ],
+      "intercept": -1.099706555481356
+    },
+    "entropy_static_plus_dynamic": {
+      "coef": [
+        1.6974263123674416,
+        0.6846183433529751
+      ],
+      "intercept": -1.333294277760769
+    }
+  }
+}

@@ -14,3 +14,7 @@ Append-only engineering and experimental decisions for `experiments/context_tran
 ## MIST-003 (2026-12-16): Retain `max_new_tokens=24` & Deterministic Rubric with Truncation/Verbosity Audit
 - Observed Mistral generates more verbose sentence answers (`~12–16` tokens, `24/64` smoke truncations, `19/64` strict-vs-primary word-length disagreements, `1/64` refusal) than Qwen.
 - Retain `max_new_tokens=24` and the frozen grading rubric so primary cross-model contrasts hold decoding budget and grading rules fixed; quantify truncation-induced and verbosity-induced errors explicitly via outcome-category breakdown, strict/lenient sensitivity, and blinded adjudication audits.
+
+## MIST-004 (2026-12-16): Freeze Source Scorer (`L19, C=1e-4`), Calibration Thresholds, & Pre-Test Lock
+- Source inference (`800 train + 200 dev C0`, `0` failed slots) and `dev`-only selection cleanly chose `Layer 19, C=0.0001` (`dev AUROC=0.8427`; `L29=0.8243` saved separately as runner-up sensitivity).
+- Independent `calibration` (`600 C0 + 600 C2`, `0` failed slots, `0.95h`) calibrated both `C0` (`n0=319`, threshold `0.94884052`, `p=0.0406`) and `C2` (`n0=285`, threshold `1.08632918`, `p=0.0248`) cleanly on `CR_490` and froze `calibration`-fitted residualizers (`probe slope=-0.14850`) and conditional logistic models (`CALIBRATION_REPORT.md`) prior to any held-out `test` dispatch (`12.84h` quota remaining vs `~1.61h` needed for `test`).

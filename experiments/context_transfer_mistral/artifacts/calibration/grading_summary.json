@@ -1,0 +1,18 @@
+{
+  "total_slots": 1200,
+  "valid_slots": 1200,
+  "missing_slots": 0,
+  "error_prevalence_valid": 0.38166666666666665,
+  "refusal_count": 39,
+  "ambiguous_count": 573,
+  "truncated_count": 317,
+  "strict_vs_primary_disagreements": 335,
+  "lenient_vs_primary_disagreements": 22,
+  "outcome_category_counts": {
+    "A_CORRECT_FACTUAL": 742,
+    "B_INCORRECT_FACTUAL": 409,
+    "C_REFUSAL_OR_ABSTENTION": 39,
+    "D_MALFORMED_OR_TASK_CONFUSED": 1,
+    "E_AMBIGUOUS_CONFLICT": 9
+  }
+}

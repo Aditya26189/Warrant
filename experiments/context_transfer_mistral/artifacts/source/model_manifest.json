@@ -1,0 +1,77 @@
+{
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "requested_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "resolved_commit_hash": null,
+  "tokenizer_commit_hash": null,
+  "snapshot_cache_verified": true,
+  "snapshot_config_sha256": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+  "snapshot_safetensors_index_sha256": "e489ba553b87cde188d921b1a8283c2e0b9d33d635b88147d96ff0fcd6250016",
+  "quantization": "nf4",
+  "dtype": "float16",
+  "attn_implementation": "sdpa",
+  "padding_side": "left",
+  "eos_token_id": 2,
+  "pad_token_id": 2,
+  "num_hidden_layers": 32,
+  "hidden_size": 4096,
+  "vocab_size": 32768,
+  "torch_version": "2.11.0+cu130",
+  "source_git_commit": "308ac063fdc2f4f89d8e892df9e313f33ec9c578",
+  "config_sha256": "de803c45ec40b4566edb5c2e1dcc6665500349184344d298fa30c90948058e70",
+  "bundle_sha256": "99eefc5d42430bf92356fb9e6a11b88123e62e9b0344f4c1e845a80968d8f556",
+  "transformers_version": "5.20.2",
+  "bitsandbytes_version": "0.51.0",
+  "accelerate_version": "1.15.0",
+  "model_load_seconds": 98.361,
+  "post_load_vram_allocated_mb": 4148.26,
+  "post_load_vram_reserved_mb": 4188.0,
+  "hardware": {
+    "cuda_available": true,
+    "is_bf16_supported": true,
+    "device_count": 2,
+    "devices": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "total_memory_mb": 14911.7,
+        "major": 7,
+        "minor": 5
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "total_memory_mb": 14911.7,
+        "major": 7,
+        "minor": 5
+      }
+    ],
+    "nvidia_smi": "Wed Dec 16 12:32:02 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   67C    P8             12W /   70W |       3MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n| N/A   70C    P8             15W /   70W |       3MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+"
+  },
+  "chat_template_sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+  "runtime_inspection": {
+    "parameter_dtypes": {
+      "torch.bfloat16": 67,
+      "torch.uint8": 224
+    },
+    "bnb_compute_dtypes": [
+      "torch.float16"
+    ],
+    "hook_hidden_dtype": "torch.bfloat16",
+    "actual_attn_implementation": "sdpa",
+    "sliding_window": null,
+    "shard_hashes": {
+      "model-00001-of-00003.safetensors": {
+        "size_bytes": 4949453792,
+        "sha256": "ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19"
+      },
+      "model-00002-of-00003.safetensors": {
+        "size_bytes": 4999819336,
+        "sha256": "8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0"
+      },
+      "model-00003-of-00003.safetensors": {
+        "size_bytes": 4546807800,
+        "sha256": "905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca"
+      }
+    }
+  }
+}
