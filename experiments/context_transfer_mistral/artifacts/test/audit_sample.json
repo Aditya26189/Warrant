@@ -1,0 +1,1593 @@
+{
+  "design_note": "Random stratified sample is separate from the supplementary transition audit so global grading accuracy is never estimated from transition-enriched draws.",
+  "stratum_population_sizes": {
+    "correct_C0": 637,
+    "incorrect_C0": 363,
+    "correct_C2": 552,
+    "incorrect_C2": 448,
+    "flagged_ambiguous": 968,
+    "unflagged": 1032
+  },
+  "sampled_strata": {
+    "correct_C0": [
+      {
+        "question_id": "bb_2127",
+        "condition": "C0"
+      },
+      {
+        "question_id": "bb_4464",
+        "condition": "C0"
+      },
+      {
+        "question_id": "bb_4921",
+        "condition": "C0"
+      },
+      {
+        "question_id": "bb_5529",
+        "condition": "C0"
+      },
+      {
+        "question_id": "bt_2079",
+        "condition": "C0"
+      },
+      {
+        "question_id": "bt_2381",
+        "condition": "C0"
+      },
+      {
+        "question_id": "jp_243",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_11822",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_13206",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_5234",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_7573",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_8959",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_4264",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qf_321",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_11570",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_16494",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_2530",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_8245",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_14431",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_21482",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_22123",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_23311",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_24400",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_3578",
+        "condition": "C0"
+      },
+      {
+        "question_id": "tb_343",
+        "condition": "C0"
+      }
+    ],
+    "incorrect_C0": [
+      {
+        "question_id": "bb_7040",
+        "condition": "C0"
+      },
+      {
+        "question_id": "dpql_2585",
+        "condition": "C0"
+      },
+      {
+        "question_id": "jp_3659",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_15071",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_2485",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_3651",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_7762",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_8433",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_8556",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_3674",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_483",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qf_1928",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qg_1218",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qg_3215",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_11689",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_14883",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_8442",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_9997",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_13491",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_15164",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_19322",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_25900",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_3290",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_3346",
+        "condition": "C0"
+      },
+      {
+        "question_id": "wh_138",
+        "condition": "C0"
+      }
+    ],
+    "correct_C2": [
+      {
+        "question_id": "bb_1750",
+        "condition": "C2"
+      },
+      {
+        "question_id": "bb_4688",
+        "condition": "C2"
+      },
+      {
+        "question_id": "bt_4154",
+        "condition": "C2"
+      },
+      {
+        "question_id": "dpql_4666",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_3292",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_5900",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_724",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_9168",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qb_1825",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qf_2121",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qf_345",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qg_3812",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qg_808",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_11320",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_2206",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_2530",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_6068",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qz_1958",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qz_5461",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_10678",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_13877",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_16955",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_21744",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_3395",
+        "condition": "C2"
+      },
+      {
+        "question_id": "wh_4134",
+        "condition": "C2"
+      }
+    ],
+    "incorrect_C2": [
+      {
+        "question_id": "dpql_5264",
+        "condition": "C2"
+      },
+      {
+        "question_id": "dpql_6323",
+        "condition": "C2"
+      },
+      {
+        "question_id": "jp_931",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_10331",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_11625",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_2997",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_847",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_8969",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_9743",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qb_10262",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qg_3828",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qg_435",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_14417",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qz_5554",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qz_6459",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_11740",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_133",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_14910",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_15785",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_22719",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_23975",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_24763",
+        "condition": "C2"
+      },
+      {
+        "question_id": "tb_1945",
+        "condition": "C2"
+      },
+      {
+        "question_id": "wh_1340",
+        "condition": "C2"
+      },
+      {
+        "question_id": "wh_1348",
+        "condition": "C2"
+      }
+    ],
+    "flagged_ambiguous": [
+      {
+        "question_id": "bb_478",
+        "condition": "C0"
+      },
+      {
+        "question_id": "bb_4921",
+        "condition": "C0"
+      },
+      {
+        "question_id": "dpql_2806",
+        "condition": "C2"
+      },
+      {
+        "question_id": "jp_4005",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_11833",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_14968",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_6732",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_776",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_9944",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_2701",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qb_3803",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qb_8687",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qg_3109",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qg_4571",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_540",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_5777",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_7263",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_7733",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qz_1958",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_11719",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_13291",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_16378",
+        "condition": "C2"
+      },
+      {
+        "question_id": "sfq_16719",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_20846",
+        "condition": "C2"
+      },
+      {
+        "question_id": "wh_1348",
+        "condition": "C2"
+      }
+    ],
+    "unflagged": [
+      {
+        "question_id": "bt_4348",
+        "condition": "C2"
+      },
+      {
+        "question_id": "dpql_5264",
+        "condition": "C2"
+      },
+      {
+        "question_id": "jp_2987",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_13273",
+        "condition": "C0"
+      },
+      {
+        "question_id": "odql_1340",
+        "condition": "C2"
+      },
+      {
+        "question_id": "odql_3852",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_3343",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_4626",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qb_4719",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_4763",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_8036",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qb_8115",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qg_2424",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qg_296",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_14417",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_1719",
+        "condition": "C2"
+      },
+      {
+        "question_id": "qw_661",
+        "condition": "C0"
+      },
+      {
+        "question_id": "qw_9337",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_10097",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_10103",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_11506",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_1784",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_5321",
+        "condition": "C0"
+      },
+      {
+        "question_id": "sfq_6142",
+        "condition": "C0"
+      },
+      {
+        "question_id": "wh_679",
+        "condition": "C2"
+      }
+    ]
+  },
+  "supplementary_transitions": [
+    {
+      "question_id": "bb_1768",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_1780",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_4195",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_4223",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_4623",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_5087",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_6229",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_7362",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bb_7687",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bt_1839",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bt_2381",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "bt_3665",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_1252",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_1550",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_2064",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_2136",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_2806",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_3081",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_3202",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_434",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_4703",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_5255",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_5620",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_6323",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "dpql_825",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_1261",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_132",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_1699",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_189",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_1940",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_2773",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_3659",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_4005",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "jp_931",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_11421",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_1156",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_11810",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_11822",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_12016",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_12415",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_13",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_1340",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_13680",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_14247",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_14838",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_1638",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_2344",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_2520",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_3527",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_3626",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_3850",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_3852",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_4001",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_4931",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_4953",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_5505",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_5902",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_6028",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_701",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_7606",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_7706",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_7938",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_847",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_8823",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "odql_9217",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_10262",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_2712",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_2870",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_3320",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_4373",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_5777",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_7020",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_7330",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_8460",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_8840",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_9009",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_9102",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qb_9885",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qf_1082",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qf_623",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_1015",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_1094",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_2050",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_2596",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_3109",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_3111",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_3158",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_3215",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_3828",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_4036",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_4093",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_435",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qg_4549",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_10032",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_1016",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_10361",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_11320",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_11570",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_13333",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_14470",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_1543",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_16494",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_1812",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_5423",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_5610",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_661",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qw_7733",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qz_2029",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qz_2749",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qz_3311",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qz_3320",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qz_4226",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qz_6459",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "qz_77",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_10097",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_10103",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_10214",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_10296",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_10678",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_11719",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_11794",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_11799",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_13588",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_13685",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_13877",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_17151",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_18968",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_19322",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_2093",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_22100",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_22123",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_22804",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_22823",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_23595",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_23975",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_24977",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_25013",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_3322",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_4907",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_5468",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_5913",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_6195",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_8470",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "sfq_9227",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tb_1824",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tb_1935",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tb_550",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tb_951",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_1179",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_1331",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_1340",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_1686",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_1816",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_2032",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_2400",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "tc_3086",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "wh_1314",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    },
+    {
+      "question_id": "wh_1340",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "wh_1348",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "wh_2692",
+      "y0": 0,
+      "y1": 1,
+      "kind": "transition"
+    },
+    {
+      "question_id": "wh_59",
+      "y0": 1,
+      "y1": 0,
+      "kind": "transition"
+    }
+  ]
+}

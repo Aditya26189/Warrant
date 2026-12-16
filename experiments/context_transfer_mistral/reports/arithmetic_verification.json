@@ -1,0 +1,121 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "c0_auroc",
+      "ok": true,
+      "recomputed": 0.7530824154200778,
+      "recorded": 0.7530824154200778
+    },
+    {
+      "check": "c2_auroc",
+      "ok": true,
+      "recomputed": 0.7662356042960663,
+      "recorded": 0.7662356042960663
+    },
+    {
+      "check": "c0_fpr",
+      "ok": true,
+      "recomputed": 0.023547880690737835,
+      "recorded": 0.023547880690737835
+    },
+    {
+      "check": "c2_fpr",
+      "ok": true,
+      "recomputed": 0.06340579710144928,
+      "recorded": 0.06340579710144928
+    },
+    {
+      "check": "c0_recall",
+      "ok": true,
+      "recomputed": 0.14600550964187328,
+      "recorded": 0.14600550964187328
+    },
+    {
+      "check": "c2_recall",
+      "ok": true,
+      "recomputed": 0.32589285714285715,
+      "recorded": 0.32589285714285715
+    },
+    {
+      "check": "fpr_decomposition_identity",
+      "ok": true,
+      "abs_err": 0.0
+    },
+    {
+      "check": "recall_decomposition_identity",
+      "ok": true,
+      "abs_err": 2.7755575615628914e-17
+    },
+    {
+      "check": "balanced_concordance_C",
+      "ok": true,
+      "recomputed": 0.4906931964056483,
+      "recorded": 0.4906931964056483
+    },
+    {
+      "check": "within_question_auroc_d",
+      "ok": true,
+      "recomputed": 0.5817287120239624,
+      "recorded": 0.5817287120239624
+    },
+    {
+      "check": "cr_c0_auroc",
+      "ok": true,
+      "recomputed": 0.7416060662564485,
+      "recorded": 0.7416060662564485
+    },
+    {
+      "check": "cr_c2_auroc",
+      "ok": true,
+      "recomputed": 0.7516500204427311,
+      "recorded": 0.7516500204427311
+    },
+    {
+      "check": "cr_c0_fpr",
+      "ok": true,
+      "recomputed": 0.028901734104046242,
+      "recorded": 0.028901734104046242
+    },
+    {
+      "check": "cr_c2_fpr",
+      "ok": true,
+      "recomputed": 0.07289293849658314,
+      "recorded": 0.07289293849658314
+    },
+    {
+      "check": "cr_c0_recall",
+      "ok": true,
+      "recomputed": 0.15161290322580645,
+      "recorded": 0.15161290322580645
+    },
+    {
+      "check": "cr_c2_recall",
+      "ok": true,
+      "recomputed": 0.34102564102564104,
+      "recorded": 0.34102564102564104
+    },
+    {
+      "check": "cr_fpr_decomposition_identity",
+      "ok": true,
+      "abs_err": 6.938893903907228e-18
+    },
+    {
+      "check": "cr_recall_decomposition_identity",
+      "ok": true,
+      "abs_err": 0.0
+    },
+    {
+      "check": "cr_balanced_concordance_C",
+      "ok": true,
+      "recomputed": 0.4954545454545454,
+      "recorded": 0.4954545454545454
+    },
+    {
+      "check": "cr_within_question_auroc_d",
+      "ok": true,
+      "recomputed": 0.5803030303030303,
+      "recorded": 0.5803030303030303
+    }
+  ]
+}

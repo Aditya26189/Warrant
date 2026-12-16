@@ -1,0 +1,115 @@
+{
+  "n_questions": 1000,
+  "n_slots": 2000,
+  "condition_counts": {
+    "C0": 1000,
+    "C2": 1000
+  },
+  "nonfinite_arrays": 0,
+  "chunks": {
+    "test_chunk1": {
+      "telemetry": {
+        "extraction": {
+          "total_scheduled": 1000,
+          "total_completed": 1000,
+          "processed_this_invocation": 1000,
+          "generations_jsonl": "/kaggle/working/warrant_work/experiments/context_transfer_mistral/artifacts/test_chunk1/generations.jsonl"
+        },
+        "resumption_check": null,
+        "nonfinite_arrays": 0,
+        "tar_bytes": 253993910,
+        "per_condition": {
+          "C0": {
+            "n_total": 500,
+            "n_ok": 500,
+            "n_failed": 0,
+            "mean_prompt_tokens": 47.78,
+            "mean_prefill_s": 0.1322,
+            "mean_generate_s": 0.8752,
+            "mean_slot_s": 1.0075,
+            "median_slot_s": 0.7426,
+            "mean_generated_tokens": 10.95,
+            "truncated_count": 89,
+            "max_peak_vram_allocated_mb": 4237.4375,
+            "max_peak_vram_reserved_mb": 7156.0
+          },
+          "C2": {
+            "n_total": 500,
+            "n_ok": 500,
+            "n_failed": 0,
+            "mean_prompt_tokens": 1091.5,
+            "mean_prefill_s": 1.7367,
+            "mean_generate_s": 2.5332,
+            "mean_slot_s": 4.27,
+            "median_slot_s": 4.4268,
+            "mean_generated_tokens": 14.85,
+            "truncated_count": 171,
+            "max_peak_vram_allocated_mb": 5065.9765625,
+            "max_peak_vram_reserved_mb": 7156.0
+          }
+        }
+      },
+      "model_load_seconds": 97.098,
+      "end_to_end_script_seconds": 2867.04,
+      "equivalence_check": {
+        "passed": true,
+        "layer": 26,
+        "n_prompts": 8,
+        "max_relative_l2": 0.0,
+        "min_cosine": 0.9999999999999998
+      }
+    },
+    "test_chunk2": {
+      "telemetry": {
+        "extraction": {
+          "total_scheduled": 1000,
+          "total_completed": 1000,
+          "processed_this_invocation": 1000,
+          "generations_jsonl": "/kaggle/working/warrant_work/experiments/context_transfer_mistral/artifacts/test_chunk2/generations.jsonl"
+        },
+        "resumption_check": null,
+        "nonfinite_arrays": 0,
+        "tar_bytes": 256490549,
+        "per_condition": {
+          "C0": {
+            "n_total": 500,
+            "n_ok": 500,
+            "n_failed": 0,
+            "mean_prompt_tokens": 50.47,
+            "mean_prefill_s": 0.1454,
+            "mean_generate_s": 0.946,
+            "mean_slot_s": 1.0914,
+            "median_slot_s": 0.7725,
+            "mean_generated_tokens": 10.89,
+            "truncated_count": 92,
+            "max_peak_vram_allocated_mb": 4250.74853515625,
+            "max_peak_vram_reserved_mb": 7698.0
+          },
+          "C2": {
+            "n_total": 500,
+            "n_ok": 500,
+            "n_failed": 0,
+            "mean_prompt_tokens": 1094.04,
+            "mean_prefill_s": 1.8293,
+            "mean_generate_s": 2.6645,
+            "mean_slot_s": 4.4939,
+            "median_slot_s": 4.6592,
+            "mean_generated_tokens": 14.47,
+            "truncated_count": 174,
+            "max_peak_vram_allocated_mb": 5078.7490234375,
+            "max_peak_vram_reserved_mb": 7698.0
+          }
+        }
+      },
+      "model_load_seconds": 103.47,
+      "end_to_end_script_seconds": 3047.99,
+      "equivalence_check": {
+        "passed": true,
+        "layer": 26,
+        "n_prompts": 8,
+        "max_relative_l2": 0.0,
+        "min_cosine": 0.9999999999999999
+      }
+    }
+  }
+}

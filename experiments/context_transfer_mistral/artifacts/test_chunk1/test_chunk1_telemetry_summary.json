@@ -1,0 +1,50 @@
+{
+  "mode": "test_chunk1",
+  "model_load_seconds": 97.098,
+  "post_load_vram_allocated_mb": 4148.26,
+  "post_load_vram_reserved_mb": 4188.0,
+  "partitions": {
+    "test_chunk1": {
+      "extraction": {
+        "total_scheduled": 1000,
+        "total_completed": 1000,
+        "processed_this_invocation": 1000,
+        "generations_jsonl": "/kaggle/working/warrant_work/experiments/context_transfer_mistral/artifacts/test_chunk1/generations.jsonl"
+      },
+      "resumption_check": null,
+      "nonfinite_arrays": 0,
+      "tar_bytes": 253993910,
+      "per_condition": {
+        "C0": {
+          "n_total": 500,
+          "n_ok": 500,
+          "n_failed": 0,
+          "mean_prompt_tokens": 47.78,
+          "mean_prefill_s": 0.1322,
+          "mean_generate_s": 0.8752,
+          "mean_slot_s": 1.0075,
+          "median_slot_s": 0.7426,
+          "mean_generated_tokens": 10.95,
+          "truncated_count": 89,
+          "max_peak_vram_allocated_mb": 4237.4375,
+          "max_peak_vram_reserved_mb": 7156.0
+        },
+        "C2": {
+          "n_total": 500,
+          "n_ok": 500,
+          "n_failed": 0,
+          "mean_prompt_tokens": 1091.5,
+          "mean_prefill_s": 1.7367,
+          "mean_generate_s": 2.5332,
+          "mean_slot_s": 4.27,
+          "median_slot_s": 4.4268,
+          "mean_generated_tokens": 14.85,
+          "truncated_count": 171,
+          "max_peak_vram_allocated_mb": 5065.9765625,
+          "max_peak_vram_reserved_mb": 7156.0
+        }
+      }
+    }
+  },
+  "end_to_end_script_seconds": 2867.04
+}
