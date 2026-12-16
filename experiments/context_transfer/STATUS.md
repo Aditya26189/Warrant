@@ -1,7 +1,7 @@
 # Context-Transfer Experiment Status
 
 Branch: `exp/context-transfer-research` (branched from clean `main` at `eda84ee`)  
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 ## Stage Progress & Execution Gates
 

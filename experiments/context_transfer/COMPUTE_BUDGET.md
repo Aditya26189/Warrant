@@ -4,13 +4,13 @@ Measured hardware: Kaggle `NvidiaTeslaT4` x2 (`14,911.7 MB` x2 = `2` GPU devices
 
 ---
 
-## 1. Executed GPU Telemetry (Verified Logs)
+## 1. Phase 8 Baseline Pilot Telemetry (Verified Pre-Lock Logs)
 
 | Stage / Run | Kernel (`aditya26189/...`) | Slots Completed | Missing / Failed | Wall Time (s) | **Session Hours** | **T4 Device-Hours** | Peak Alloc VRAM |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 32-Pair Smoke (`32 C0 + 32 C2`, w/ VC) | `warrant-context-transfer-smoke-extraction` | `64 / 64` | `0` | `983.02` | `0.27 h` | `0.55 h` | `6,223 MB` |
 | Source + Pilot (`800+200 C0` + `200 C0+200 C2`, VC on pilot) | `warrant-context-transfer-pilot-extraction` | `1,400 / 1,400` | `0` | `6,567.07` | `1.82 h` | `3.65 h` | `6,223.4 MB` |
-| **Cumulative GPU Spent** | — | **`1,464 / 1,464`** | **`0`** | **`7,550.09`** | **`2.10 h`** | **`4.19 h`** | **`6,223.4 MB`** |
+| **Phase 8 Subtotal** | — | **`1,464 / 1,464`** | **`0`** | **`7,550.09`** | **`2.10 h`** | **`4.19 h`** | **`6,223.4 MB`** |
 
 Measured per-slot breakdowns from the `1,400`-slot run:
 - **`C0` core slot** (prefill + extraction + greedy 24-tok generation): **`1.337 s / slot`** on `pilot` (`0.581 s` prefill + `0.756 s` generate; `1.308 s` on `train`, `1.276 s` on `dev`).
@@ -21,9 +21,9 @@ Measured per-slot breakdowns from the `1,400`-slot run:
 
 ---
 
-## 2. Reconciled Remaining Tier-B Core Projections (Zero Double-Counting)
+## 2. Pre-Lock Tier-B Projections (Historical Schedule Baseline — Zero Double-Counting)
 
-Remaining core mandatory workload is **`3,200` slots**: `1,600 C0` (`600 cal + 1,000 test`) and `1,600 C2` (`600 cal + 1,000 test`). Using exact measured `pilot` averages (`1.337 s` per `C0`, `15.323 s` per `C2`, i.e., `16.660 s` per paired `(C0, C2)` question):
+Before running the confirmatory campaign (`calibration` + `test` + `test_instr_ctrl`), remaining core mandatory workload was **`3,200` slots**: `1,600 C0` (`600 cal + 1,000 test`) and `1,600 C2` (`600 cal + 1,000 test`). Using exact measured `pilot` averages (`1.337 s` per `C0`, `15.323 s` per `C2`, i.e., `16.660 s` per paired `(C0, C2)` question):
 
 | Stage / Allocation | `C0` Slots | `C2` / Ctrl Slots | Core Inference (`s`) | Core Inference (**Session h**) | Init Overhead (`109 s/sess`) | Recommended Kernel Plan | Total **w/ Init** (incl. ~5% retry margin) | **T4 Device-Hours** (x2 GPUs) | With Optional `VC` (`+4.22 s/slot`) |
 |---|---:|---:|---:|---:|---:|---|---:|---:|---:|
@@ -35,10 +35,14 @@ Remaining core mandatory workload is **`3,200` slots**: `1,600 C0` (`600 cal + 1
 
 ---
 
-## 3. Quota Accounting & Baseline Priority Policy (§11)
+## 3. Executed Production Campaign Receipts & Remaining Optional Quota
 
-- **Kaggle Weekly Quota Status**: Cumulative execution to date is **`2.10 GPU-session hours`** (`0.27 h` smoke + `1.82 h` source/pilot). Against standard Kaggle weekly `30.0`-session-hour limits, nominal headroom is **`~27.90 session hours`** (user must confirm exact live remaining quota in Kaggle settings before launching multi-hour runs; Kaggle CLI `2.2.5` does not expose remaining personal quota via terminal).
-- **Pre-Lock Baseline Priority Decision (`PROTOCOL v0.3`, `CT-011`)**:
-  1. **Include First-Token Predictive Entropy (`0.00 s` extra inference)**: Computed directly inside the existing pinned prefill pass on all `cal` and `test` slots (`3,200` slots).
-  2. **Drop Separate Verbalized Confidence (`VC`) on Core `calibration` and `test` (`saves 3.75 GPU-session h`, ~33% of runtime)**: Justified pre-test because (a) `VC` requires a separate second prompt pass (`+4.22 s / slot`), and (b) on the independent pilot `VC` already collapsed to constant `0%` confidence (`verbalized_error_score = 1.0`) for **`193 / 197`** valid `C2` items (`C2 AUROC = 0.5222`). Its pilot collapse is reported directly and transparently.
-  3. **Prioritize `C0_ctrl + C2_ctrl` Instruction-Matched Control (`+4.69 h` w/ init) Over Exploratory Context Lengths**: Directly resolves the `13 / 22` (`59%`) `G01` context-grounding-refusal threat identified in the pilot (`test_instr_ctrl` prompts already built and frozen in `manifests/prompts_test_instr_ctrl.jsonl`), staying comfortably inside nominal quota (`2.10 + 7.50 + 4.69 = 14.29 h < 30.0 h`). Optional `C3/C4` content/placement controls (`+8.57 h`) remain deferred until core `C0/C2` results are inspected and confirmed interpretable.
+- **Production Campaign Telemetry (All 5 Kernels `COMPLETE`, 0 Missing Slots, Commit `8bc398efa`)**:
+  - `calibration` (`600 C0 + 600 C2` = `1,200` slots, `warrant-context-transfer-calibration`): `10,749.19 s` (`2.99 GPU-session h`, `5.98 T4 device-h`, `C0 1.388 s/slot`, `C2 16.09 s/slot`, max alloc `6,237.3 MB`).
+  - `test` (`1,000 C0 + 1,000 C2` = `2,000` slots across 2 chunks, `test-chunk1` + `test-chunk2`): `8,556.03 s` + `8,636.18 s` (`2.38 h + 2.41 h = 4.79 GPU-session h`, `9.58 T4 device-h`, `C0 1.354 s/slot`, `C2 15.292 s/slot`, max alloc `6,262.6 MB`).
+  - `test_instr_ctrl` (`1,000 C0_ctrl + 1,000 C2_ctrl` = `2,000` slots across 2 chunks, `test-instr-ctrl-chunk1` + `chunk2`): `9,013.76 s` + `9,335.27 s` (`2.50 h + 2.60 h = 5.10 GPU-session h`, `10.20 T4 device-h`, `C0_ctrl 2.172 s/slot`, `C2_ctrl 15.675 s/slot`, max alloc `6,310.6 MB`).
+- **Final Quota Balance**: **`14.98h / 30.00h`** GPU-session hours consumed (`2.10h` prior smoke/pilot + `12.88h` cal/test/ctrl across `6,664 / 6,664` total completed slots); **`15.02h` remaining** (weekly quota refresh `2026-12-19T00:00:00Z`).
+- **Pre-Lock Baseline Priority Policy (`PROTOCOL v0.3` / `v0.3.1`, `CT-011`)**:
+  1. **First-Token Predictive Entropy Included (`0.00 s` extra inference)**: Computed directly inside the existing pinned prefill pass on all `cal`, `test`, and `test_instr_ctrl` slots (`5,200` new slots).
+  2. **Separate Verbalized Confidence (`VC`) Dropped on Core `calibration` and `test` (`saved ~3.75 h`)**: Dropped after pilot collapse (`193/197 = 0%` confidence on `C2`).
+  3. **Optional Extensions Deferred Pending Authorization**: `C3/C4` matched-topic/placement controls (`~8.57 h` projected) and second-model/second-dataset replication (`Llama-3.1-8B-Instruct` requires `HF_TOKEN`; `SimpleQA` requires corpus/overlap audit) remain unlaunched within the authorized `15.02h` headroom.

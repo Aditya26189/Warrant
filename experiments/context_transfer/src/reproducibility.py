@@ -16,6 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .calibration import flag_scores
+from .data_lineage import select_cluster_representative_indices
 from .decomposition import compute_fpr_recall_decomposition
 from .metrics import evaluate_operating_metrics, risk_coverage_curve
 from .transitions import transition_concordance_and_auroc
@@ -27,21 +28,21 @@ __all__ = [
 ]
 
 
-def verify_artifact_arithmetic(eval_artifact: dict[str, Any]) -> dict[str, Any]:
-    """Independently re-derive headline confusion counts, AUROC, concordance C, and identities."""
-    arrays = eval_artifact["per_item"]
-    y0 = np.asarray(arrays["y0"], dtype=np.int64)
-    y1 = np.asarray(arrays["y1"], dtype=np.int64)
-    s0 = np.asarray(arrays["s0"], dtype=np.float64)
-    s1 = np.asarray(arrays["s1"], dtype=np.float64)
-    thr = float(eval_artifact["source_threshold"])
-
+def _verify_single_estimand_arithmetic(
+    *,
+    prefix: str,
+    y0: np.ndarray,
+    y1: np.ndarray,
+    s0: np.ndarray,
+    s1: np.ndarray,
+    thr: float,
+    rec_c0: dict[str, Any],
+    rec_c2: dict[str, Any],
+    rec_tc: dict[str, Any],
+) -> list[dict[str, Any]]:
     checks: list[dict[str, Any]] = []
-
     m0 = evaluate_operating_metrics(y0, s0, threshold=thr)
     m1 = evaluate_operating_metrics(y1, s1, threshold=thr)
-    rec_c0 = eval_artifact["c0_metrics"]
-    rec_c2 = eval_artifact["c2_metrics"]
 
     for name, val_a, val_b in (
         ("c0_auroc", m0.auroc, rec_c0["auroc"]),
@@ -54,7 +55,7 @@ def verify_artifact_arithmetic(eval_artifact: dict[str, Any]) -> dict[str, Any]:
         ok = (val_a is None and val_b is None) or (
             val_a is not None and val_b is not None and abs(val_a - val_b) < 1e-10
         )
-        checks.append({"check": name, "ok": ok, "recomputed": val_a, "recorded": val_b})
+        checks.append({"check": f"{prefix}{name}", "ok": ok, "recomputed": val_a, "recorded": val_b})
 
     a0 = flag_scores(s0, thr)
     a1 = flag_scores(s1, thr)
@@ -63,28 +64,70 @@ def verify_artifact_arithmetic(eval_artifact: dict[str, Any]) -> dict[str, Any]:
     rec_err = decomp.recall.reconstruction_abs_error
     checks.append(
         {
-            "check": "fpr_decomposition_identity",
+            "check": f"{prefix}fpr_decomposition_identity",
             "ok": fpr_err is None or fpr_err < 1e-10,
             "abs_err": fpr_err,
         }
     )
     checks.append(
         {
-            "check": "recall_decomposition_identity",
+            "check": f"{prefix}recall_decomposition_identity",
             "ok": rec_err is None or rec_err < 1e-10,
             "abs_err": rec_err,
         }
     )
 
     tc = transition_concordance_and_auroc(y0, y1, s1 - s0, s0=s0)
-    rec_tc = eval_artifact["transitions"]["concordance_and_within_auroc"]
     for field in ("balanced_concordance_C", "within_question_auroc_d"):
         va = tc[field]
         vb = rec_tc[field]["point"]
         ok = (va is None and vb is None) or (
             va is not None and vb is not None and abs(va - vb) < 1e-10
         )
-        checks.append({"check": field, "ok": ok, "recomputed": va, "recorded": vb})
+        checks.append({"check": f"{prefix}{field}", "ok": ok, "recomputed": va, "recorded": vb})
+    return checks
+
+
+def verify_artifact_arithmetic(eval_artifact: dict[str, Any]) -> dict[str, Any]:
+    """Independently re-derive headline confusion counts, AUROC, concordance C, and identities."""
+    arrays = eval_artifact["per_item"]
+    y0 = np.asarray(arrays["y0"], dtype=np.int64)
+    y1 = np.asarray(arrays["y1"], dtype=np.int64)
+    s0 = np.asarray(arrays["s0"], dtype=np.float64)
+    s1 = np.asarray(arrays["s1"], dtype=np.float64)
+    thr = float(eval_artifact["source_threshold"])
+
+    checks = _verify_single_estimand_arithmetic(
+        prefix="",
+        y0=y0,
+        y1=y1,
+        s0=s0,
+        s1=s1,
+        thr=thr,
+        rec_c0=eval_artifact["c0_metrics"],
+        rec_c2=eval_artifact["c2_metrics"],
+        rec_tc=eval_artifact["transitions"]["concordance_and_within_auroc"],
+    )
+
+    cr = eval_artifact.get("cluster_representative_eval")
+    if cr and "cluster_ids" in arrays and "question_ids" in arrays:
+        rep_idx = np.asarray(
+            select_cluster_representative_indices(arrays["question_ids"], arrays["cluster_ids"]),
+            dtype=np.int64,
+        )
+        checks.extend(
+            _verify_single_estimand_arithmetic(
+                prefix="cr_",
+                y0=y0[rep_idx],
+                y1=y1[rep_idx],
+                s0=s0[rep_idx],
+                s1=s1[rep_idx],
+                thr=thr,
+                rec_c0=cr["c0_metrics"],
+                rec_c2=cr["c2_metrics"],
+                rec_tc=cr["transitions"]["concordance_and_within_auroc"],
+            )
+        )
 
     all_ok = all(c["ok"] for c in checks)
     return {"all_passed": all_ok, "checks": checks}
@@ -246,13 +289,27 @@ def generate_publication_tables(
 def generate_publication_figures(
     eval_artifact: dict[str, Any], out_dir: Path
 ) -> list[str]:
-    """Generate diagnostic figures 1-7 strictly from retained numerical arrays."""
+    """Generate diagnostic figures 1-8 aligned with the primary estimand."""
     out_dir.mkdir(parents=True, exist_ok=True)
     arr = eval_artifact["per_item"]
     s0 = np.asarray(arr["s0"], dtype=np.float64)
     s1 = np.asarray(arr["s1"], dtype=np.float64)
     y0 = np.asarray(arr["y0"], dtype=np.int64)
     y1 = np.asarray(arr["y1"], dtype=np.int64)
+
+    cr = eval_artifact.get("cluster_representative_eval")
+    if cr and "cluster_ids" in arr and "question_ids" in arr:
+        rep_idx = np.asarray(
+            select_cluster_representative_indices(arr["question_ids"], arr["cluster_ids"]),
+            dtype=np.int64,
+        )
+        s0, s1, y0, y1 = s0[rep_idx], s1[rep_idx], y0[rep_idx], y1[rep_idx]
+        active_block = cr
+        scope_tag = f"n={cr['n_clusters']} Clusters"
+    else:
+        active_block = eval_artifact
+        scope_tag = f"n={len(y0)}"
+
     thr = float(eval_artifact["source_threshold"])
     d = s1 - s0
     paths: list[str] = []
@@ -264,7 +321,7 @@ def generate_publication_figures(
     ax.axvline(thr, color="black", linestyle="--", linewidth=1.4, label="Frozen NP threshold")
     ax.set_xlabel("Probe Log-Odds Score s")
     ax.set_ylabel("Density")
-    ax.set_title("Source vs Target Probe Score Distributions")
+    ax.set_title(f"Source vs Target Probe Score Distributions ({scope_tag})")
     ax.legend(frameon=False)
     p1 = out_dir / "fig1_score_distributions.png"
     fig.tight_layout()
@@ -273,7 +330,7 @@ def generate_publication_figures(
     paths.append(str(p1))
 
     # Fig 2: Paired AUROC & FPR change with 95% CIs
-    boot = eval_artifact["paired_bootstrap"]["intervals"]
+    boot = active_block["paired_bootstrap"]["intervals"]
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6))
     for ax_i, (title, keys) in zip(
         axes,
@@ -284,7 +341,7 @@ def generate_publication_figures(
         los = [pts[i] - (boot[keys[i]]["ci95_low"] or pts[i]) for i in range(2)]
         his = [(boot[keys[i]]["ci95_high"] or pts[i]) - pts[i] for i in range(2)]
         ax_i.bar(["C0", "C2"], pts, yerr=[los, his], capsize=4)
-        ax_i.set_title(title)
+        ax_i.set_title(f"{title} ({scope_tag})")
         if title == "FPR":
             ax_i.axhline(0.05, color="red", linestyle="--", linewidth=1.0, label="Budget B=0.05")
             ax_i.legend(frameon=False)
@@ -295,13 +352,15 @@ def generate_publication_figures(
     paths.append(str(p2))
 
     # Fig 3: Four-way correctness transition counts
-    tr_groups = eval_artifact["transitions"]["groups"]
+    tr_groups = active_block["transitions"]["groups"]
     fig, ax = plt.subplots(figsize=(6.0, 3.8))
     g_names = ["G00", "G01", "G10", "G11"]
     g_counts = [tr_groups[g]["n"] for g in g_names]
-    ax.bar(g_names, g_counts)
-    ax.set_ylabel("Question Pairs")
-    ax.set_title("Four-Way Correctness Transitions (C0 -> C2)")
+    bars = ax.bar(g_names, g_counts)
+    ax.bar_label(bars, padding=2)
+    ax.set_ylabel("Independent Clusters")
+    ax.set_ylim(0, max(g_counts) * 1.15 if g_counts else 1)
+    ax.set_title(f"Four-Way Correctness Transitions (C0 -> C2, {scope_tag})")
     p3 = out_dir / "fig3_transition_counts.png"
     fig.tight_layout()
     fig.savefig(p3, dpi=200)
@@ -320,7 +379,7 @@ def generate_publication_figures(
     ax.boxplot(data_bp, tick_labels=g_names)
     ax.axhline(0.0, color="gray", linestyle=":", linewidth=1.0)
     ax.set_ylabel("Score Change d = s1 - s0")
-    ax.set_title("Within-Question Score Change by Outcome Transition")
+    ax.set_title(f"Within-Question Score Change by Outcome Transition ({scope_tag})")
     p4 = out_dir / "fig4_score_change_by_group.png"
     fig.tight_layout()
     fig.savefig(p4, dpi=200)
@@ -328,18 +387,19 @@ def generate_publication_figures(
     paths.append(str(p4))
 
     # Fig 5: Global vs Within-Question Discrimination
-    fig, ax = plt.subplots(figsize=(6.0, 3.8))
-    tc = eval_artifact["transitions"]["concordance_and_within_auroc"]
+    fig, ax = plt.subplots(figsize=(6.4, 3.9))
+    tc = active_block["transitions"]["concordance_and_within_auroc"]
     vals = [
         boot["auroc_c0"]["point"] or 0.5,
         boot["auroc_c2"]["point"] or 0.5,
         tc["within_question_auroc_d"]["point"] or 0.5,
         tc["balanced_concordance_C"]["point"] or 0.5,
     ]
-    ax.bar(["Global C0", "Global C2", "Within AUROC", "Concordance C"], vals)
+    bars5 = ax.bar(["Global C0", "Global C2", "Within AUROC", "Concordance C"], vals)
+    ax.bar_label(bars5, fmt="%.3f", padding=2)
     ax.axhline(0.5, color="black", linestyle="--", linewidth=1.0)
-    ax.set_ylim(0.0, 1.05)
-    ax.set_title("Between-Question Ranking vs Within-Question Sensitivity")
+    ax.set_ylim(0.0, 1.08)
+    ax.set_title(f"Global vs Within-Question Sensitivity ({scope_tag})", fontsize=10.5)
     p5 = out_dir / "fig5_global_vs_within.png"
     fig.tight_layout()
     fig.savefig(p5, dpi=200)
@@ -354,7 +414,7 @@ def generate_publication_figures(
     ax.plot([r["coverage"] for r in rc1], [r["residual_error_risk"] for r in rc1], label="C2 (Target)")
     ax.set_xlabel("Coverage (1 - Review Rate)")
     ax.set_ylabel("Residual Error Risk Among Accepted")
-    ax.set_title("Risk-Coverage Curves Under Fixed Frozen Scorer")
+    ax.set_title(f"Risk-Coverage Curves Under Fixed Frozen Scorer ({scope_tag})")
     ax.legend(frameon=False)
     p6 = out_dir / "fig6_risk_coverage.png"
     fig.tight_layout()
@@ -365,13 +425,12 @@ def generate_publication_figures(
     # Fig 7: Linear projection common offset vs group residual movement
     proj = eval_artifact.get("projection")
     if proj:
-        fig, ax = plt.subplots(figsize=(6.0, 3.8))
-        gp = proj["group_projections"]
-        means = [gp[g]["mean_d"] or 0.0 for g in g_names]
+        fig, ax = plt.subplots(figsize=(6.4, 3.8))
+        means = [tr_groups[g]["d_mean"] or 0.0 for g in g_names]
         ax.bar(g_names, means)
         ax.axhline(proj["common_logit_shift_w_mean_dz"], color="red", linestyle="--", label="Common w^T mean(dz)")
         ax.set_ylabel("Mean Projected Shift w^T(z1 - z0)")
-        ax.set_title("Representation Projection Along Error Direction")
+        ax.set_title(f"Projected Shift Along Error Direction ({scope_tag})", fontsize=10.5)
         ax.legend(frameon=False)
         p7 = out_dir / "fig7_representation_projection.png"
         fig.tight_layout()
