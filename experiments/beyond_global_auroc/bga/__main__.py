@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from bga.run_programme import run_all, run_power_screen
+from bga.run_programme import run_all, run_power_screen, run_subgroup_screen
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> int:
             "within",
             "power",
             "power-screen",
+            "subgroup-screen",
             "freeze",
             "score-once",
             "report",
@@ -38,7 +39,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--n-jobs", type=int, default=1)
     parser.add_argument("--seed", type=int, default=20261217)
     parser.add_argument("--with-claim-b", action="store_true")
+    parser.add_argument("--n-reps", type=int, default=200)
     args = parser.parse_args(argv)
+    if args.command == "subgroup-screen":
+        run_subgroup_screen(n_reps=args.n_reps, seed=args.seed)
+        return 0
     if args.command == "power-screen":
         run_power_screen(
             args.n_studies,

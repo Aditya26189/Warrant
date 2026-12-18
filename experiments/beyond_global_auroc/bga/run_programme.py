@@ -868,3 +868,70 @@ def run_power_screen(
     with path.open("a", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(record) + "\n")
     return payload
+
+
+def run_subgroup_screen(
+    *,
+    n_reps: int = 200,
+    seed: int = 20261217,
+) -> dict:
+    """Run the matched pooled-AUROC subgroup screen and write a local note.
+
+    Synthetic construction labeled SYNTHETIC_PLANNING plus an archived
+    descriptive table. Writes results/subgroup_screen.json and
+    reports/subgroup_screen_note.md only; never touches the bundle, the
+    publication ledger, or clearance.
+    """
+    from bga.subgroup_sim import archived_subgroup_table, render_subgroup_note, run_subgroup_screen as screen
+
+    results_dir = EXPERIMENT / "results"
+    reports_dir = EXPERIMENT / "reports"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    screens: dict[str, object] = {}
+    archived: list[dict[str, object]] = []
+    for spec in _specs():
+        rows = representatives(paired_rows(REPO / spec["calibration"]))
+        arr = _arrays(rows)
+        cluster_ids = [str(r["cluster_id"]) for r in rows]
+        screens[spec["name"]] = screen(
+            arr["s0"],
+            arr["y1"],
+            cluster_ids,
+            n_reps=n_reps,
+            seed=seed,
+        )
+        test_rows = representatives(paired_rows(REPO / spec["test"]))
+        table = archived_subgroup_table(test_rows, seed=seed)
+        table["model"] = spec["name"]
+        archived.append(table)
+    payload: dict[str, object] = {
+        "generated_utc": _now(),
+        "environment": _environment(),
+        "label": "SYNTHETIC_PLANNING",
+        "screens": screens,
+        "archived_descriptive": archived,
+        "publication_clearance_changed": False,
+    }
+    out = results_dir / "subgroup_screen.json"
+    write_json(out, payload)
+    note = reports_dir / "subgroup_screen_note.md"
+    note.write_text(render_subgroup_note(screens[_specs()[0]["name"]], archived), encoding="utf-8", newline="\n")
+    path = EXPERIMENT / "WORKLOG.jsonl"
+    n_prior = 0
+    if path.exists():
+        n_prior = sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    record = {
+        "attempt_id": f"A{n_prior:03d}",
+        "timestamp_utc": payload["generated_utc"],
+        "stage": "E6-planning",
+        "actor": "local_programme",
+        "action": f"Synthetic subgroup-ranking screen at {n_reps} replications plus archived descriptive table",
+        "command": f"python -m bga subgroup-screen --n-reps {n_reps} --seed {seed}",
+        "status": "SYNTHETIC_ONLY",
+        "output": str(out.relative_to(EXPERIMENT)).replace("\\", "/"),
+        "details": "Local note only; does not change publication clearance, claim A, or claim B.",
+    }
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(record) + "\n")
+    return payload

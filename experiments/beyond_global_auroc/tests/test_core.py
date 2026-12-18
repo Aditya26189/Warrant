@@ -124,3 +124,34 @@ def test_screen_claim_a_reports_wilson_and_flags_synthetic():
     assert out["label"] == "SYNTHETIC_PLANNING"
     for stats in out["pass_upper_below_0.025"].values():
         assert 0.0 <= stats["ci95_wilson"][0] <= stats["rate"] <= stats["ci95_wilson"][1] <= 1.0
+
+
+def test_subgroup_deltas_and_spread_hand_case():
+    from bga.subgroup_sim import subgroup_deltas, _spread
+
+    y = np.array([0, 1, 0, 1, 0, 1, 0, 1])
+    group = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    s0 = np.array([1.0, 2.0, 3.0, 4.0, 1.0, 2.0, 3.0, 4.0])
+    s1 = np.array([2.0, 2.5, 3.0, 1.0, 1.0, 2.0, 3.0, 4.0])
+    deltas = subgroup_deltas(y, s0, s1, group)
+    assert deltas[0] == pytest.approx(-0.5)
+    assert deltas[1] == pytest.approx(0.0)
+    assert _spread(deltas) == pytest.approx(0.5)
+
+
+def test_subgroup_screen_matched_control_is_deterministic_and_labeled():
+    from bga.subgroup_sim import run_subgroup_screen
+
+    rng = np.random.RandomState(4)
+    n = 240
+    y = np.tile(np.array([0, 1]), n // 2)
+    s0 = 0.6 * y + rng.normal(0.0, 1.0, size=n)
+    ids = [f"c{i}" for i in range(n)]
+    out = run_subgroup_screen(s0, y, ids, n_population=n, n_sample=n, n_reps=20, seed=9)
+    again = run_subgroup_screen(s0, y, ids, n_population=n, n_sample=n, n_reps=20, seed=9)
+    assert out == again
+    assert out["label"] == "SYNTHETIC_PLANNING"
+    assert out["n_reps_valid"] == 20
+    assert out["spread"]["treated"]["mean"] > out["spread"]["control"]["mean"]
+    for stats in out["rates"].values():
+        assert 0.0 <= stats["ci95_wilson"][0] <= stats["rate"] <= stats["ci95_wilson"][1] <= 1.0
