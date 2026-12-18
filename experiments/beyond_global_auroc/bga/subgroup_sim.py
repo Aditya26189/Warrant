@@ -363,3 +363,35 @@ def render_subgroup_note(payload: dict[str, object], archived: list[dict[str, ob
         "",
     ]
     return "\n".join(lines)
+
+
+def render_subgroup_figure(payload: dict[str, object], path) -> None:
+    """Bar chart of treated versus matched-control subgroup spread."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    names = list(payload["screens"])
+    x = np.arange(len(names))
+    width = 0.36
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    for offset, key, color, label in (
+        (-width / 2, "treated", "#1f77b4", "Treated (balanced opposite sign)"),
+        (width / 2, "control", "#7f7f7f", "Matched control (uniform)"),
+    ):
+        stats = [payload["screens"][name]["spread"][key] for name in names]
+        means = np.asarray([float(s["mean"]) for s in stats])
+        lows = np.asarray([float(s["low"]) for s in stats])
+        highs = np.asarray([float(s["high"]) for s in stats])
+        ax.bar(x + offset, means, width=width, color=color, label=label)
+        ax.errorbar(x + offset, means, yerr=[means - lows, highs - means], fmt="none", ecolor="black", capsize=3)
+    ax.axhline(float(payload["screens"][names[0]]["material_spread"]), color="0.4", ls="--", lw=1)
+    ax.set_xticks(x)
+    ax.set_xticklabels(names)
+    ax.set_ylabel("Subgroup AUROC-change spread (max - min)")
+    ax.set_title("SYNTHETIC PLANNING SCREEN (matched pooled AUROC; not a model measurement)", fontsize=10)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)

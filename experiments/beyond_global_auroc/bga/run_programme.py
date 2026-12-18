@@ -882,7 +882,7 @@ def run_subgroup_screen(
     reports/subgroup_screen_note.md only; never touches the bundle, the
     publication ledger, or clearance.
     """
-    from bga.subgroup_sim import archived_subgroup_table, render_subgroup_note, run_subgroup_screen as screen
+    from bga.subgroup_sim import archived_subgroup_table, render_subgroup_figure, render_subgroup_note, run_subgroup_screen as screen
 
     results_dir = EXPERIMENT / "results"
     reports_dir = EXPERIMENT / "reports"
@@ -915,8 +915,11 @@ def run_subgroup_screen(
     }
     out = results_dir / "subgroup_screen.json"
     write_json(out, payload)
-    note = reports_dir / "subgroup_screen_note.md"
+    note = reports_dir / "subgroup_screen_findings.md"
     note.write_text(render_subgroup_note(screens[_specs()[0]["name"]], archived), encoding="utf-8", newline="\n")
+    figures_dir = EXPERIMENT / "figures"
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    render_subgroup_figure(payload, figures_dir / "fig_subgroup_screen.png")
     path = EXPERIMENT / "WORKLOG.jsonl"
     n_prior = 0
     if path.exists():
