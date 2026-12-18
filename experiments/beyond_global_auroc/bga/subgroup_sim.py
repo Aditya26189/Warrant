@@ -38,8 +38,8 @@ LABEL = "SYNTHETIC_PLANNING"
 
 def _rank_auroc(y: np.ndarray, s: np.ndarray) -> float | None:
     """Mann-Whitney AUROC without per-call validation, for the inner loops."""
-    n_pos = int(y.sum())
-    n_neg = int(y.size - n_pos)
+    n_pos = y.sum()
+    n_neg = y.size - n_pos
     if n_pos == 0 or n_neg == 0:
         return None
     ranks = rankdata(s, method="average")
