@@ -1,0 +1,27 @@
+aggregate_or_cohort,provenance,expected_count,observed_count,exposure_status,evidence_pointer,blocker
+clean_triviaqa_pool,manifests/dataset_lineage_manifest.json,5302,5302,ELIGIBLE_POOL,experiments/context_transfer/manifests/dataset_lineage_manifest.json,pool total only; no per-item eligibility list for E4-R
+assigned_partitions,manifests/split_*.json,2832,2832,EXPOSED_TO_ROUND31,experiments/context_transfer/manifests/,not eligible for fresh confirmation
+remaining_unused_clean,dataset_lineage_manifest.json:38 (len(items)-len(seen_qids)),2470,2470,UNVERIFIED_ELIGIBILITY,experiments/context_transfer/manifests/dataset_lineage_manifest.json:38,"count is items minus seen IDs; no residual item list, cluster map, or article-eligibility file saved"
+split_train,manifests/split_train.json,800,800,EXPOSED,experiments/context_transfer/manifests/split_train.json,probe training rows
+split_source_dev,manifests/split_dev.json,200,200,EXPOSED,experiments/context_transfer/manifests/split_dev.json,probe selection rows
+split_calibration,manifests/split_calibration.json,600,600,EXPOSED,experiments/context_transfer/manifests/split_calibration.json,post-hoc calibration rows
+split_test,manifests/split_test.json,1000,1000,EXPOSED,experiments/context_transfer/manifests/split_test.json,previously seen evaluation rows
+split_smoke,manifests/split_smoke.json,32,32,SMOKE,experiments/context_transfer/manifests/split_smoke.json,32 questions in 27 clusters; not 8 fresh smoke entities for E4-R
+split_pilot,manifests/split_pilot.json,200,200,PILOT_PLANNED,experiments/context_transfer/manifests/split_pilot.json,200 questions in 156 clusters; 64 fresh pilot entities not established
+cluster_cross_partition,manifests/split_*.json,0,0,SAFE,prior audit e4_audit_20261219_a/lineage.csv,no cluster_id appears in more than one split
+alias_cross_partition,manifests/split_*.json (normalized_aliases),0,581,RISK,prior audit e4_audit_20261219_a/lineage.csv,581 normalized alias strings occur in more than one partition; requires adjudication before fresh entity sets
+articles_parsed,context bank prior audit,14692,14692,AVAILABLE,prior audit e4_audit_20261219_a/inventory.md,parsed for distractor screening only
+passages_archived,context bank prior audit,3600,3600,AVAILABLE,prior audit e4_audit_20261219_a/inventory.md,C0 2545; C1-C4 1032-1055
+screened_c2_not_archived,prior audit e4_audit_20261219_a,4,0,MISSING,prior audit e4_audit_20261219_a/pilot_spec.md,4 of 4 screened C2 passages for a question were never archived
+smoke_context_coverage,assignments_smoke.json,32,8,INCOMPLETE,experiments/context_transfer/manifests/assignments_smoke.json,only 8/32 smoke questions have all four context conditions C1-C4; 22 have C0+C1+C2+C4; 2 have C0+C2+C4
+pilot_context_per_question,assignments_pilot.json,200,1,BLOCKED,experiments/context_transfer/manifests/assignments_pilot.json,each pilot question has exactly one context passage; no four-passage pool
+calibration_context_per_question,assignments_calibration.json,600,1,BLOCKED,experiments/context_transfer/manifests/assignments_calibration.json,each question has exactly one context passage
+test_context_per_question,assignments_test.json,1000,1,BLOCKED,experiments/context_transfer/manifests/assignments_test.json,each question has exactly one context passage
+context_c2_kind,src/context_bank.py:4-5,NA,NA,NOT_RETRIEVAL,experiments/context_transfer/src/context_bank.py:4-5,C2 is a ~1024-token UNRELATED Wikipedia passage; no relevance-retrieved passages exist
+retrieval_index_and_logs,repo-wide search,NA,0,MISSING,experiments/beyond_global_auroc/results/inventory.json (missing_inputs),no retriever code; no index; no query log; no corpus snapshot; no rank/passage-id mapping
+generation_gpu_environment,results/inventory.json,NA,NA,BLOCKED,experiments/beyond_global_auroc/results/inventory.json,gpu not_visible; fresh four-passage generations not executable locally
+grading_workforce,repo search,NA,0,MISSING,artifacts_smoke/blind_adjudication_queue.json,sample queue exists but no named blinded graders or adjudicator for E4-R
+frozen_qwen_probe,artifacts/source_model/frozen_source_last_token.json,1,1,PRIMARY,experiments/context_transfer/artifacts/source_model/frozen_source_last_token.json,selected L26; 3584 features; sha 9387ea7a3394cf20; full weights+scaler stored
+frozen_mistral_probe,context_transfer_mistral/artifacts/source_model/frozen_source_last_token.json,1,1,PRIMARY,experiments/context_transfer_mistral/artifacts/source_model/frozen_source_last_token.json,selected L19; 4096 features; weights+scaler stored
+qe_round31_replay,eval_test_last_token.json (both),NA,NA,PASS,N/A,Qwen D -0.0082 and Mistral D -0.0136 replay from stored artifacts; 829 rows each
+publication_gates,results/bundle.json,NA,NA,UNCHANGED,experiments/beyond_global_auroc/results/bundle.json,publication NOT_CLEARED; B4 LOCKED; hard_fail []
