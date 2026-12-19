@@ -72,6 +72,8 @@ def _synthetic_dataset_and_run():
             "b4": "LOCKED",
             "publication": "NOT_CLEARED",
             "assignment_replay_core_match": True,
+            "assignment_replay_core_checks_matched": 26,
+            "assignment_replay_core_checks_total": 26,
         },
         "input_verification": {
             "historical_byte_provenance": {"status": "NOT_PRESERVED"},
@@ -218,6 +220,9 @@ def test_all_outputs_are_written_redacted_and_digest_manifest_matches(
     assert reproducibility["schema"] == "e4r-phase2-reproducibility-manifest-v1"
     assert reproducibility["decision"]["primary_decision"] == "A"
     assert reproducibility["privacy"]["individual_records_in_reports"] is False
+    decision_text = (output_dir / "decision.md").read_text(encoding="utf-8")
+    assert "historical provenance replay verdict **MISMATCH**" in decision_text
+    assert "historical assignment core replay **MATCHED (26/26)**" in decision_text
 
 
 def test_output_destination_must_be_outside_repo_and_fresh(tmp_path: Path) -> None:

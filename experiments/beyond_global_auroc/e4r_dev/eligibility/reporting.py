@@ -661,6 +661,26 @@ def _custodian_request_text(decision: DecisionResult, residual_count: int) -> st
     return "\n".join(lines)
 
 
+def _historical_replay_markdown(verdicts: Mapping[str, Any]) -> str:
+    provenance_verdict = verdicts.get("historical_assignment_replay", "UNKNOWN")
+    core_match = verdicts.get("assignment_replay_core_match")
+    core_text = (
+        "MATCHED"
+        if core_match is True
+        else "MISMATCH"
+        if core_match is False
+        else "UNKNOWN"
+    )
+    matched = verdicts.get("assignment_replay_core_checks_matched")
+    total = verdicts.get("assignment_replay_core_checks_total")
+    if matched is not None and total is not None:
+        core_text += f" ({matched}/{total})"
+    return (
+        f"historical provenance replay verdict **{provenance_verdict}**; "
+        f"historical assignment core replay **{core_text}**"
+    )
+
+
 def _decision_markdown(
     decision: DecisionResult,
     dataset: ExposureDataset,
@@ -687,7 +707,7 @@ def _decision_markdown(
         "",
         "## Provenance and exposure qualifications",
         "",
-        f"- Input integrity: **{verdicts['input_integrity']}**; historical assignment core replay: **{verdicts['historical_assignment_replay']}**; residual accounting: **{verdicts['residual_accounting']}**.",
+        f"- Input integrity: **{verdicts['input_integrity']}**; {_historical_replay_markdown(verdicts)}; residual accounting: **{verdicts['residual_accounting']}**.",
         f"- Historical config hash match: **{verdicts['config_hash_match']}**; first discrepancy: **{verdicts['first_mismatch']}**. This archived config discrepancy was preserved, not repaired or searched around, and historical replay remains qualified.",
         f"- Historical byte provenance: **{provenance['input_verification']['historical_byte_provenance']['status']}**; Round 1 membership provenance: **{provenance['input_verification']['round1_membership_provenance']['status']}**; Round 2 membership provenance: **{provenance['input_verification']['round2_membership_provenance']['status']}**.",
         f"- Exposure coverage complete for the authorized nonprotected corpus: **{'YES' if decision.exposure_coverage_complete else 'NO'}**.",
@@ -788,14 +808,6 @@ def _adversarial_review_markdown(
                     " -> ".join(
                         f"{name}: {row['questions_remaining']}"
                         for name, row in stages.items()
-                        if name
-                        in {
-                            "historical_residual",
-                            "transitive_contamination",
-                            "near_duplicates",
-                            "ambiguity_quarantine",
-                            "final_conservative_candidates",
-                        }
                     ),
                     "Counts are deterministic and sequential; overlapping reasons are visible in direct-reason multiplicity.",
                 ],
@@ -867,7 +879,7 @@ def _eligibility_screen_markdown(
             f"- Rows: **{reconstruction['raw_rows']}**; clean pool: **{reconstruction['clean_items']}**; historical clusters: **{reconstruction['historical_cluster_diagnostics']['n_clusters']}**.",
             f"- Reconstructed assigned: **{reconstruction['assigned_questions']}** questions across **{reconstruction['assigned_clusters']}** clusters; residual: **{reconstruction['residual_questions']}** questions across **{reconstruction['residual_historical_clusters']}** clusters.",
             f"- Independent assignment digest: `{reconstruction['independent_assignment_sha256']}`; matches expected: **{reconstruction['assignment_digest_matches']}**.",
-            f"- Preflight verdicts: input integrity **{provenance['preflight_verdicts']['input_integrity']}**; historical assignment replay **{provenance['preflight_verdicts']['historical_assignment_replay']}**; residual accounting **{provenance['preflight_verdicts']['residual_accounting']}**; first discrepancy **{provenance['preflight_verdicts']['first_mismatch']}**.",
+            f"- Preflight verdicts: input integrity **{provenance['preflight_verdicts']['input_integrity']}**; {_historical_replay_markdown(provenance['preflight_verdicts'])}; residual accounting **{provenance['preflight_verdicts']['residual_accounting']}**; first discrepancy **{provenance['preflight_verdicts']['first_mismatch']}**.",
             f"- Historical config hash: observed `{provenance['config_hash_investigation']['observed_config_sha256']}` versus archived expected `{provenance['config_hash_investigation']['expected_archived_config_sha256']}`. The mismatch was preserved; no alternative config search or source edit was performed.",
             "",
             "## Exposure inventory",
@@ -979,7 +991,7 @@ def _phase2_summary_markdown(
             "",
             "## Provenance and gates",
             "",
-            f"- Input integrity: **{provenance['preflight_verdicts']['input_integrity']}**; historical assignment replay core: **{provenance['preflight_verdicts']['historical_assignment_replay']}**; residual accounting: **{provenance['preflight_verdicts']['residual_accounting']}**.",
+            f"- Input integrity: **{provenance['preflight_verdicts']['input_integrity']}**; {_historical_replay_markdown(provenance['preflight_verdicts'])}; residual accounting: **{provenance['preflight_verdicts']['residual_accounting']}**.",
             f"- Config hash discrepancy: **{provenance['preflight_verdicts']['first_mismatch']}**; config hash match: **{provenance['preflight_verdicts']['config_hash_match']}**; preserved, not altered.",
             f"- Historical byte provenance: **{provenance['input_verification']['historical_byte_provenance']['status']}**; Round 1: **{provenance['input_verification']['round1_membership_provenance']['status']}**; Round 2: **{provenance['input_verification']['round2_membership_provenance']['status']}**.",
             f"- Independent certification: **{decision.certification_status}**; B1: **{provenance['preflight_verdicts']['b1']}**; B4: **{provenance['preflight_verdicts']['b4']}**; publication: **{provenance['preflight_verdicts']['publication']}**.",

@@ -428,7 +428,7 @@ def _attrition_and_final(
                 active,
                 base_edges,
                 len(removed),
-                "Sequential direct exposure match removal; all normalization variants are retained as evidence.",
+                "Sequential direct exposure match removal; candidate-candidate historical, primary-answer, and alias graph components are reflected in independent component counts from this stage onward.",
             )
         )
     base_seed = set().union(*reason_masks.values())
