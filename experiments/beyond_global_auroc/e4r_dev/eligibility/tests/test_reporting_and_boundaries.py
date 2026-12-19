@@ -10,6 +10,7 @@ import pytest
 from ._path_setup import PROJECT_ROOT
 from .helpers import make_exposure, make_item
 from experiments.beyond_global_auroc.e4r_dev.eligibility import __main__ as cli
+from experiments.beyond_global_auroc.e4r_dev.eligibility import reporting
 from experiments.beyond_global_auroc.e4r_dev.eligibility.accounting import (
     build_decision,
     selection_bias_summary,
@@ -314,3 +315,29 @@ def test_exposure_coverage_requires_all_verdicts_and_prompt_matches() -> None:
         )
         is False
     )
+
+
+def test_verification_commands_preserve_pytest_summary(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[list[str]] = []
+
+    def fake_run(command, **kwargs):
+        calls.append(list(command))
+        stdout = (
+            "73 passed in 1.00s\n"
+            if "pytest" in command
+            else "All checks passed!\n"
+        )
+        return SimpleNamespace(returncode=0, stdout=stdout, stderr="")
+
+    monkeypatch.setattr(reporting.subprocess, "run", fake_run)
+    output_dir = tmp_path / "outputs"
+    output_dir.mkdir()
+    result = reporting.run_verification_commands(PROJECT_ROOT, output_dir)
+    assert result["test_summary"]["passed"] == 73
+    assert result["test_summary"]["meets_minimum_test_count"] is True
+    assert result["test_summary"]["all_checks_passed"] is True
+    pytest_command = calls[0]
+    assert pytest_command.count("-q") == 0
+    assert "-p" in pytest_command and "no:cacheprovider" in pytest_command

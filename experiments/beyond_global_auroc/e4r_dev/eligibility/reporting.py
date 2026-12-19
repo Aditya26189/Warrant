@@ -167,7 +167,6 @@ def run_verification_commands(repo: Path, output_dir: Path) -> dict[str, Any]:
         "-m",
         "pytest",
         tests_rel,
-        "-q",
         "-p",
         "no:cacheprovider",
     ]
