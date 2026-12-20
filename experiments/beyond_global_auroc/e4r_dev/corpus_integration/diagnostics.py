@@ -500,27 +500,37 @@ def _run_queries_in_subprocess(
     query_manifest_path: Path,
     out_json_path: Path,
 ) -> dict[str, Any]:
-    snippet = (
-        "import json, psutil, sys; "
-        "from pathlib import Path; "
-        "from experiments.beyond_global_auroc.e4r_dev.corpus_integration.sharded_index import load_sharded_index; "
-        "from experiments.beyond_global_auroc.e4r_dev.retrieval.retrieval import QuestionQuery; "
-        "proc = psutil.Process(); base_rss = proc.memory_info().rss; "
-        "manifest = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8')); "
-        "results = {}; peak_rss = base_rss; "
-        "with load_sharded_index(sys.argv[1], verify_integrity=True) as idx: "
-        "    for item in manifest: "
-        "        q = QuestionQuery(item['question_id'], item['question_text']); "
-        "        dbg = idx.retrieve_with_diagnostics(q); "
-        "        peak_rss = max(peak_rss, proc.memory_info().rss); "
-        "        results[item['question_id']] = {"
-        "            'top50_ids': [h.passage_id for h in dbg.retrieval.hits], "
-        "            'top50_scores': [h.bm25_score for h in dbg.retrieval.hits], "
-        "            'cand_ids': [c.passage_id for c in dbg.candidate_set.candidates], "
-        "            'digest': dbg.candidate_set.candidate_set_digest"
-        "        }; "
-        "peak_rss = max(peak_rss, proc.memory_info().rss); "
-        "Path(sys.argv[3]).write_text(json.dumps({'baseline_rss_bytes': base_rss, 'peak_rss_bytes': peak_rss, 'peak_rss_delta_bytes': peak_rss - base_rss, 'results': results}, sort_keys=True), encoding='utf-8')"
+    snippet = "\n".join(
+        [
+            "import json, psutil, sys",
+            "from pathlib import Path",
+            "from experiments.beyond_global_auroc.e4r_dev.corpus_integration.sharded_index import load_sharded_index",
+            "from experiments.beyond_global_auroc.e4r_dev.retrieval.retrieval import QuestionQuery",
+            "proc = psutil.Process()",
+            "base_rss = proc.memory_info().rss",
+            "manifest = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))",
+            "results = {}",
+            "peak_rss = base_rss",
+            "with load_sharded_index(sys.argv[1], verify_integrity=True) as idx:",
+            "    for item in manifest:",
+            "        q = QuestionQuery(item['question_id'], item['question_text'])",
+            "        dbg = idx.retrieve_with_diagnostics(q)",
+            "        peak_rss = max(peak_rss, proc.memory_info().rss)",
+            "        results[item['question_id']] = {",
+            "            'top50_ids': [h.passage_id for h in dbg.retrieval.hits],",
+            "            'top50_scores': [h.bm25_score for h in dbg.retrieval.hits],",
+            "            'cand_ids': [c.passage_id for c in dbg.candidate_set.candidates],",
+            "            'digest': dbg.candidate_set.candidate_set_digest,",
+            "        }",
+            "peak_rss = max(peak_rss, proc.memory_info().rss)",
+            "payload = {",
+            "    'baseline_rss_bytes': base_rss,",
+            "    'peak_rss_bytes': peak_rss,",
+            "    'peak_rss_delta_bytes': peak_rss - base_rss,",
+            "    'results': results,",
+            "}",
+            "Path(sys.argv[3]).write_text(json.dumps(payload, sort_keys=True), encoding='utf-8')",
+        ]
     )
     proc = subprocess.run(
         [

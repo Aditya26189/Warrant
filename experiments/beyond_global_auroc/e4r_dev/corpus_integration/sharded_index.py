@@ -838,7 +838,7 @@ class ShardedBM25Index:
 
         # Fetch up to depth + 1 per shard (tie-inclusive) to audit rank-50 boundary ties.
         shard_fetch_k = depth + 1
-        global_pool: list[tuple[float, str, int, int]] = []
+        pre_pool: list[tuple[float, int, int]] = []
 
         for shard_id in sorted(shard_term_map):
             handle = self._shards[shard_id]
@@ -872,20 +872,38 @@ class ShardedBM25Index:
                 continue
 
             if pos_rows.size > shard_fetch_k:
-                cutoff = float(np.partition(scores[pos_rows], -shard_fetch_k)[-shard_fetch_k])
+                cutoff = float(
+                    np.partition(scores[pos_rows], -shard_fetch_k)[-shard_fetch_k]
+                )
                 cand_rows = pos_rows[scores[pos_rows] >= cutoff]
             else:
                 cand_rows = pos_rows
 
-            pid_by_row = self._fetch_passage_ids(shard_id, cand_rows.tolist())
-            shard_ranked = [
-                (float(scores[int(r)]), pid_by_row[int(r)], shard_id, int(r))
-                for r in cand_rows
-            ]
-            # Canonical sort strictly by (-score, passage_id_str) regardless of local_row.
-            shard_ranked.sort(key=lambda item: (-item[0], item[1]))
-            global_pool.extend(shard_ranked[:shard_fetch_k])
+            for r in cand_rows:
+                pre_pool.append((float(scores[int(r)]), shard_id, int(r)))
 
+        if len(pre_pool) > shard_fetch_k:
+            pre_pool.sort(key=lambda item: -item[0])
+            global_cutoff = pre_pool[shard_fetch_k - 1][0]
+            survivors = [item for item in pre_pool if item[0] >= global_cutoff]
+        else:
+            survivors = pre_pool
+
+        rows_by_shard: dict[int, list[int]] = {}
+        for _, sid, lrow in survivors:
+            rows_by_shard.setdefault(sid, []).append(lrow)
+
+        pid_lookup: dict[tuple[int, int], str] = {}
+        for sid in sorted(rows_by_shard):
+            fetched_ids = self._fetch_passage_ids(sid, rows_by_shard[sid])
+            for lrow, pid in fetched_ids.items():
+                pid_lookup[(sid, lrow)] = pid
+
+        global_pool: list[tuple[float, str, int, int]] = [
+            (score, pid_lookup[(sid, lrow)], sid, lrow)
+            for score, sid, lrow in survivors
+        ]
+        # Canonical sort strictly by (-score, passage_id_str) regardless of row or shard order.
         global_pool.sort(key=lambda item: (-item[0], item[1]))
         t_ret_done = time.perf_counter()
 
