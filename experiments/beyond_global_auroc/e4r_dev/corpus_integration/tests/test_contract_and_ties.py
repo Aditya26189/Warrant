@@ -6,8 +6,6 @@ import json
 from pathlib import Path
 import random
 import sqlite3
-import subprocess
-import sys
 
 import pytest
 
@@ -133,25 +131,25 @@ def test_mandatory_ties_shuffled_reversed_permuted_and_cross_process(
 
     # Verify fresh subprocess parity on Index B!
     repo_root = Path(__file__).resolve().parents[5]
-    snippet = (
-        "import json, sys; "
-        "from experiments.beyond_global_auroc.e4r_dev.corpus_integration.sharded_index import load_sharded_index; "
-        "from experiments.beyond_global_auroc.e4r_dev.retrieval.retrieval import QuestionQuery; "
-        "idx = load_sharded_index(sys.argv[1], verify_integrity=True); "
-        "res = idx.retrieve_with_diagnostics(QuestionQuery('q_tie', 'tieanchor')); "
-        "print(json.dumps({'top50': [h.passage_id for h in res.retrieval.hits], "
-        "'cand': [c.passage_id for c in res.candidate_set.candidates]})); idx.close()"
+    from experiments.beyond_global_auroc.e4r_dev.corpus_integration.diagnostics import (
+        _run_queries_in_subprocess,
     )
-    proc = subprocess.run(
-        [sys.executable, "-B", "-c", snippet, str(dir_b)],
-        cwd=repo_root,
-        capture_output=True,
-        text=True,
-        check=True,
+
+    q_manifest_path = tmp_path / "tie_manifest.json"
+    out_child_path = tmp_path / "tie_child_out.json"
+    q_manifest_path.write_text(
+        json.dumps([{"question_id": "q_tie", "question_text": "tieanchor"}]),
+        encoding="utf-8",
     )
-    sub_out = json.loads(proc.stdout)
-    assert sub_out["top50"] == top50_a
-    assert sub_out["cand"] == [c.passage_id for c in res_a.candidate_set.candidates]
+    child_payload = _run_queries_in_subprocess(
+        repo_root=repo_root,
+        index_dir=dir_b,
+        query_manifest_path=q_manifest_path,
+        out_json_path=out_child_path,
+    )
+    sub_entry = child_payload["results"]["q_tie"]
+    assert sub_entry["top50_ids"] == top50_a
+    assert sub_entry["cand_ids"] == [c.passage_id for c in res_a.candidate_set.candidates]
 
 
 def test_edge_fixtures_1_to_3_all_dups_and_rank50_survivor(tmp_path: Path) -> None:
