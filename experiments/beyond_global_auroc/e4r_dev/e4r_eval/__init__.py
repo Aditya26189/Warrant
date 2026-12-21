@@ -1,0 +1,73 @@
+"""Prospective Warrant E4-R evaluation, pre-answer scoring, blind grading, and Kaggle runner."""
+
+from .blind_grading import (
+    BlindGraderPacket,
+    MergedAdjudicationSummary,
+    build_adjudicator_packet,
+    create_dual_grader_packets,
+    grade_e4r_generations,
+    merge_dual_grader_outputs,
+)
+from .metrics_e4r import (
+    SELECTOR_POLICIES,
+    entity_cluster_paired_summary,
+    evaluate_e4r_suite,
+)
+from .prompts import (
+    DEFAULT_SYSTEM_PROMPT,
+    E4R_CONDITIONS,
+    MAX_NEW_TOKENS_CAPS,
+    E4RPromptSlot,
+    assert_no_forbidden_payload_keys,
+    build_shared_prompt_slots,
+    load_candidate_sets_json,
+    load_prompt_slots_jsonl,
+    retrieve_question_candidates,
+    save_candidate_sets_json,
+    save_prompt_slots_jsonl,
+    tokenize_prompt_slots,
+)
+from .scoring import (
+    E4R_BACKBONES,
+    BackboneEvalSpec,
+    LoadedFrozenProbe,
+    compute_first_token_metrics,
+    extract_prefill_states_and_first_token_metrics,
+    load_verified_frozen_probe,
+    run_e4r_extraction_and_scoring,
+    score_probe_vector,
+    verify_generation_cap_prefix_parity,
+)
+
+__all__ = [
+    "BackboneEvalSpec",
+    "BlindGraderPacket",
+    "DEFAULT_SYSTEM_PROMPT",
+    "E4RPromptSlot",
+    "E4R_BACKBONES",
+    "E4R_CONDITIONS",
+    "LoadedFrozenProbe",
+    "MAX_NEW_TOKENS_CAPS",
+    "MergedAdjudicationSummary",
+    "SELECTOR_POLICIES",
+    "assert_no_forbidden_payload_keys",
+    "build_adjudicator_packet",
+    "build_shared_prompt_slots",
+    "compute_first_token_metrics",
+    "create_dual_grader_packets",
+    "entity_cluster_paired_summary",
+    "evaluate_e4r_suite",
+    "extract_prefill_states_and_first_token_metrics",
+    "grade_e4r_generations",
+    "load_candidate_sets_json",
+    "load_prompt_slots_jsonl",
+    "load_verified_frozen_probe",
+    "merge_dual_grader_outputs",
+    "retrieve_question_candidates",
+    "run_e4r_extraction_and_scoring",
+    "save_candidate_sets_json",
+    "save_prompt_slots_jsonl",
+    "score_probe_vector",
+    "tokenize_prompt_slots",
+    "verify_generation_cap_prefix_parity",
+]
